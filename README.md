@@ -1,4 +1,4 @@
-# WP Image Alt Text — Onylogy Studio
+# AltPilot – AI Alt Text Generator for Images & SEO
 
 Generate accurate image **alt text** — plus optional **caption, description and title** — for your entire WordPress Media Library using **free (or paid) AI vision models**. Bring your own API key. 100% free and open source.
 
@@ -33,7 +33,7 @@ every SEO plugin, theme and screen reader, and remain even if you remove the plu
 
 ## Installation
 
-1. Download the latest `wp-image-alt-text.zip` from [Releases](../../releases).
+1. Download the latest `altpilot.zip` from [Releases](../../releases).
 2. In WordPress: **Plugins → Add New → Upload Plugin**, choose the zip, **Activate**.
 3. Go to **Media → Alt Text (AI)**, pick a provider, paste a free API key, save.
 4. Use **Bulk Generate**, the per-image buttons, or the Media list bulk action.
@@ -60,8 +60,8 @@ Build a distributable zip from the parent directory:
 
 ```bash
 cd ..
-zip -r -X wp-image-alt-text.zip wp-image-alt-text \
-  -x '*/.git/*' '*/.github/*' '*/.wordpress-org/*' \
+zip -r -X altpilot.zip altpilot \
+  -x '*/.git/*' '*/.github/*' '*/.wordpress-org/*' '*/.obsidian/*' \
      '*/README.md' '*/.gitignore' '*/.distignore' '*.DS_Store'
 ```
 

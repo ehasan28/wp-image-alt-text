@@ -7,32 +7,36 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// This template is included from within WPIAT_Admin_Page::render(); its
+// variables are method-scoped, not global.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+
 $rows = wpiat()->logger->all();
 ?>
 
 <div class="wpiat-card">
 	<div class="wpiat-log-head">
 		<div>
-			<h2><?php esc_html_e( 'Activity Log', 'wp-image-alt-text' ); ?></h2>
-			<p class="wpiat-muted"><?php esc_html_e( 'The most recent alt-text changes the plugin applied. Revert restores the previous value.', 'wp-image-alt-text' ); ?></p>
+			<h2><?php esc_html_e( 'Activity Log', 'altpilot' ); ?></h2>
+			<p class="wpiat-muted"><?php esc_html_e( 'The most recent alt-text changes the plugin applied. Revert restores the previous value.', 'altpilot' ); ?></p>
 		</div>
 		<?php if ( ! empty( $rows ) ) : ?>
-			<button type="button" class="button wpiat-clear-log" id="wpiat-clear-log"><?php esc_html_e( 'Clear log', 'wp-image-alt-text' ); ?></button>
+			<button type="button" class="button wpiat-clear-log" id="wpiat-clear-log"><?php esc_html_e( 'Clear log', 'altpilot' ); ?></button>
 		<?php endif; ?>
 	</div>
 
 	<?php if ( empty( $rows ) ) : ?>
-		<p><?php esc_html_e( 'No changes recorded yet.', 'wp-image-alt-text' ); ?></p>
+		<p><?php esc_html_e( 'No changes recorded yet.', 'altpilot' ); ?></p>
 	<?php else : ?>
 		<table class="widefat striped wpiat-log-table">
 			<thead>
 				<tr>
 					<th class="wpiat-log-thumb-col"></th>
-					<th><?php esc_html_e( 'Image', 'wp-image-alt-text' ); ?></th>
-					<th><?php esc_html_e( 'Field', 'wp-image-alt-text' ); ?></th>
-					<th><?php esc_html_e( 'New value', 'wp-image-alt-text' ); ?></th>
-					<th><?php esc_html_e( 'Previous', 'wp-image-alt-text' ); ?></th>
-					<th><?php esc_html_e( 'When', 'wp-image-alt-text' ); ?></th>
+					<th><?php esc_html_e( 'Image', 'altpilot' ); ?></th>
+					<th><?php esc_html_e( 'Field', 'altpilot' ); ?></th>
+					<th><?php esc_html_e( 'New value', 'altpilot' ); ?></th>
+					<th><?php esc_html_e( 'Previous', 'altpilot' ); ?></th>
+					<th><?php esc_html_e( 'When', 'altpilot' ); ?></th>
 					<th></th>
 				</tr>
 			</thead>
@@ -59,8 +63,8 @@ $rows = wpiat()->logger->all();
 						</td>
 						<td><span class="wpiat-result-field"><?php echo esc_html( ucfirst( $fieldnm ) ); ?></span></td>
 						<td class="wpiat-log-new"><?php echo esc_html( $row['new'] ); ?></td>
-						<td class="wpiat-muted"><?php echo $row['old'] ? esc_html( $row['old'] ) : '<em>' . esc_html__( '(empty)', 'wp-image-alt-text' ) . '</em>'; ?></td>
-						<td class="wpiat-muted"><?php echo esc_html( human_time_diff( (int) $row['time'], time() ) ); ?> <?php esc_html_e( 'ago', 'wp-image-alt-text' ); ?></td>
+						<td class="wpiat-muted"><?php echo $row['old'] ? esc_html( $row['old'] ) : '<em>' . esc_html__( '(empty)', 'altpilot' ) . '</em>'; ?></td>
+						<td class="wpiat-muted"><?php echo esc_html( human_time_diff( (int) $row['time'], time() ) ); ?> <?php esc_html_e( 'ago', 'altpilot' ); ?></td>
 						<td>
 							<button
 								type="button"
@@ -68,7 +72,7 @@ $rows = wpiat()->logger->all();
 								data-id="<?php echo esc_attr( (int) $row['id'] ); ?>"
 								data-field="<?php echo esc_attr( $row['field'] ); ?>"
 								data-old="<?php echo esc_attr( $row['old'] ); ?>"
-							><?php esc_html_e( 'Revert', 'wp-image-alt-text' ); ?></button>
+							><?php esc_html_e( 'Revert', 'altpilot' ); ?></button>
 						</td>
 					</tr>
 				<?php endforeach; ?>

@@ -1,10 +1,10 @@
-=== WP Image Alt Text — Onylogy Studio ===
+=== AltPilot – AI Alt Text Generator for Images & SEO ===
 Contributors: onylogy
 Tags: alt text, accessibility, seo, images, ai
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Generate accurate image alt text for your whole Media Library using free (or pai
 
 == Description ==
 
-WP Image Alt Text fills in the **Alternative Text** field for your images automatically, using an AI vision model that actually looks at each picture. It writes into the same native WordPress field you edit by hand — so results work everywhere (SEO plugins, screen readers, themes) and stay even if you remove the plugin.
+AltPilot fills in the **Alternative Text** field for your images automatically, using an AI vision model that actually looks at each picture. It writes into the same native WordPress field you edit by hand — so results work everywhere (SEO plugins, screen readers, themes) and stay even if you remove the plugin.
 
 **Key features**
 
@@ -64,6 +64,10 @@ Groq (default), Google Gemini, OpenRouter (Qwen, Gemma, Llama), Mistral, Togethe
 6. Generate directly from the Media Library, per field.
 
 == Changelog ==
+
+= 1.4.1 =
+* Renamed to "AltPilot" (slug: altpilot) to meet WordPress.org naming rules, which do not allow "WP" in a plugin name or slug.
+* Plugin Check compliance pass: added "translators:" comments to every placeholder string, removed the discouraged load_plugin_textdomain() call, documented the admin-only meta query, and resolved template-scope variable warnings.
 
 = 1.4.0 =
 * New: "Guide & Limits" tab — a plain-language quick guide plus an interactive capacity calculator that estimates how many images you can process per minute and per day, and how long a batch takes, based on your provider's free-tier limits (editable, with Groq and Gemini presets).

@@ -224,7 +224,7 @@ class WPIAT_REST {
 		$text  = (string) $req->get_param( 'text' );
 
 		if ( ! wp_attachment_is_image( $id ) ) {
-			return new WP_Error( 'wpiat_not_image', __( 'Not an image.', 'wp-image-alt-text' ), array( 'status' => 400 ) );
+			return new WP_Error( 'wpiat_not_image', __( 'Not an image.', 'altpilot' ), array( 'status' => 400 ) );
 		}
 
 		$old   = $this->attachments->get_field( $id, $field );

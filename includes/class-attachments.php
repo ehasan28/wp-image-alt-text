@@ -59,7 +59,7 @@ class WPIAT_Attachments {
 		);
 
 		if ( ! isset( $map[ $field ] ) ) {
-			return new WP_Error( 'wpiat_bad_field', __( 'Unknown field.', 'wp-image-alt-text' ) );
+			return new WP_Error( 'wpiat_bad_field', __( 'Unknown field.', 'altpilot' ) );
 		}
 
 		$result = wp_update_post(
@@ -128,7 +128,9 @@ class WPIAT_Attachments {
 		);
 
 		if ( $missing_alt_only ) {
-			$args['meta_query'] = array(
+			// Finding images with empty/missing alt text unavoidably needs a meta
+			// query; it runs only on the admin Bulk screen, not on the front end.
+			$args['meta_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 				'relation' => 'OR',
 				array(
 					'key'     => self::ALT_META_KEY,

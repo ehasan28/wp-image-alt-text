@@ -48,12 +48,12 @@ class WPIAT_Media_Integration {
 				'nonce'   => wp_create_nonce( 'wp_rest' ),
 				'mode'    => wpiat()->settings->get( 'mode', 'review' ),
 				'i18n'    => array(
-					'generate'   => __( 'Generate alt text (AI)', 'wp-image-alt-text' ),
-					'regenerate' => __( 'Regenerate', 'wp-image-alt-text' ),
-					'push'       => __( 'Use in Alt Text ↑', 'wp-image-alt-text' ),
-					'generating' => __( 'Generating…', 'wp-image-alt-text' ),
-					'pushed'     => __( 'Added to Alternative Text.', 'wp-image-alt-text' ),
-					'error'      => __( 'Generation failed:', 'wp-image-alt-text' ),
+					'generate'   => __( 'Generate alt text (AI)', 'altpilot' ),
+					'regenerate' => __( 'Regenerate', 'altpilot' ),
+					'push'       => __( 'Use in Alt Text ↑', 'altpilot' ),
+					'generating' => __( 'Generating…', 'altpilot' ),
+					'pushed'     => __( 'Added to Alternative Text.', 'altpilot' ),
+					'error'      => __( 'Generation failed:', 'altpilot' ),
 				),
 			)
 		);
@@ -73,10 +73,10 @@ class WPIAT_Media_Integration {
 
 		$id     = (int) $post->ID;
 		$labels = array(
-			'alt'         => __( 'Alt Text', 'wp-image-alt-text' ),
-			'caption'     => __( 'Caption', 'wp-image-alt-text' ),
-			'description' => __( 'Description', 'wp-image-alt-text' ),
-			'title'       => __( 'Title', 'wp-image-alt-text' ),
+			'alt'         => __( 'Alt Text', 'altpilot' ),
+			'caption'     => __( 'Caption', 'altpilot' ),
+			'description' => __( 'Description', 'altpilot' ),
+			'title'       => __( 'Title', 'altpilot' ),
 		);
 
 		// One control per field the user has enabled in Settings.
@@ -102,18 +102,18 @@ class WPIAT_Media_Integration {
 				$id,
 				esc_attr( $field ),
 				/* translators: %s: field name. */
-				esc_html( sprintf( __( 'Generate %s (AI)', 'wp-image-alt-text' ), $label ) ),
+				esc_html( sprintf( __( 'Generate %s (AI)', 'altpilot' ), $label ) ),
 				/* translators: %s: field name. */
-				esc_html( sprintf( __( 'Use in %s ↑', 'wp-image-alt-text' ), $label ) ),
-				esc_html__( 'Regenerate', 'wp-image-alt-text' )
+				esc_html( sprintf( __( 'Use in %s ↑', 'altpilot' ), $label ) ),
+				esc_html__( 'Regenerate', 'altpilot' )
 			);
 		}
 
 		$fields['wpiat_generate'] = array(
-			'label' => __( 'AI Fields', 'wp-image-alt-text' ),
+			'label' => __( 'AI Fields', 'altpilot' ),
 			'input' => 'html',
 			'html'  => '<div class="wpiat-media-panel">' . $boxes . '</div>',
-			'helps' => __( 'Generate a suggestion for each enabled field, then click “Use in …” to push it into that field. Manage which fields appear under Media → Alt Text (AI) → Settings.', 'wp-image-alt-text' ),
+			'helps' => __( 'Generate a suggestion for each enabled field, then click “Use in …” to push it into that field. Manage which fields appear under Media → Alt Text (AI) → Settings.', 'altpilot' ),
 		);
 
 		return $fields;
@@ -126,7 +126,7 @@ class WPIAT_Media_Integration {
 	 * @return array
 	 */
 	public function register_bulk_action( $actions ) {
-		$actions['wpiat_generate'] = __( 'Generate alt text (AI)', 'wp-image-alt-text' );
+		$actions['wpiat_generate'] = __( 'Generate alt text (AI)', 'altpilot' );
 		return $actions;
 	}
 
@@ -173,7 +173,7 @@ class WPIAT_Media_Integration {
 			esc_html(
 				sprintf(
 					/* translators: %d: number of images updated. */
-					_n( 'Alt text generated for %d image.', 'Alt text generated for %d images.', $done, 'wp-image-alt-text' ),
+					_n( 'Alt text generated for %d image.', 'Alt text generated for %d images.', $done, 'altpilot' ),
 					$done
 				)
 			)

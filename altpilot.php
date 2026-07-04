@@ -1,16 +1,16 @@
 <?php
 /**
- * Plugin Name:       WP Image Alt Text — Onylogy Studio
- * Plugin URI:        https://github.com/ehasan28/wp-image-alt-text
- * Description:        Generate accurate image alt text for your whole Media Library using free (or paid) AI vision models. Bring your own API key. Review or auto-apply. 100% free & open source.
- * Version:           1.4.0
+ * Plugin Name:       AltPilot – AI Alt Text Generator for Images & SEO
+ * Plugin URI:        https://github.com/ehasan28/altpilot
+ * Description:        Generate accurate image alt text (plus optional caption, description and title) for your whole Media Library using free or paid AI vision models. Bring your own API key. 100% free & open source.
+ * Version:           1.4.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Ehasanul Haque
  * Author URI:        https://onylogy.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       wp-image-alt-text
+ * Text Domain:       altpilot
  * Domain Path:       /languages
  *
  * @package WP_Image_Alt_Text
@@ -19,7 +19,7 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
-define( 'WPIAT_VERSION', '1.4.0' );
+define( 'WPIAT_VERSION', '1.4.1' );
 define( 'WPIAT_FILE', __FILE__ );
 define( 'WPIAT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WPIAT_URL', plugin_dir_url( __FILE__ ) );

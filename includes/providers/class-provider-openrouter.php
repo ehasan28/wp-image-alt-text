@@ -37,7 +37,7 @@ class WPIAT_Provider_OpenRouter extends WPIAT_Provider_OpenAI_Compatible {
 	protected function extra_headers() {
 		return array(
 			'HTTP-Referer' => home_url(),
-			'X-Title'      => 'WP Image Alt Text',
+			'X-Title'      => 'AltPilot',
 		);
 	}
 

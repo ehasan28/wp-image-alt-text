@@ -130,20 +130,11 @@ final class WPIAT_Plugin {
 	 * Register global hooks.
 	 */
 	private function hooks() {
-		add_action( 'init', array( $this, 'load_textdomain' ) );
-
 		// Auto-generate on new uploads when enabled.
 		add_action( 'add_attachment', array( $this, 'maybe_generate_on_upload' ) );
 
 		// "Settings" link on the Plugins list row.
 		add_filter( 'plugin_action_links_' . WPIAT_BASENAME, array( $this, 'action_links' ) );
-	}
-
-	/**
-	 * Load translations.
-	 */
-	public function load_textdomain() {
-		load_plugin_textdomain( 'wp-image-alt-text', false, dirname( WPIAT_BASENAME ) . '/languages' );
 	}
 
 	/**
@@ -170,7 +161,7 @@ final class WPIAT_Plugin {
 	 */
 	public function action_links( $links ) {
 		$url  = admin_url( 'upload.php?page=wpiat-settings' );
-		$link = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'wp-image-alt-text' ) . '</a>';
+		$link = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'altpilot' ) . '</a>';
 		array_unshift( $links, $link );
 		return $links;
 	}

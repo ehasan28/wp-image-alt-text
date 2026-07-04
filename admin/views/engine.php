@@ -10,6 +10,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// This template is included from within WPIAT_Admin_Page::render(); its
+// variables are method-scoped, not global.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+
 $opt             = WPIAT_Settings::OPTION_KEY;
 $active_provider = $settings->get( 'provider' );
 $api_keys        = $settings->get( 'api_keys', array() );
@@ -20,13 +24,13 @@ $api_keys        = $settings->get( 'api_keys', array() );
 	<input type="hidden" name="<?php echo esc_attr( $opt ); ?>[_section]" value="engine" />
 
 	<div class="wpiat-card">
-		<h2><?php esc_html_e( 'AI Provider', 'wp-image-alt-text' ); ?></h2>
-		<p class="wpiat-muted"><?php esc_html_e( 'Bring your own API key. Free or paid keys both work — paid keys unlock higher-quality models.', 'wp-image-alt-text' ); ?></p>
+		<h2><?php esc_html_e( 'AI Provider', 'altpilot' ); ?></h2>
+		<p class="wpiat-muted"><?php esc_html_e( 'Bring your own API key. Free or paid keys both work — paid keys unlock higher-quality models.', 'altpilot' ); ?></p>
 
 		<label class="wpiat-field">
 			<span class="wpiat-label">
-				<?php esc_html_e( 'Provider', 'wp-image-alt-text' ); ?>
-				<?php echo wpiat_tip( __( 'Groq is the default — fast and rarely rate-limited on its free tier. You can switch any time.', 'wp-image-alt-text' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php esc_html_e( 'Provider', 'altpilot' ); ?>
+				<?php echo wpiat_tip( __( 'Groq is the default — fast and rarely rate-limited on its free tier. You can switch any time.', 'altpilot' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</span>
 			<select name="<?php echo esc_attr( $opt ); ?>[provider]" id="wpiat-provider">
 				<?php foreach ( $providers->all() as $p ) : ?>
@@ -39,11 +43,11 @@ $api_keys        = $settings->get( 'api_keys', array() );
 
 		<label class="wpiat-field">
 			<span class="wpiat-label">
-				<?php esc_html_e( 'Model', 'wp-image-alt-text' ); ?>
-				<?php echo wpiat_tip( __( 'Leave on “Provider default” unless you know you want a specific model. Free models are labelled Free.', 'wp-image-alt-text' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php esc_html_e( 'Model', 'altpilot' ); ?>
+				<?php echo wpiat_tip( __( 'Leave on “Provider default” unless you know you want a specific model. Free models are labelled Free.', 'altpilot' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</span>
 			<select name="<?php echo esc_attr( $opt ); ?>[model]" id="wpiat-model">
-				<option value=""><?php esc_html_e( 'Provider default (recommended free model)', 'wp-image-alt-text' ); ?></option>
+				<option value=""><?php esc_html_e( 'Provider default (recommended free model)', 'altpilot' ); ?></option>
 				<?php
 				foreach ( $providers->all() as $p ) :
 					foreach ( $p->models() as $m ) :
@@ -54,21 +58,21 @@ $api_keys        = $settings->get( 'api_keys', array() );
 							esc_attr( $p->id() ),
 							selected( $settings->get( 'model' ), $m['id'], false ),
 							esc_html( $m['label'] ),
-							'free' === $tier ? esc_html__( 'Free', 'wp-image-alt-text' ) : esc_html__( 'Paid', 'wp-image-alt-text' )
+							'free' === $tier ? esc_html__( 'Free', 'altpilot' ) : esc_html__( 'Paid', 'altpilot' )
 						);
 					endforeach;
 				endforeach;
 				?>
 			</select>
-			<span class="wpiat-help"><?php esc_html_e( 'Models are filtered to the selected provider.', 'wp-image-alt-text' ); ?></span>
+			<span class="wpiat-help"><?php esc_html_e( 'Models are filtered to the selected provider.', 'altpilot' ); ?></span>
 		</label>
 
 		<div class="wpiat-keys">
 			<span class="wpiat-label">
-				<?php esc_html_e( 'API Keys', 'wp-image-alt-text' ); ?>
-				<?php echo wpiat_tip( __( 'Add keys for more than one provider to enable automatic failover. Keys are stored in your own database.', 'wp-image-alt-text' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php esc_html_e( 'API Keys', 'altpilot' ); ?>
+				<?php echo wpiat_tip( __( 'Add keys for more than one provider to enable automatic failover. Keys are stored in your own database.', 'altpilot' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</span>
-			<p class="wpiat-help"><?php esc_html_e( 'If your selected provider is rate-limited or out of quota, the plugin automatically tries the next key you have added.', 'wp-image-alt-text' ); ?></p>
+			<p class="wpiat-help"><?php esc_html_e( 'If your selected provider is rate-limited or out of quota, the plugin automatically tries the next key you have added.', 'altpilot' ); ?></p>
 			<?php foreach ( $providers->all() as $p ) : ?>
 				<?php
 				$pid       = $p->id();
@@ -82,22 +86,22 @@ $api_keys        = $settings->get( 'api_keys', array() );
 							<input
 								type="password"
 								name="<?php echo esc_attr( $opt ); ?>[api_keys][<?php echo esc_attr( $pid ); ?>]"
-								placeholder="<?php echo $has_key ? esc_attr__( '•••••••• (saved — leave blank to keep)', 'wp-image-alt-text' ) : esc_attr__( 'Paste API key', 'wp-image-alt-text' ); ?>"
+								placeholder="<?php echo $has_key ? esc_attr__( '•••••••• (saved — leave blank to keep)', 'altpilot' ) : esc_attr__( 'Paste API key', 'altpilot' ); ?>"
 								autocomplete="off"
 								<?php echo $key_const ? 'disabled' : ''; ?>
 							/>
 							<?php if ( $has_key && ! $key_const ) : ?>
 								<input type="hidden" class="wpiat-key-remove-flag" name="<?php echo esc_attr( $opt ); ?>[api_keys_remove][<?php echo esc_attr( $pid ); ?>]" value="0" />
-								<button type="button" class="wpiat-key-clear" aria-label="<?php esc_attr_e( 'Remove saved key', 'wp-image-alt-text' ); ?>" title="<?php esc_attr_e( 'Remove saved key', 'wp-image-alt-text' ); ?>">&times;</button>
+								<button type="button" class="wpiat-key-clear" aria-label="<?php esc_attr_e( 'Remove saved key', 'altpilot' ); ?>" title="<?php esc_attr_e( 'Remove saved key', 'altpilot' ); ?>">&times;</button>
 							<?php endif; ?>
 						</span>
 					</label>
 					<?php if ( $key_const ) : ?>
-						<span class="wpiat-pill"><?php esc_html_e( 'Set in wp-config.php', 'wp-image-alt-text' ); ?></span>
+						<span class="wpiat-pill"><?php esc_html_e( 'Set in wp-config.php', 'altpilot' ); ?></span>
 					<?php endif; ?>
-					<span class="wpiat-key-removed-note" hidden><?php esc_html_e( 'Will be removed on Save', 'wp-image-alt-text' ); ?></span>
+					<span class="wpiat-key-removed-note" hidden><?php esc_html_e( 'Will be removed on Save', 'altpilot' ); ?></span>
 					<?php if ( $p->key_url() ) : ?>
-						<a class="wpiat-getkey" href="<?php echo esc_url( $p->key_url() ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Get a free key ↗', 'wp-image-alt-text' ); ?></a>
+						<a class="wpiat-getkey" href="<?php echo esc_url( $p->key_url() ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Get a free key ↗', 'altpilot' ); ?></a>
 					<?php endif; ?>
 				</div>
 			<?php endforeach; ?>
@@ -105,25 +109,25 @@ $api_keys        = $settings->get( 'api_keys', array() );
 	</div>
 
 	<div class="wpiat-card">
-		<h2><?php esc_html_e( 'Bulk performance (rate-limit pacing)', 'wp-image-alt-text' ); ?></h2>
-		<p class="wpiat-muted"><?php esc_html_e( 'Images are processed one at a time — never all at once. These settings control the spacing so free-tier rate limits are not tripped.', 'wp-image-alt-text' ); ?></p>
+		<h2><?php esc_html_e( 'Bulk performance (rate-limit pacing)', 'altpilot' ); ?></h2>
+		<p class="wpiat-muted"><?php esc_html_e( 'Images are processed one at a time — never all at once. These settings control the spacing so free-tier rate limits are not tripped.', 'altpilot' ); ?></p>
 		<div class="wpiat-inline-fields">
 			<label class="wpiat-field">
 				<span class="wpiat-label">
-					<?php esc_html_e( 'Delay between images (ms)', 'wp-image-alt-text' ); ?>
-					<?php echo wpiat_tip( __( 'Pause after each image. 1200 ms ≈ 50 images per minute. Increase if you hit rate limits.', 'wp-image-alt-text' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php esc_html_e( 'Delay between images (ms)', 'altpilot' ); ?>
+					<?php echo wpiat_tip( __( 'Pause after each image. 1200 ms ≈ 50 images per minute. Increase if you hit rate limits.', 'altpilot' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</span>
 				<input type="number" min="0" max="10000" step="100" name="<?php echo esc_attr( $opt ); ?>[throttle_ms]" value="<?php echo esc_attr( $settings->get( 'throttle_ms', 1200 ) ); ?>" />
 			</label>
 			<label class="wpiat-field">
 				<span class="wpiat-label">
-					<?php esc_html_e( 'Longer pause every N images', 'wp-image-alt-text' ); ?>
-					<?php echo wpiat_tip( __( 'After this many images the plugin takes a double-length breather to reset the provider’s per-minute window.', 'wp-image-alt-text' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php esc_html_e( 'Longer pause every N images', 'altpilot' ); ?>
+					<?php echo wpiat_tip( __( 'After this many images the plugin takes a double-length breather to reset the provider’s per-minute window.', 'altpilot' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</span>
 				<input type="number" min="1" max="50" name="<?php echo esc_attr( $opt ); ?>[batch_size]" value="<?php echo esc_attr( $settings->get( 'batch_size', 5 ) ); ?>" />
 			</label>
 		</div>
 	</div>
 
-	<?php submit_button( __( 'Save AI & performance settings', 'wp-image-alt-text' ) ); ?>
+	<?php submit_button( __( 'Save AI & performance settings', 'altpilot' ) ); ?>
 </form>

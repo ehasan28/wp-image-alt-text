@@ -48,8 +48,8 @@ class WPIAT_Admin_Page {
 	public function menu() {
 		add_submenu_page(
 			'upload.php',
-			__( 'WP Image Alt Text', 'wp-image-alt-text' ),
-			__( 'Alt Text (AI)', 'wp-image-alt-text' ),
+			__( 'AltPilot – AI Alt Text', 'altpilot' ),
+			__( 'AltPilot', 'altpilot' ),
 			'upload_files',
 			'wpiat-settings',
 			array( $this, 'render' )
@@ -77,20 +77,20 @@ class WPIAT_Admin_Page {
 				'nonce'       => wp_create_nonce( 'wp_rest' ),
 				'mode'        => $this->settings->get( 'mode', 'review' ),
 				'fieldLabels' => array(
-					'alt'         => __( 'Alt', 'wp-image-alt-text' ),
-					'caption'     => __( 'Caption', 'wp-image-alt-text' ),
-					'description' => __( 'Description', 'wp-image-alt-text' ),
-					'title'       => __( 'Title', 'wp-image-alt-text' ),
+					'alt'         => __( 'Alt', 'altpilot' ),
+					'caption'     => __( 'Caption', 'altpilot' ),
+					'description' => __( 'Description', 'altpilot' ),
+					'title'       => __( 'Title', 'altpilot' ),
 				),
 				'i18n'    => array(
-					'generating' => __( 'Generating…', 'wp-image-alt-text' ),
-					'applied'    => __( 'Saved', 'wp-image-alt-text' ),
-					'save'       => __( 'Save', 'wp-image-alt-text' ),
-					'saveAll'    => __( 'Save all', 'wp-image-alt-text' ),
-					'skipped'    => __( 'Skipped', 'wp-image-alt-text' ),
-					'failed'     => __( 'Failed', 'wp-image-alt-text' ),
-					'done'       => __( 'All done.', 'wp-image-alt-text' ),
-					'paused'     => __( 'Rate limit — pausing', 'wp-image-alt-text' ),
+					'generating' => __( 'Generating…', 'altpilot' ),
+					'applied'    => __( 'Saved', 'altpilot' ),
+					'save'       => __( 'Save', 'altpilot' ),
+					'saveAll'    => __( 'Save all', 'altpilot' ),
+					'skipped'    => __( 'Skipped', 'altpilot' ),
+					'failed'     => __( 'Failed', 'altpilot' ),
+					'done'       => __( 'All done.', 'altpilot' ),
+					'paused'     => __( 'Rate limit — pausing', 'altpilot' ),
 				),
 			)
 		);
@@ -111,15 +111,15 @@ class WPIAT_Admin_Page {
 		$providers = $this->providers;
 
 		echo '<div class="wrap wpiat-wrap">';
-		echo '<h1 class="wpiat-title">' . esc_html__( 'WP Image Alt Text', 'wp-image-alt-text' ) . ' <a class="wpiat-badge" href="https://onylogy.com" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Onylogy Studio', 'wp-image-alt-text' ) . '</a></h1>';
+		echo '<h1 class="wpiat-title">' . esc_html__( 'AltPilot', 'altpilot' ) . ' <a class="wpiat-badge" href="https://onylogy.com" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Onylogy Studio', 'altpilot' ) . '</a></h1>';
 
 		$base = admin_url( 'upload.php?page=wpiat-settings' );
 		$tabs = array(
-			'fields' => __( 'Field Settings', 'wp-image-alt-text' ),
-			'engine' => __( 'AI & Performance', 'wp-image-alt-text' ),
-			'bulk'   => __( 'Bulk Generate', 'wp-image-alt-text' ),
-			'log'    => __( 'Activity Log', 'wp-image-alt-text' ),
-			'guide'  => __( 'Guide & Limits', 'wp-image-alt-text' ),
+			'fields' => __( 'Field Settings', 'altpilot' ),
+			'engine' => __( 'AI & Performance', 'altpilot' ),
+			'bulk'   => __( 'Bulk Generate', 'altpilot' ),
+			'log'    => __( 'Activity Log', 'altpilot' ),
+			'guide'  => __( 'Guide & Limits', 'altpilot' ),
 		);
 		echo '<nav class="wpiat-tabs">';
 		foreach ( $tabs as $slug => $label ) {

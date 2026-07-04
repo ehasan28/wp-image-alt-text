@@ -68,7 +68,7 @@ abstract class WPIAT_Provider_OpenAI_Compatible implements WPIAT_Provider_Interf
 		}
 
 		if ( empty( $image['url'] ) ) {
-			return new WP_Error( 'wpiat_no_url', __( 'Image URL unavailable.', 'wp-image-alt-text' ) );
+			return new WP_Error( 'wpiat_no_url', __( 'Image URL unavailable.', 'altpilot' ) );
 		}
 
 		return array(
@@ -85,11 +85,11 @@ abstract class WPIAT_Provider_OpenAI_Compatible implements WPIAT_Provider_Interf
 	 */
 	protected function encode_base64( $image ) {
 		if ( empty( $image['path'] ) || ! file_exists( $image['path'] ) ) {
-			return new WP_Error( 'wpiat_no_file', __( 'Image file not found on disk.', 'wp-image-alt-text' ) );
+			return new WP_Error( 'wpiat_no_file', __( 'Image file not found on disk.', 'altpilot' ) );
 		}
 		$bytes = file_get_contents( $image['path'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		if ( false === $bytes ) {
-			return new WP_Error( 'wpiat_read_fail', __( 'Could not read image file.', 'wp-image-alt-text' ) );
+			return new WP_Error( 'wpiat_read_fail', __( 'Could not read image file.', 'altpilot' ) );
 		}
 		$mime = ! empty( $image['mime'] ) ? $image['mime'] : 'image/jpeg';
 		return 'data:' . $mime . ';base64,' . base64_encode( $bytes ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
@@ -103,7 +103,7 @@ abstract class WPIAT_Provider_OpenAI_Compatible implements WPIAT_Provider_Interf
 		$model   = ! empty( $args['model'] ) ? $args['model'] : $this->default_model();
 
 		if ( empty( $api_key ) ) {
-			return new WP_Error( 'wpiat_no_key', __( 'No API key configured for this provider.', 'wp-image-alt-text' ) );
+			return new WP_Error( 'wpiat_no_key', __( 'No API key configured for this provider.', 'altpilot' ) );
 		}
 
 		$image_part = $this->image_part( $image );
@@ -170,20 +170,20 @@ abstract class WPIAT_Provider_OpenAI_Compatible implements WPIAT_Provider_Interf
 			if ( 'insufficient_quota' === $type || false !== stripos( $emsg, 'quota' ) || false !== stripos( $emsg, 'billing' ) ) {
 				return new WP_Error(
 					'wpiat_quota',
-					$emsg ? $emsg : __( 'This provider reports no available quota/credit for your key.', 'wp-image-alt-text' ),
+					$emsg ? $emsg : __( 'This provider reports no available quota/credit for your key.', 'altpilot' ),
 					array( 'status' => 402 )
 				);
 			}
 			$retry = (int) wp_remote_retrieve_header( $response, 'retry-after' );
 			return new WP_Error(
 				'wpiat_rate_limited',
-				__( 'Rate limit reached. Pausing.', 'wp-image-alt-text' ),
+				__( 'Rate limit reached. Pausing.', 'altpilot' ),
 				array( 'status' => 429, 'retry_after' => $retry ? $retry : 30 )
 			);
 		}
 
 		if ( $code < 200 || $code >= 300 ) {
-			$msg = isset( $data['error']['message'] ) ? $data['error']['message'] : sprintf( /* translators: %d: HTTP status code. */ __( 'API error (HTTP %d).', 'wp-image-alt-text' ), (int) $code );
+			$msg = isset( $data['error']['message'] ) ? $data['error']['message'] : sprintf( /* translators: %d: HTTP status code. */ __( 'API error (HTTP %d).', 'altpilot' ), (int) $code );
 			return new WP_Error( 'wpiat_api_error', $msg, array( 'status' => $code ) );
 		}
 
@@ -195,7 +195,7 @@ abstract class WPIAT_Provider_OpenAI_Compatible implements WPIAT_Provider_Interf
 
 		$text = trim( (string) $text );
 		if ( '' === $text ) {
-			return new WP_Error( 'wpiat_empty', __( 'The model returned an empty response.', 'wp-image-alt-text' ) );
+			return new WP_Error( 'wpiat_empty', __( 'The model returned an empty response.', 'altpilot' ) );
 		}
 
 		return $text;
