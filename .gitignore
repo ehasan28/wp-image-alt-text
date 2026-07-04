@@ -1,0 +1,17 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Build artifacts
+/*.zip
+node_modules/
+vendor/
+
+# Compiled translations (keep the .pot source; .mo are built)
+*.mo
+
+# Obsidian vault (not part of the plugin)
+.obsidian/

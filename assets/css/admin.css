@@ -1,0 +1,816 @@
+/**
+ * WP Image Alt Text — Onylogy Studio admin styles.
+ * Fluent-inspired, strictly monochrome (black / white / grey). No accent colors.
+ *
+ * @package WP_Image_Alt_Text
+ */
+
+/* The HTML `hidden` attribute must always win over our display rules below,
+ * otherwise toggled elements (results bar, save-all, media output) stay visible. */
+[hidden].wpiat-results-bar,
+[hidden].wpiat-progress-wrap,
+[hidden].wpiat-media-out,
+.wpiat-results-actions [hidden],
+button[hidden] {
+	display: none !important;
+}
+
+.wpiat-wrap {
+	--wpiat-ink: #1a1a1a;
+	--wpiat-ink-soft: #555;
+	--wpiat-muted: #767676;
+	--wpiat-line: #e4e4e7;
+	--wpiat-bg: #fff;
+	--wpiat-bg-soft: #f7f7f8;
+	--wpiat-shadow: 0 1px 2px rgba( 0, 0, 0, 0.04 ), 0 4px 14px rgba( 0, 0, 0, 0.04 );
+	max-width: 860px;
+	color: var( --wpiat-ink );
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.wpiat-title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-weight: 600;
+}
+
+.wpiat-badge {
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var( --wpiat-muted );
+	border: 1px solid var( --wpiat-line );
+	border-radius: 999px;
+	padding: 3px 10px;
+	text-decoration: none;
+}
+
+a.wpiat-badge:hover {
+	color: var( --wpiat-ink );
+	border-color: var( --wpiat-ink-soft );
+}
+
+/* Tabs */
+.wpiat-tabs {
+	display: flex;
+	gap: 4px;
+	margin: 18px 0 22px;
+	border-bottom: 1px solid var( --wpiat-line );
+}
+
+.wpiat-tab {
+	padding: 10px 16px;
+	text-decoration: none;
+	color: var( --wpiat-ink-soft );
+	font-weight: 500;
+	border-bottom: 2px solid transparent;
+	margin-bottom: -1px;
+}
+
+.wpiat-tab:hover {
+	color: var( --wpiat-ink );
+}
+
+.wpiat-tab.is-active {
+	color: var( --wpiat-ink );
+	border-bottom-color: var( --wpiat-ink );
+}
+
+/* Cards */
+.wpiat-card {
+	background: var( --wpiat-bg );
+	border: 1px solid var( --wpiat-line );
+	border-radius: 14px;
+	padding: 22px 24px;
+	margin-bottom: 18px;
+	box-shadow: var( --wpiat-shadow );
+}
+
+.wpiat-card h2 {
+	margin: 0 0 4px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.wpiat-muted {
+	color: var( --wpiat-muted );
+	font-size: 13px;
+}
+
+/* Fields */
+.wpiat-field {
+	display: block;
+	margin: 16px 0;
+}
+
+.wpiat-label {
+	display: block;
+	font-weight: 500;
+	font-size: 13px;
+	margin-bottom: 6px;
+}
+
+.wpiat-field input[type="text"],
+.wpiat-field input[type="number"],
+.wpiat-field input[type="password"],
+.wpiat-field select,
+.wpiat-field textarea,
+.wpiat-key-row input[type="password"],
+.wpiat-key-row input[type="text"] {
+	width: 100%;
+	max-width: 480px;
+	border: 1px solid var( --wpiat-line );
+	border-radius: 9px;
+	padding: 8px 11px;
+	background: var( --wpiat-bg );
+	color: var( --wpiat-ink );
+	box-shadow: none;
+}
+
+.wpiat-field input:focus,
+.wpiat-field select:focus,
+.wpiat-field textarea:focus,
+.wpiat-key-row input[type="password"]:focus,
+.wpiat-key-row input[type="text"]:focus {
+	border-color: var( --wpiat-ink-soft );
+	outline: none;
+	box-shadow: 0 0 0 1px var( --wpiat-ink-soft );
+}
+
+.wpiat-help {
+	display: block;
+	color: var( --wpiat-muted );
+	font-size: 12px;
+	margin-top: 5px;
+}
+
+.wpiat-inline-fields {
+	display: flex;
+	gap: 20px;
+	flex-wrap: wrap;
+}
+
+.wpiat-inline-fields .wpiat-field {
+	flex: 1 1 200px;
+}
+
+/* API keys */
+.wpiat-keys {
+	margin-top: 14px;
+}
+
+.wpiat-key-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 0;
+	border-top: 1px solid var( --wpiat-line );
+	flex-wrap: wrap;
+}
+
+.wpiat-key-row label {
+	flex: 1 1 320px;
+}
+
+.wpiat-key-name {
+	display: block;
+	font-size: 12px;
+	color: var( --wpiat-ink-soft );
+	margin-bottom: 4px;
+}
+
+.wpiat-getkey {
+	font-size: 12px;
+	color: var( --wpiat-ink-soft );
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.wpiat-getkey:hover {
+	color: var( --wpiat-ink );
+	text-decoration: underline;
+}
+
+.wpiat-pill {
+	font-size: 11px;
+	color: var( --wpiat-muted );
+	border: 1px solid var( --wpiat-line );
+	border-radius: 999px;
+	padding: 2px 8px;
+}
+
+/* Toggle */
+.wpiat-toggle {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 16px 0;
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.wpiat-toggle input[type="checkbox"] {
+	width: 18px;
+	height: 18px;
+	accent-color: #1a1a1a;
+}
+
+/* Stats */
+.wpiat-stats {
+	display: flex;
+	gap: 14px;
+	margin: 16px 0;
+}
+
+.wpiat-stat {
+	flex: 1;
+	border: 1px solid var( --wpiat-line );
+	border-radius: 12px;
+	padding: 16px;
+	text-align: center;
+	background: var( --wpiat-bg-soft );
+}
+
+.wpiat-stat-num {
+	display: block;
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1;
+}
+
+.wpiat-stat-label {
+	display: block;
+	margin-top: 6px;
+	font-size: 12px;
+	color: var( --wpiat-muted );
+}
+
+/* Buttons (monochrome) */
+.wpiat-wrap .button {
+	border-radius: 9px;
+	border-color: var( --wpiat-line );
+	color: var( --wpiat-ink );
+	background: var( --wpiat-bg );
+}
+
+.wpiat-wrap .button:hover {
+	color: var( --wpiat-ink );
+	border-color: var( --wpiat-ink-soft );
+}
+
+/* Primary comes last + higher specificity so its white text always wins. */
+.wpiat-wrap .button.button-primary,
+.wpiat-wrap .button-primary {
+	background: #1a1a1a;
+	border-color: #1a1a1a;
+	color: #fff;
+	box-shadow: none;
+	text-shadow: none;
+	border-radius: 9px;
+}
+
+.wpiat-wrap .button.button-primary:hover,
+.wpiat-wrap .button-primary:hover {
+	background: #000;
+	border-color: #000;
+	color: #fff;
+}
+
+.wpiat-wrap .button-primary:disabled,
+.wpiat-wrap .button-primary[disabled] {
+	background: #9a9a9a !important;
+	border-color: #9a9a9a !important;
+	color: #fff !important;
+}
+
+.wpiat-actions {
+	display: flex;
+	gap: 10px;
+	margin-top: 16px;
+}
+
+/* Progress */
+.wpiat-progress-wrap {
+	margin-top: 20px;
+}
+
+.wpiat-progress {
+	height: 8px;
+	background: var( --wpiat-bg-soft );
+	border: 1px solid var( --wpiat-line );
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+.wpiat-progress-bar {
+	height: 100%;
+	width: 0;
+	background: #1a1a1a;
+	transition: width 0.25s ease;
+}
+
+.wpiat-progress-meta {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 8px;
+	font-size: 12px;
+	color: var( --wpiat-muted );
+}
+
+/* Results */
+.wpiat-results {
+	margin-top: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+/* One card per image, grouping its fields together. */
+.wpiat-image-group {
+	border: 1px solid var( --wpiat-line );
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: var( --wpiat-shadow );
+}
+
+.wpiat-image-group-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	font-size: 12px;
+	color: var( --wpiat-ink-soft );
+	padding: 8px 12px;
+	background: var( --wpiat-bg-soft );
+	border-bottom: 1px solid var( --wpiat-line );
+}
+
+.wpiat-thumb {
+	width: 38px;
+	height: 38px;
+	object-fit: cover;
+	border-radius: 6px;
+	border: 1px solid var( --wpiat-line );
+	background: #fff;
+	flex: none;
+}
+
+.wpiat-image-group-body {
+	display: flex;
+	flex-direction: column;
+}
+
+.wpiat-image-group-body .wpiat-result-row {
+	border: none;
+	border-bottom: 1px solid var( --wpiat-line );
+	border-radius: 0;
+}
+
+.wpiat-image-group-body .wpiat-result-row:last-child {
+	border-bottom: none;
+}
+
+.wpiat-result-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 12px;
+	border: 1px solid var( --wpiat-line );
+	border-radius: 9px;
+	font-size: 13px;
+}
+
+.wpiat-result-id {
+	font-variant-numeric: tabular-nums;
+	color: var( --wpiat-muted );
+	min-width: 46px;
+}
+
+.wpiat-result-field {
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	color: var( --wpiat-ink-soft );
+	border: 1px solid var( --wpiat-line );
+	border-radius: 6px;
+	padding: 1px 7px;
+	white-space: nowrap;
+	text-align: center;
+	min-width: 78px;
+	box-sizing: border-box;
+}
+
+/* Tooltip ("?" trigger + bubble) */
+.wpiat-tip {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 15px;
+	height: 15px;
+	border-radius: 50%;
+	border: 1px solid var( --wpiat-line );
+	color: var( --wpiat-muted );
+	font-size: 10px;
+	font-weight: 700;
+	cursor: help;
+	margin-left: 5px;
+	position: relative;
+	vertical-align: middle;
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+.wpiat-tip:hover,
+.wpiat-tip:focus {
+	background: var( --wpiat-ink );
+	color: #fff;
+	border-color: var( --wpiat-ink );
+	outline: none;
+}
+
+.wpiat-tip::after {
+	content: attr( data-tip );
+	position: absolute;
+	left: 50%;
+	bottom: calc( 100% + 8px );
+	transform: translateX( -50% );
+	width: 250px;
+	max-width: 60vw;
+	background: #1a1a1a;
+	color: #fff;
+	font-weight: 400;
+	font-size: 12px;
+	line-height: 1.45;
+	text-align: left;
+	padding: 9px 11px;
+	border-radius: 8px;
+	box-shadow: 0 6px 22px rgba( 0, 0, 0, 0.18 );
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.12s ease;
+	z-index: 100;
+	pointer-events: none;
+}
+
+.wpiat-tip:hover::after,
+.wpiat-tip:focus::after {
+	opacity: 1;
+	visibility: visible;
+}
+
+/* Field settings cards */
+.wpiat-section-title {
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var( --wpiat-muted );
+	margin: 24px 2px 2px;
+	font-weight: 600;
+}
+
+.wpiat-field-card-head {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.wpiat-field-title {
+	font-weight: 600;
+	font-size: 14px;
+}
+
+.wpiat-field-note {
+	margin: 2px 0 0;
+	font-size: 12px;
+	color: var( --wpiat-muted );
+}
+
+.wpiat-fields-intro {
+	margin: 4px 2px 0;
+}
+
+.wpiat-field-card-body {
+	margin-top: 8px;
+	padding-top: 10px;
+	border-top: 1px solid var( --wpiat-line );
+}
+
+/* API key input with inline clear (×) button */
+.wpiat-key-input {
+	position: relative;
+	display: inline-block;
+	width: 100%;
+	max-width: 480px;
+}
+
+.wpiat-key-input input[type="password"],
+.wpiat-key-input input[type="text"] {
+	padding-right: 34px;
+}
+
+.wpiat-key-clear {
+	position: absolute;
+	right: 6px;
+	top: 50%;
+	transform: translateY( -50% );
+	width: 22px;
+	height: 22px;
+	border: none;
+	background: transparent;
+	color: var( --wpiat-muted );
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+	border-radius: 50%;
+}
+
+.wpiat-key-clear:hover {
+	color: #fff;
+	background: var( --wpiat-ink );
+}
+
+.wpiat-key-removed-note {
+	font-size: 12px;
+	color: var( --wpiat-muted );
+	font-style: italic;
+}
+
+.wpiat-key-row.is-removing .wpiat-key-input input {
+	opacity: 0.5;
+	text-decoration: line-through;
+}
+
+/* Reset/danger area */
+
+.wpiat-danger {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.wpiat-danger .button {
+	border-color: #c0c0c0;
+}
+
+/* Settings: per-field group */
+.wpiat-fieldset {
+	border: 1px solid var( --wpiat-line );
+	border-radius: 11px;
+	padding: 14px 16px;
+	margin-top: 12px;
+	background: var( --wpiat-bg-soft );
+}
+
+.wpiat-fieldset .wpiat-field {
+	margin: 10px 0 0;
+}
+
+.wpiat-card-advanced {
+	border-style: dashed;
+}
+
+.wpiat-result-input {
+	flex: 1;
+	border: 1px solid var( --wpiat-line );
+	border-radius: 7px;
+	padding: 6px 9px;
+}
+
+.wpiat-result-text {
+	flex: 1;
+	word-break: break-word;
+}
+
+.wpiat-result-row.is-applied {
+	background: var( --wpiat-bg-soft );
+}
+
+.wpiat-result-row.is-failed {
+	border-color: #bdbdbd;
+	border-left: 3px solid #8a8a8a;
+}
+
+.wpiat-result-row.is-failed .wpiat-result-text {
+	color: #6a6a6a;
+}
+
+.wpiat-result-row.is-skipped {
+	opacity: 0.7;
+}
+
+.wpiat-result-remove {
+	border: none;
+	background: transparent;
+	color: var( --wpiat-muted );
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0 4px;
+}
+
+.wpiat-result-remove:hover {
+	color: var( --wpiat-ink );
+}
+
+/* Results toolbar */
+.wpiat-results-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px solid var( --wpiat-line );
+}
+
+.wpiat-note {
+	max-width: 860px;
+	margin-top: 10px;
+}
+
+.wpiat-results-actions {
+	display: flex;
+	gap: 8px;
+}
+
+.wpiat-result-save {
+	white-space: nowrap;
+}
+
+/* Media Library per-field controls */
+.wpiat-media-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.wpiat-media-box + .wpiat-media-box {
+	border-top: 1px solid #e4e4e7;
+	padding-top: 10px;
+}
+
+.wpiat-media-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.wpiat-media-out {
+	margin-top: 8px;
+}
+
+/* Media modal isn't inside .wpiat-wrap, so style its primary button here. */
+.wpiat-media-actions .button-primary {
+	background: #1a1a1a;
+	border-color: #1a1a1a;
+	color: #fff;
+	box-shadow: none;
+	text-shadow: none;
+}
+
+.wpiat-media-actions .button-primary:hover {
+	background: #000;
+	border-color: #000;
+	color: #fff;
+}
+
+.wpiat-media-text {
+	width: 100%;
+	border: 1px solid var( --wpiat-line );
+	border-radius: 8px;
+	padding: 7px 9px;
+}
+
+.wpiat-media-actions {
+	display: flex;
+	gap: 8px;
+	margin-top: 6px;
+}
+
+/* Log toolbar + reverted state */
+.wpiat-log-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.wpiat-log-table tr.wpiat-reverted {
+	opacity: 0.55;
+}
+
+/* Warnings (monochrome) */
+.wpiat-warning {
+	background: var( --wpiat-bg-soft );
+	border: 1px solid var( --wpiat-line );
+	border-left: 3px solid #8a8a8a;
+	border-radius: 9px;
+	padding: 12px 14px;
+	margin: 8px 0 16px;
+	font-size: 13px;
+}
+
+.wpiat-warning a {
+	color: var( --wpiat-ink );
+}
+
+/* Log table */
+.wpiat-log-table {
+	margin-top: 12px;
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+.wpiat-log-table td {
+	vertical-align: middle;
+}
+
+.wpiat-log-thumb-col {
+	width: 48px;
+	padding-right: 0;
+}
+
+.wpiat-thumb-missing {
+	display: inline-block;
+	background: var( --wpiat-bg-soft );
+}
+
+/* Guide & calculator */
+.wpiat-guide-list {
+	margin: 8px 0 0;
+	padding-left: 18px;
+	line-height: 1.6;
+	font-size: 13px;
+}
+
+.wpiat-guide-list li {
+	margin-bottom: 6px;
+}
+
+.wpiat-calc-grid {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 190px, 1fr ) );
+	gap: 12px 18px;
+	margin-top: 12px;
+}
+
+.wpiat-calc-grid .wpiat-field {
+	margin: 0;
+}
+
+.wpiat-calc-fields {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	margin-top: 16px;
+}
+
+.wpiat-calc-fields .wpiat-toggle {
+	margin: 0;
+}
+
+.wpiat-calc-target {
+	margin-top: 16px !important;
+	max-width: 320px;
+}
+
+.wpiat-calc-results {
+	margin-top: 18px;
+	border-top: 1px solid var( --wpiat-line );
+	padding-top: 14px;
+}
+
+.wpiat-calc-row {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 7px 0;
+	border-bottom: 1px solid var( --wpiat-line );
+	font-size: 13px;
+}
+
+.wpiat-calc-k {
+	color: var( --wpiat-ink-soft );
+}
+
+.wpiat-calc-v {
+	font-weight: 600;
+	text-align: right;
+}
+
+.wpiat-calc-note {
+	margin-top: 12px;
+}
+
+/* Inline status on the attachment button */
+.wpiat-inline-status {
+	margin-left: 8px;
+	color: var( --wpiat-muted );
+	font-size: 12px;
+}

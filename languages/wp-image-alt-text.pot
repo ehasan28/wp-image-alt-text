@@ -1,0 +1,889 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Ehasanul Haque
+# This file is distributed under the same license as the WP Image Alt Text package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Image Alt Text\n"
+"Report-Msgid-Bugs-To: https://github.com/ehasan28/wp-image-alt-text\n"
+"POT-Creation-Date: 2026-07-04 16:08+0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: admin/class-admin-page.php:51 admin/class-admin-page.php:114
+msgid "WP Image Alt Text"
+msgstr ""
+
+#: admin/class-admin-page.php:52
+msgid "Alt Text (AI)"
+msgstr ""
+
+#: admin/class-admin-page.php:80
+msgid "Alt"
+msgstr ""
+
+#: admin/class-admin-page.php:81 admin/class-media-integration.php:77
+#: admin/views/bulk.php:19 admin/views/fields.php:117 admin/views/guide.php:85
+msgid "Caption"
+msgstr ""
+
+#: admin/class-admin-page.php:82 admin/class-media-integration.php:78
+#: admin/views/bulk.php:20 admin/views/fields.php:126 admin/views/guide.php:86
+msgid "Description"
+msgstr ""
+
+#: admin/class-admin-page.php:83 admin/class-media-integration.php:79
+#: admin/views/bulk.php:21 admin/views/fields.php:135 admin/views/guide.php:87
+msgid "Title"
+msgstr ""
+
+#: admin/class-admin-page.php:86 admin/class-media-integration.php:54
+msgid "Generating…"
+msgstr ""
+
+#: admin/class-admin-page.php:87
+msgid "Saved"
+msgstr ""
+
+#: admin/class-admin-page.php:88
+msgid "Save"
+msgstr ""
+
+#: admin/class-admin-page.php:89 admin/views/bulk.php:99
+msgid "Save all"
+msgstr ""
+
+#: admin/class-admin-page.php:90
+msgid "Skipped"
+msgstr ""
+
+#: admin/class-admin-page.php:91
+msgid "Failed"
+msgstr ""
+
+#: admin/class-admin-page.php:92
+msgid "All done."
+msgstr ""
+
+#: admin/class-admin-page.php:93
+msgid "Rate limit — pausing"
+msgstr ""
+
+#: admin/class-admin-page.php:114
+msgid "Onylogy Studio"
+msgstr ""
+
+#: admin/class-admin-page.php:118
+msgid "Field Settings"
+msgstr ""
+
+#: admin/class-admin-page.php:119
+msgid "AI & Performance"
+msgstr ""
+
+#: admin/class-admin-page.php:120 admin/views/bulk.php:30
+msgid "Bulk Generate"
+msgstr ""
+
+#: admin/class-admin-page.php:121 admin/views/log.php:16
+msgid "Activity Log"
+msgstr ""
+
+#: admin/class-admin-page.php:122
+msgid "Guide & Limits"
+msgstr ""
+
+#: admin/class-media-integration.php:51 admin/class-media-integration.php:129
+msgid "Generate alt text (AI)"
+msgstr ""
+
+#: admin/class-media-integration.php:52 admin/class-media-integration.php:108
+msgid "Regenerate"
+msgstr ""
+
+#: admin/class-media-integration.php:53
+msgid "Use in Alt Text ↑"
+msgstr ""
+
+#: admin/class-media-integration.php:55
+msgid "Added to Alternative Text."
+msgstr ""
+
+#: admin/class-media-integration.php:56
+msgid "Generation failed:"
+msgstr ""
+
+#: admin/class-media-integration.php:76
+msgid "Alt Text"
+msgstr ""
+
+#: admin/class-media-integration.php:105
+#, php-format
+msgid "Generate %s (AI)"
+msgstr ""
+
+#: admin/class-media-integration.php:107
+#, php-format
+msgid "Use in %s ↑"
+msgstr ""
+
+#: admin/class-media-integration.php:113
+msgid "AI Fields"
+msgstr ""
+
+#: admin/class-media-integration.php:116
+msgid ""
+"Generate a suggestion for each enabled field, then click “Use in …” to push "
+"it into that field. Manage which fields appear under Media → Alt Text (AI) → "
+"Settings."
+msgstr ""
+
+#: admin/class-media-integration.php:176
+#, php-format
+msgid "Alt text generated for %d image."
+msgid_plural "Alt text generated for %d images."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/bulk.php:18 admin/views/guide.php:84
+msgid "Alt text"
+msgstr ""
+
+#: admin/views/bulk.php:36
+#, php-format
+msgid "Generating: %s. Change which fields in Settings."
+msgstr ""
+
+#: admin/views/bulk.php:48
+#, php-format
+msgid ""
+"No API key set for the selected provider. <a href=\"%s\">Add a key in "
+"Settings</a> first."
+msgstr ""
+
+#: admin/views/bulk.php:58
+msgid "Images total"
+msgstr ""
+
+#: admin/views/bulk.php:62
+msgid "Missing alt text"
+msgstr ""
+
+#: admin/views/bulk.php:68
+msgid "Only images that are missing alt text"
+msgstr ""
+
+#: admin/views/bulk.php:76
+#, php-format
+msgid "Current mode: %s. Change it in Settings."
+msgstr ""
+
+#: admin/views/bulk.php:77
+msgid "Review (approve each)"
+msgstr ""
+
+#: admin/views/bulk.php:77
+msgid "Auto (save automatically)"
+msgstr ""
+
+#: admin/views/bulk.php:84
+msgid "Start"
+msgstr ""
+
+#: admin/views/bulk.php:85
+msgid "Stop"
+msgstr ""
+
+#: admin/views/bulk.php:100
+msgid "Clear results"
+msgstr ""
+
+#: admin/views/bulk.php:108
+msgid ""
+"Note: keep this tab open while generating. If you leave and return, an "
+"unfinished run resumes automatically. Results are remembered on this browser "
+"until you clear them."
+msgstr ""
+
+#: admin/views/engine.php:23
+msgid "AI Provider"
+msgstr ""
+
+#: admin/views/engine.php:24
+msgid ""
+"Bring your own API key. Free or paid keys both work — paid keys unlock "
+"higher-quality models."
+msgstr ""
+
+#: admin/views/engine.php:28
+msgid "Provider"
+msgstr ""
+
+#: admin/views/engine.php:29
+msgid ""
+"Groq is the default — fast and rarely rate-limited on its free tier. You can "
+"switch any time."
+msgstr ""
+
+#: admin/views/engine.php:42
+msgid "Model"
+msgstr ""
+
+#: admin/views/engine.php:43
+msgid ""
+"Leave on “Provider default” unless you know you want a specific model. Free "
+"models are labelled Free."
+msgstr ""
+
+#: admin/views/engine.php:46
+msgid "Provider default (recommended free model)"
+msgstr ""
+
+#: admin/views/engine.php:57
+msgid "Free"
+msgstr ""
+
+#: admin/views/engine.php:57
+msgid "Paid"
+msgstr ""
+
+#: admin/views/engine.php:63
+msgid "Models are filtered to the selected provider."
+msgstr ""
+
+#: admin/views/engine.php:68
+msgid "API Keys"
+msgstr ""
+
+#: admin/views/engine.php:69
+msgid ""
+"Add keys for more than one provider to enable automatic failover. Keys are "
+"stored in your own database."
+msgstr ""
+
+#: admin/views/engine.php:71
+msgid ""
+"If your selected provider is rate-limited or out of quota, the plugin "
+"automatically tries the next key you have added."
+msgstr ""
+
+#: admin/views/engine.php:85
+msgid "•••••••• (saved — leave blank to keep)"
+msgstr ""
+
+#: admin/views/engine.php:85
+msgid "Paste API key"
+msgstr ""
+
+#: admin/views/engine.php:91
+msgid "Remove saved key"
+msgstr ""
+
+#: admin/views/engine.php:96
+msgid "Set in wp-config.php"
+msgstr ""
+
+#: admin/views/engine.php:98
+msgid "Will be removed on Save"
+msgstr ""
+
+#: admin/views/engine.php:100
+msgid "Get a free key ↗"
+msgstr ""
+
+#: admin/views/engine.php:108
+msgid "Bulk performance (rate-limit pacing)"
+msgstr ""
+
+#: admin/views/engine.php:109
+msgid ""
+"Images are processed one at a time — never all at once. These settings "
+"control the spacing so free-tier rate limits are not tripped."
+msgstr ""
+
+#: admin/views/engine.php:113 admin/views/guide.php:77
+msgid "Delay between images (ms)"
+msgstr ""
+
+#: admin/views/engine.php:114
+msgid ""
+"Pause after each image. 1200 ms ≈ 50 images per minute. Increase if you hit "
+"rate limits."
+msgstr ""
+
+#: admin/views/engine.php:120
+msgid "Longer pause every N images"
+msgstr ""
+
+#: admin/views/engine.php:121
+msgid ""
+"After this many images the plugin takes a double-length breather to reset "
+"the provider’s per-minute window."
+msgstr ""
+
+#: admin/views/engine.php:128
+msgid "Save AI & performance settings"
+msgstr ""
+
+#: admin/views/fields.php:35
+#, php-format
+msgid ""
+"Turn on to generate the %s field in bulk runs, on upload, and via its button "
+"on the image editor."
+msgstr ""
+
+#: admin/views/fields.php:46
+msgid "When it already has content"
+msgstr ""
+
+#: admin/views/fields.php:47
+msgid ""
+"“Only if empty” protects text you already wrote. “Always regenerate” "
+"overwrites the existing value."
+msgstr ""
+
+#: admin/views/fields.php:50
+msgid "Only if empty (protect existing)"
+msgstr ""
+
+#: admin/views/fields.php:51
+msgid "Always regenerate (overwrite)"
+msgstr ""
+
+#: admin/views/fields.php:57
+msgid "Max characters"
+msgstr ""
+
+#: admin/views/fields.php:65
+msgid "Custom prompt (optional)"
+msgstr ""
+
+#: admin/views/fields.php:66
+msgid ""
+"Advanced: replace the instruction sent to the AI for this field. Leave blank "
+"to use the built-in, optimized prompt."
+msgstr ""
+
+#: admin/views/fields.php:81
+msgid "General behaviour"
+msgstr ""
+
+#: admin/views/fields.php:82
+msgid "These apply to every field below."
+msgstr ""
+
+#: admin/views/fields.php:86
+msgid "Mode"
+msgstr ""
+
+#: admin/views/fields.php:87
+msgid ""
+"Review lets you approve or edit each suggestion before it is saved. Auto "
+"saves generated text immediately."
+msgstr ""
+
+#: admin/views/fields.php:90
+msgid "Review — approve before saving"
+msgstr ""
+
+#: admin/views/fields.php:91
+msgid "Auto — save automatically"
+msgstr ""
+
+#: admin/views/fields.php:97
+msgid "Automatically generate for new uploads"
+msgstr ""
+
+#: admin/views/fields.php:98
+msgid ""
+"When on, each newly uploaded image is processed automatically using the "
+"fields you enable below."
+msgstr ""
+
+#: admin/views/fields.php:102
+msgid "Fields"
+msgstr ""
+
+#: admin/views/fields.php:103
+msgid ""
+"Alternative text is on by default. Caption, Description and Title are "
+"optional — turn on the ones you want."
+msgstr ""
+
+#: admin/views/fields.php:108
+msgid "Alternative text"
+msgstr ""
+
+#: admin/views/fields.php:111
+msgid ""
+"Recommended 80–125 characters for accessibility & SEO. Screen readers "
+"truncate around 125."
+msgstr ""
+
+#: admin/views/fields.php:112
+msgid "Leave blank for the built-in SEO-optimized prompt."
+msgstr ""
+
+#: admin/views/fields.php:113
+msgid "The core field for accessibility and image SEO. Kept on by default."
+msgstr ""
+
+#: admin/views/fields.php:120
+msgid ""
+"Recommended 50–160 characters — one clear sentence readers see under the "
+"image."
+msgstr ""
+
+#: admin/views/fields.php:121
+msgid "Leave blank for the built-in caption prompt."
+msgstr ""
+
+#: admin/views/fields.php:122
+msgid "Optional. Visible text shown beneath the image in many themes."
+msgstr ""
+
+#: admin/views/fields.php:129
+msgid ""
+"Recommended up to ~300 characters (2–3 sentences) for a fuller description."
+msgstr ""
+
+#: admin/views/fields.php:130
+msgid "Leave blank for the built-in description prompt."
+msgstr ""
+
+#: admin/views/fields.php:131
+msgid ""
+"Optional. A longer description used on attachment pages and by some "
+"galleries."
+msgstr ""
+
+#: admin/views/fields.php:138
+msgid "Recommended 50–60 characters, like an SEO title."
+msgstr ""
+
+#: admin/views/fields.php:139
+msgid "Leave blank for the built-in title prompt."
+msgstr ""
+
+#: admin/views/fields.php:140
+msgid ""
+"Optional. The Title usually mirrors the file name — only enable this if you "
+"want the AI to rewrite it."
+msgstr ""
+
+#: admin/views/fields.php:144
+msgid "Save field settings"
+msgstr ""
+
+#: admin/views/fields.php:148
+msgid "Reset"
+msgstr ""
+
+#: admin/views/fields.php:151
+msgid ""
+"Restore every plugin setting (provider, keys, fields, prompts, lengths, "
+"pacing) to its default and clear the activity log — the fresh, first-install "
+"experience. It does NOT change any text already saved on your images."
+msgstr ""
+
+#: admin/views/fields.php:153
+msgid "Reset all settings"
+msgstr ""
+
+#: admin/views/guide.php:19
+msgid "How it works"
+msgstr ""
+
+#: admin/views/guide.php:21
+msgid ""
+"The plugin sends each image to the AI provider you configured, using your "
+"own API key, and writes the result into the native WordPress fields "
+"(Alternative Text, Caption, Description, Title)."
+msgstr ""
+
+#: admin/views/guide.php:22
+msgid ""
+"All the fields you enable are produced in ONE request per image. Turning on "
+"Caption and Description costs almost nothing extra — the image is only sent "
+"once."
+msgstr ""
+
+#: admin/views/guide.php:23
+msgid ""
+"Nothing leaves your site until you set a key and press Generate. Text is "
+"stored on your images and remains even if the plugin is removed."
+msgstr ""
+
+#: admin/views/guide.php:28
+msgid "Understanding your usage (from the API log)"
+msgstr ""
+
+#: admin/views/guide.php:29
+msgid "A typical request in your provider log looks like this:"
+msgstr ""
+
+#: admin/views/guide.php:31
+msgid "Input tokens (~800–900):"
+msgstr ""
+
+#: admin/views/guide.php:31
+msgid ""
+"the image encoded as tokens plus the instruction prompt. This is the bulk of "
+"the cost and is the same no matter how many fields you generate."
+msgstr ""
+
+#: admin/views/guide.php:32
+msgid "Output tokens (~25–150):"
+msgstr ""
+
+#: admin/views/guide.php:32
+msgid ""
+"the generated text. Alt text alone is small; adding caption and description "
+"adds a little more."
+msgstr ""
+
+#: admin/views/guide.php:33
+msgid "Latency (~0.5–1.2s):"
+msgstr ""
+
+#: admin/views/guide.php:33
+msgid "time for one image. Normal and fast for Groq."
+msgstr ""
+
+#: admin/views/guide.php:35
+msgid ""
+"Free tiers are limited by requests-per-minute (RPM), requests-per-day (RPD), "
+"tokens-per-minute (TPM) and tokens-per-day (TPD). Per-minute limits reset "
+"every 60 seconds; per-day limits reset once every 24 hours."
+msgstr ""
+
+#: admin/views/guide.php:39
+msgid "Capacity calculator"
+msgstr ""
+
+#: admin/views/guide.php:41
+msgid ""
+"Estimate how many images you can process. Numbers are pre-filled with "
+"typical Groq free-tier limits — for exact figures, copy them from your "
+"provider console (Groq: console.groq.com → Settings → Limits) and paste them "
+"below."
+msgstr ""
+
+#: admin/views/guide.php:47
+msgid "Provider preset"
+msgstr ""
+
+#: admin/views/guide.php:49
+msgid "Groq — Llama 4 Scout (free)"
+msgstr ""
+
+#: admin/views/guide.php:50
+msgid "Google Gemini Flash (free)"
+msgstr ""
+
+#: admin/views/guide.php:51
+msgid "Custom"
+msgstr ""
+
+#: admin/views/guide.php:56
+msgid "Requests / minute (RPM)"
+msgstr ""
+
+#: admin/views/guide.php:60
+msgid "Requests / day (RPD)"
+msgstr ""
+
+#: admin/views/guide.php:64
+msgid "Tokens / minute (TPM)"
+msgstr ""
+
+#: admin/views/guide.php:68
+msgid "Tokens / day (TPD, 0 = none)"
+msgstr ""
+
+#: admin/views/guide.php:73
+msgid "Input tokens per image"
+msgstr ""
+
+#: admin/views/guide.php:83
+msgid "Fields to generate"
+msgstr ""
+
+#: admin/views/guide.php:91
+msgid "I want to process this many images"
+msgstr ""
+
+#: admin/views/guide.php:100
+msgid "Tips to avoid limits"
+msgstr ""
+
+#: admin/views/guide.php:102
+msgid ""
+"If you see rate-limit pauses, increase the \"Delay between images\" on the "
+"AI & Performance tab."
+msgstr ""
+
+#: admin/views/guide.php:103
+msgid ""
+"Add API keys for more than one provider — the plugin automatically fails "
+"over to the next key when one is limited."
+msgstr ""
+
+#: admin/views/guide.php:104
+msgid ""
+"Run big libraries in sessions: if you hit a daily cap, the rest will process "
+"after the daily reset. You can leave and return — an unfinished run resumes "
+"automatically."
+msgstr ""
+
+#: admin/views/guide.php:105
+msgid ""
+"Use “Only images that are missing alt text” so you never spend requests re-"
+"processing done images."
+msgstr ""
+
+#: admin/views/log.php:17
+msgid ""
+"The most recent alt-text changes the plugin applied. Revert restores the "
+"previous value."
+msgstr ""
+
+#: admin/views/log.php:20
+msgid "Clear log"
+msgstr ""
+
+#: admin/views/log.php:25
+msgid "No changes recorded yet."
+msgstr ""
+
+#: admin/views/log.php:31
+msgid "Image"
+msgstr ""
+
+#: admin/views/log.php:32
+msgid "Field"
+msgstr ""
+
+#: admin/views/log.php:33
+msgid "New value"
+msgstr ""
+
+#: admin/views/log.php:34
+msgid "Previous"
+msgstr ""
+
+#: admin/views/log.php:35
+msgid "When"
+msgstr ""
+
+#: admin/views/log.php:62
+msgid "(empty)"
+msgstr ""
+
+#: admin/views/log.php:63
+msgid "ago"
+msgstr ""
+
+#: admin/views/log.php:71
+msgid "Revert"
+msgstr ""
+
+#: includes/class-attachments.php:62
+msgid "Unknown field."
+msgstr ""
+
+#: includes/class-generator.php:78 includes/class-generator.php:193
+msgid "That attachment is not an image."
+msgstr ""
+
+#: includes/class-generator.php:90
+msgid "Already has content (overwrite protection)."
+msgstr ""
+
+#: includes/class-generator.php:139
+msgid "No API key is configured. Add one in Settings."
+msgstr ""
+
+#: includes/class-generator.php:175
+msgid "Generation failed."
+msgstr ""
+
+#: includes/class-generator.php:232
+msgid "Model returned no value for this field."
+msgstr ""
+
+#: includes/class-generator.php:266
+#, php-format
+msgid ""
+"\"alt\": concise alt text under %d characters, no \"image of\" prefix, "
+"describe the actual content."
+msgstr ""
+
+#: includes/class-generator.php:267
+#, php-format
+msgid ""
+"\"caption\": one natural sentence a reader would see under the image, under "
+"%d characters."
+msgstr ""
+
+#: includes/class-generator.php:268
+#, php-format
+msgid ""
+"\"description\": 2–3 sentences describing the image in more detail, under %d "
+"characters."
+msgstr ""
+
+#: includes/class-generator.php:269
+#, php-format
+msgid "\"title\": a short descriptive title under %d characters."
+msgstr ""
+
+#: includes/class-generator.php:279
+msgid ""
+"Look at this image and return ONLY a valid JSON object (no markdown, no "
+"commentary) with these keys:"
+msgstr ""
+
+#: includes/class-generator.php:281
+msgid ""
+"Do not use quotation marks inside values. Base everything on what you "
+"actually see."
+msgstr ""
+
+#: includes/class-generator.php:287
+#, php-format
+msgid "Existing title: %s"
+msgstr ""
+
+#: includes/class-generator.php:290 includes/class-generator.php:441
+#, php-format
+msgid "File name: %s"
+msgstr ""
+
+#: includes/class-generator.php:293
+msgid "Context (use only if consistent with the image):"
+msgstr ""
+
+#: includes/class-generator.php:423
+#, php-format
+msgid ""
+"Write concise, descriptive alt text for this image for accessibility and "
+"SEO. Describe the actual visual content in plain language. Do not start with "
+"\"image of\" or \"picture of\". Do not use quotation marks. Keep it under %d "
+"characters (roughly 16 words), one sentence, no keyword stuffing. Return "
+"only the alt text."
+msgstr ""
+
+#: includes/class-generator.php:426
+msgid ""
+"Write a short, natural caption (one sentence) that a reader would see "
+"beneath this image. Describe what is shown. Return only the caption."
+msgstr ""
+
+#: includes/class-generator.php:427
+msgid ""
+"Write a 2–3 sentence description of this image, covering the main subject "
+"and relevant details. Return only the description."
+msgstr ""
+
+#: includes/class-generator.php:428
+msgid ""
+"Write a short, descriptive title for this image (3–6 words). Return only the "
+"title."
+msgstr ""
+
+#: includes/class-generator.php:438
+#, php-format
+msgid "Image title: %s"
+msgstr ""
+
+#: includes/class-generator.php:445
+msgid "Context (use only if consistent with what you actually see):"
+msgstr ""
+
+#: includes/class-plugin.php:173
+msgid "Settings"
+msgstr ""
+
+#: includes/class-rest.php:227
+msgid "Not an image."
+msgstr ""
+
+#: includes/providers/abstract-openai-compatible.php:71
+msgid "Image URL unavailable."
+msgstr ""
+
+#: includes/providers/abstract-openai-compatible.php:88
+#: includes/providers/class-provider-anthropic.php:50
+#: includes/providers/class-provider-gemini.php:62
+msgid "Image file not found on disk."
+msgstr ""
+
+#: includes/providers/abstract-openai-compatible.php:92
+#: includes/providers/class-provider-anthropic.php:55
+#: includes/providers/class-provider-gemini.php:67
+msgid "Could not read image file."
+msgstr ""
+
+#: includes/providers/abstract-openai-compatible.php:106
+msgid "No API key configured for this provider."
+msgstr ""
+
+#: includes/providers/abstract-openai-compatible.php:173
+msgid "This provider reports no available quota/credit for your key."
+msgstr ""
+
+#: includes/providers/abstract-openai-compatible.php:180
+msgid "Rate limit reached. Pausing."
+msgstr ""
+
+#: includes/providers/abstract-openai-compatible.php:186
+#, php-format
+msgid "API error (HTTP %d)."
+msgstr ""
+
+#: includes/providers/abstract-openai-compatible.php:198
+msgid "The model returned an empty response."
+msgstr ""
+
+#: includes/providers/class-provider-anthropic.php:47
+msgid "No Anthropic API key configured."
+msgstr ""
+
+#: includes/providers/class-provider-anthropic.php:107
+msgid "Anthropic rate limit reached. Pausing."
+msgstr ""
+
+#: includes/providers/class-provider-anthropic.php:113
+#, php-format
+msgid "Anthropic API error (HTTP %d)."
+msgstr ""
+
+#: includes/providers/class-provider-anthropic.php:119
+msgid "Claude returned an empty response."
+msgstr ""
+
+#: includes/providers/class-provider-gemini.php:58
+msgid "No Gemini API key configured."
+msgstr ""
+
+#: includes/providers/class-provider-gemini.php:119
+msgid "Gemini rate limit reached. Pausing."
+msgstr ""
+
+#: includes/providers/class-provider-gemini.php:125
+#, php-format
+msgid "Gemini API error (HTTP %d)."
+msgstr ""
+
+#: includes/providers/class-provider-gemini.php:140
+msgid "Gemini returned an empty response."
+msgstr ""

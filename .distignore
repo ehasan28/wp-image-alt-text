@@ -1,0 +1,12 @@
+# Files excluded from the distributed plugin zip / WordPress.org SVN trunk.
+.git
+.github
+.gitignore
+.distignore
+.wordpress-org
+.DS_Store
+README.md
+node_modules
+vendor
+*.zip
+.obsidian
