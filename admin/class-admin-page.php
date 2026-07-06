@@ -48,8 +48,8 @@ class WPIAT_Admin_Page {
 	public function menu() {
 		add_submenu_page(
 			'upload.php',
-			__( 'AltPilot – AI Alt Text', 'altpilot' ),
-			__( 'AltPilot', 'altpilot' ),
+			__( 'Onylogy Image Alt Text', 'onylogy-image-alt-text' ),
+			__( 'Image Alt Text', 'onylogy-image-alt-text' ),
 			'upload_files',
 			'wpiat-settings',
 			array( $this, 'render' )
@@ -77,20 +77,20 @@ class WPIAT_Admin_Page {
 				'nonce'       => wp_create_nonce( 'wp_rest' ),
 				'mode'        => $this->settings->get( 'mode', 'review' ),
 				'fieldLabels' => array(
-					'alt'         => __( 'Alt', 'altpilot' ),
-					'caption'     => __( 'Caption', 'altpilot' ),
-					'description' => __( 'Description', 'altpilot' ),
-					'title'       => __( 'Title', 'altpilot' ),
+					'alt'         => __( 'Alt', 'onylogy-image-alt-text' ),
+					'caption'     => __( 'Caption', 'onylogy-image-alt-text' ),
+					'description' => __( 'Description', 'onylogy-image-alt-text' ),
+					'title'       => __( 'Title', 'onylogy-image-alt-text' ),
 				),
 				'i18n'    => array(
-					'generating' => __( 'Generating…', 'altpilot' ),
-					'applied'    => __( 'Saved', 'altpilot' ),
-					'save'       => __( 'Save', 'altpilot' ),
-					'saveAll'    => __( 'Save all', 'altpilot' ),
-					'skipped'    => __( 'Skipped', 'altpilot' ),
-					'failed'     => __( 'Failed', 'altpilot' ),
-					'done'       => __( 'All done.', 'altpilot' ),
-					'paused'     => __( 'Rate limit — pausing', 'altpilot' ),
+					'generating' => __( 'Generating…', 'onylogy-image-alt-text' ),
+					'applied'    => __( 'Saved', 'onylogy-image-alt-text' ),
+					'save'       => __( 'Save', 'onylogy-image-alt-text' ),
+					'saveAll'    => __( 'Save all', 'onylogy-image-alt-text' ),
+					'skipped'    => __( 'Skipped', 'onylogy-image-alt-text' ),
+					'failed'     => __( 'Failed', 'onylogy-image-alt-text' ),
+					'done'       => __( 'All done.', 'onylogy-image-alt-text' ),
+					'paused'     => __( 'Rate limit — pausing', 'onylogy-image-alt-text' ),
 				),
 			)
 		);
@@ -111,15 +111,15 @@ class WPIAT_Admin_Page {
 		$providers = $this->providers;
 
 		echo '<div class="wrap wpiat-wrap">';
-		echo '<h1 class="wpiat-title">' . esc_html__( 'AltPilot', 'altpilot' ) . ' <a class="wpiat-badge" href="https://onylogy.com" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Onylogy Studio', 'altpilot' ) . '</a></h1>';
+		echo '<h1 class="wpiat-title">' . esc_html__( 'Onylogy Image Alt Text', 'onylogy-image-alt-text' ) . ' <a class="wpiat-badge" href="https://onylogy.com" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Onylogy Studio', 'onylogy-image-alt-text' ) . '</a></h1>';
 
 		$base = admin_url( 'upload.php?page=wpiat-settings' );
 		$tabs = array(
-			'fields' => __( 'Field Settings', 'altpilot' ),
-			'engine' => __( 'AI & Performance', 'altpilot' ),
-			'bulk'   => __( 'Bulk Generate', 'altpilot' ),
-			'log'    => __( 'Activity Log', 'altpilot' ),
-			'guide'  => __( 'Guide & Limits', 'altpilot' ),
+			'fields' => __( 'Field Settings', 'onylogy-image-alt-text' ),
+			'engine' => __( 'AI & Performance', 'onylogy-image-alt-text' ),
+			'bulk'   => __( 'Bulk Generate', 'onylogy-image-alt-text' ),
+			'log'    => __( 'Activity Log', 'onylogy-image-alt-text' ),
+			'guide'  => __( 'Guide & Limits', 'onylogy-image-alt-text' ),
 		);
 		echo '<nav class="wpiat-tabs">';
 		foreach ( $tabs as $slug => $label ) {

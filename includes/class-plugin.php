@@ -161,7 +161,7 @@ final class WPIAT_Plugin {
 	 */
 	public function action_links( $links ) {
 		$url  = admin_url( 'upload.php?page=wpiat-settings' );
-		$link = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'altpilot' ) . '</a>';
+		$link = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'onylogy-image-alt-text' ) . '</a>';
 		array_unshift( $links, $link );
 		return $links;
 	}

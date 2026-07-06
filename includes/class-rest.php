@@ -52,12 +52,24 @@ class WPIAT_REST {
 	}
 
 	/**
-	 * Permission check: user can edit media.
+	 * Permission check: user can upload/manage media (baseline for listing).
 	 *
 	 * @return bool
 	 */
 	public function can_manage() {
 		return current_user_can( 'upload_files' );
+	}
+
+	/**
+	 * Permission check for actions that touch a specific attachment: the user
+	 * must be allowed to edit that exact attachment, not merely upload files.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return bool
+	 */
+	public function can_edit_attachment( $request ) {
+		$id = (int) $request['id'];
+		return $id > 0 && current_user_can( 'edit_post', $id );
 	}
 
 	/**
@@ -69,7 +81,7 @@ class WPIAT_REST {
 			'/generate',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
-				'permission_callback' => array( $this, 'can_manage' ),
+				'permission_callback' => array( $this, 'can_edit_attachment' ),
 				'callback'            => array( $this, 'generate' ),
 				'args'                => array(
 					'id'    => array( 'required' => true, 'type' => 'integer' ),
@@ -85,7 +97,7 @@ class WPIAT_REST {
 			'/generate-fields',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
-				'permission_callback' => array( $this, 'can_manage' ),
+				'permission_callback' => array( $this, 'can_edit_attachment' ),
 				'callback'            => array( $this, 'generate_fields' ),
 				'args'                => array(
 					'id'    => array( 'required' => true, 'type' => 'integer' ),
@@ -100,7 +112,7 @@ class WPIAT_REST {
 			'/apply',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
-				'permission_callback' => array( $this, 'can_manage' ),
+				'permission_callback' => array( $this, 'can_edit_attachment' ),
 				'callback'            => array( $this, 'apply' ),
 				'args'                => array(
 					'id'    => array( 'required' => true, 'type' => 'integer' ),
@@ -125,7 +137,7 @@ class WPIAT_REST {
 			'/clear-log',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
-				'permission_callback' => array( $this, 'can_manage' ),
+				'permission_callback' => array( $this, 'can_reset' ),
 				'callback'            => array( $this, 'clear_log' ),
 			)
 		);
@@ -224,7 +236,7 @@ class WPIAT_REST {
 		$text  = (string) $req->get_param( 'text' );
 
 		if ( ! wp_attachment_is_image( $id ) ) {
-			return new WP_Error( 'wpiat_not_image', __( 'Not an image.', 'altpilot' ), array( 'status' => 400 ) );
+			return new WP_Error( 'wpiat_not_image', __( 'Not an image.', 'onylogy-image-alt-text' ), array( 'status' => 400 ) );
 		}
 
 		$old   = $this->attachments->get_field( $id, $field );

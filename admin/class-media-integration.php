@@ -48,12 +48,12 @@ class WPIAT_Media_Integration {
 				'nonce'   => wp_create_nonce( 'wp_rest' ),
 				'mode'    => wpiat()->settings->get( 'mode', 'review' ),
 				'i18n'    => array(
-					'generate'   => __( 'Generate alt text (AI)', 'altpilot' ),
-					'regenerate' => __( 'Regenerate', 'altpilot' ),
-					'push'       => __( 'Use in Alt Text ↑', 'altpilot' ),
-					'generating' => __( 'Generating…', 'altpilot' ),
-					'pushed'     => __( 'Added to Alternative Text.', 'altpilot' ),
-					'error'      => __( 'Generation failed:', 'altpilot' ),
+					'generate'   => __( 'Generate alt text (AI)', 'onylogy-image-alt-text' ),
+					'regenerate' => __( 'Regenerate', 'onylogy-image-alt-text' ),
+					'push'       => __( 'Use in Alt Text ↑', 'onylogy-image-alt-text' ),
+					'generating' => __( 'Generating…', 'onylogy-image-alt-text' ),
+					'pushed'     => __( 'Added to Alternative Text.', 'onylogy-image-alt-text' ),
+					'error'      => __( 'Generation failed:', 'onylogy-image-alt-text' ),
 				),
 			)
 		);
@@ -73,10 +73,10 @@ class WPIAT_Media_Integration {
 
 		$id     = (int) $post->ID;
 		$labels = array(
-			'alt'         => __( 'Alt Text', 'altpilot' ),
-			'caption'     => __( 'Caption', 'altpilot' ),
-			'description' => __( 'Description', 'altpilot' ),
-			'title'       => __( 'Title', 'altpilot' ),
+			'alt'         => __( 'Alt Text', 'onylogy-image-alt-text' ),
+			'caption'     => __( 'Caption', 'onylogy-image-alt-text' ),
+			'description' => __( 'Description', 'onylogy-image-alt-text' ),
+			'title'       => __( 'Title', 'onylogy-image-alt-text' ),
 		);
 
 		// One control per field the user has enabled in Settings.
@@ -102,18 +102,18 @@ class WPIAT_Media_Integration {
 				$id,
 				esc_attr( $field ),
 				/* translators: %s: field name. */
-				esc_html( sprintf( __( 'Generate %s (AI)', 'altpilot' ), $label ) ),
+				esc_html( sprintf( __( 'Generate %s (AI)', 'onylogy-image-alt-text' ), $label ) ),
 				/* translators: %s: field name. */
-				esc_html( sprintf( __( 'Use in %s ↑', 'altpilot' ), $label ) ),
-				esc_html__( 'Regenerate', 'altpilot' )
+				esc_html( sprintf( __( 'Use in %s ↑', 'onylogy-image-alt-text' ), $label ) ),
+				esc_html__( 'Regenerate', 'onylogy-image-alt-text' )
 			);
 		}
 
 		$fields['wpiat_generate'] = array(
-			'label' => __( 'AI Fields', 'altpilot' ),
+			'label' => __( 'AI Fields', 'onylogy-image-alt-text' ),
 			'input' => 'html',
 			'html'  => '<div class="wpiat-media-panel">' . $boxes . '</div>',
-			'helps' => __( 'Generate a suggestion for each enabled field, then click “Use in …” to push it into that field. Manage which fields appear under Media → Alt Text (AI) → Settings.', 'altpilot' ),
+			'helps' => __( 'Generate a suggestion for each enabled field, then click “Use in …” to push it into that field. Manage which fields appear under Media → Alt Text (AI) → Settings.', 'onylogy-image-alt-text' ),
 		);
 
 		return $fields;
@@ -126,7 +126,7 @@ class WPIAT_Media_Integration {
 	 * @return array
 	 */
 	public function register_bulk_action( $actions ) {
-		$actions['wpiat_generate'] = __( 'Generate alt text (AI)', 'altpilot' );
+		$actions['wpiat_generate'] = __( 'Generate alt text (AI)', 'onylogy-image-alt-text' );
 		return $actions;
 	}
 
@@ -151,7 +151,12 @@ class WPIAT_Media_Integration {
 
 		$done = 0;
 		foreach ( (array) $ids as $id ) {
-			$result = wpiat()->generator->generate_for_attachment( (int) $id, 'alt', array( 'apply' => true ) );
+			$id = (int) $id;
+			// Only touch attachments this user is actually allowed to edit.
+			if ( ! current_user_can( 'edit_post', $id ) ) {
+				continue;
+			}
+			$result = wpiat()->generator->generate_for_attachment( $id, 'alt', array( 'apply' => true ) );
 			if ( ! is_wp_error( $result ) && isset( $result['status'] ) && 'applied' === $result['status'] ) {
 				$done++;
 			}
@@ -173,7 +178,7 @@ class WPIAT_Media_Integration {
 			esc_html(
 				sprintf(
 					/* translators: %d: number of images updated. */
-					_n( 'Alt text generated for %d image.', 'Alt text generated for %d images.', $done, 'altpilot' ),
+					_n( 'Alt text generated for %d image.', 'Alt text generated for %d images.', $done, 'onylogy-image-alt-text' ),
 					$done
 				)
 			)

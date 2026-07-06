@@ -1,14 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR Ehasanul Haque
-# This file is distributed under the same license as the AltPilot package.
+# This file is distributed under the same license as the Onylogy Image Alt Text package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: AltPilot\n"
-"Report-Msgid-Bugs-To: https://github.com/ehasan28/altpilot\n"
-"POT-Creation-Date: 2026-07-04 16:38+0600\n"
+"Project-Id-Version: Onylogy Image Alt Text\n"
+"Report-Msgid-Bugs-To: https://github.com/ehasan28/onylogy-image-alt-text\n"
+"POT-Creation-Date: 2026-07-06 18:12+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,12 +18,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: admin/class-admin-page.php:51
-msgid "AltPilot – AI Alt Text"
+#: admin/class-admin-page.php:51 admin/class-admin-page.php:114
+msgid "Onylogy Image Alt Text"
 msgstr ""
 
-#: admin/class-admin-page.php:52 admin/class-admin-page.php:114
-msgid "AltPilot"
+#: admin/class-admin-page.php:52
+msgid "Image Alt Text"
 msgstr ""
 
 #: admin/class-admin-page.php:80
@@ -146,7 +146,7 @@ msgid ""
 "Settings."
 msgstr ""
 
-#: admin/class-media-integration.php:176
+#: admin/class-media-integration.php:181
 #, php-format
 msgid "Alt text generated for %d image."
 msgid_plural "Alt text generated for %d images."
@@ -813,7 +813,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/class-rest.php:227
+#: includes/class-rest.php:239
 msgid "Not an image."
 msgstr ""
 

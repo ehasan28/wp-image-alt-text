@@ -1,10 +1,10 @@
-=== AltPilot – AI Alt Text Generator for Images & SEO ===
-Contributors: onylogy
+=== Onylogy Image Alt Text ===
+Contributors: ehasan28
 Tags: alt text, accessibility, seo, images, ai
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Generate accurate image alt text for your whole Media Library using free (or pai
 
 == Description ==
 
-AltPilot fills in the **Alternative Text** field for your images automatically, using an AI vision model that actually looks at each picture. It writes into the same native WordPress field you edit by hand — so results work everywhere (SEO plugins, screen readers, themes) and stay even if you remove the plugin.
+Onylogy Image Alt Text fills in the **Alternative Text** field for your images automatically, using an AI vision model that actually looks at each picture. It writes into the same native WordPress field you edit by hand — so results work everywhere (SEO plugins, screen readers, themes) and stay even if you remove the plugin.
 
 **Key features**
 
@@ -22,20 +22,39 @@ AltPilot fills in the **Alternative Text** field for your images automatically, 
 * **Auto-on-upload** — new images get alt text the moment you upload them.
 * **Bring your own key (free or paid).** Choose from many providers — Google Gemini, OpenRouter (Qwen, Gemma, Llama), Groq, Mistral, Together.ai, OpenAI, Anthropic — and paste a free-tier or paid key. Paid keys unlock higher-quality models.
 * **SEO-optimized output** — concise, ~80–125 characters, no "image of" filler, context-aware using the image's title and filename.
-* **Monochrome, distraction-free UI** that matches the WordPress admin.
+* **Automatic failover** — add keys for more than one provider and Onylogy Image Alt Text switches to the next one if a key is rate-limited or out of quota.
+* **Image previews + activity log** — see a thumbnail of every image while you review, and one-click **Revert** any change you don't like.
+* **Guide & Limits tab** — a built-in capacity calculator estimates how many images you can process on your provider's free tier.
+* **Monochrome, distraction-free UI** that matches the WordPress admin. Fully translatable.
+
+**Why alt text matters:** descriptive alternative text is a WCAG 2.1 requirement (1.1.1 Non-text Content) that lets screen-reader users understand your images, and it's a ranking signal for Google Image search. It gives every image accurate, human-quality alt text in minutes instead of hours.
 
 This plugin makes **no external calls** until you configure a provider key and click Generate. Your key is stored in your own site's database (or a wp-config constant).
 
-== Privacy & external services ==
+== External services ==
 
-When you generate text, the selected image is sent to the AI provider **you** configure, using **your** API key. No data is sent anywhere until you set a key and start generation. Review the privacy policy of your chosen provider (Google Gemini, OpenRouter, Groq, Mistral, Together.ai, OpenAI, or Anthropic).
+This plugin relies on a third‑party AI vision service to generate text for your images. It does **not** call any service until you (a) enter an API key for a provider and (b) start generation from the plugin. You choose which single provider is used; the plugin only contacts the one you have selected, using the API key you supply.
+
+**What is sent, and when:** each time you generate for an image (via Bulk Generate, the per‑image buttons, the Media list bulk action, or auto‑on‑upload if you enable it), the plugin sends that image's data and a short text instruction (which may include the image's existing title and file name) to your chosen provider's API. It receives back the generated alt text / caption / description / title. Your API key is sent to authenticate the request. No image data is sent at any other time, and nothing is sent to any provider you have not configured.
+
+You must obtain your own API key from, and agree to the terms of, whichever provider(s) you use:
+
+* **Groq** — used for AI text generation. Terms: https://groq.com/terms-of-use/ · Privacy: https://groq.com/privacy-policy/
+* **Google Gemini** — used for AI text generation. Terms: https://ai.google.dev/gemini-api/terms · Privacy: https://policies.google.com/privacy
+* **OpenRouter** — used for AI text generation. Terms: https://openrouter.ai/terms · Privacy: https://openrouter.ai/privacy
+* **Mistral AI** — used for AI text generation. Terms: https://mistral.ai/terms/ · Privacy: https://mistral.ai/terms/#privacy-policy
+* **Together.ai** — used for AI text generation. Terms: https://www.together.ai/terms-of-service · Privacy: https://www.together.ai/privacy
+* **OpenAI** — used for AI text generation. Terms: https://openai.com/policies/terms-of-use/ · Privacy: https://openai.com/policies/privacy-policy/
+* **Anthropic (Claude)** — used for AI text generation. Terms: https://www.anthropic.com/legal/consumer-terms · Privacy: https://www.anthropic.com/legal/privacy
+
+Your API key is stored in your own site's database, or you may define it as a constant in wp-config.php. The plugin makes no other external requests.
 
 == Installation ==
 
 1. Upload the plugin ZIP via **Plugins → Add New → Upload Plugin**, then activate.
-2. Go to **Media → Alt Text (AI)**.
-3. Pick a provider, paste a free API key, and save.
-4. Use **Bulk Generate**, the per-image button, or the Media list bulk action.
+2. Go to **Media → Image Alt Text**.
+3. On the **AI & Performance** tab, pick a provider and paste a free API key, then Save.
+4. Use **Bulk Generate** for the whole library, the per-image buttons on any attachment, or the Media list bulk action.
 
 == Frequently Asked Questions ==
 
@@ -54,6 +73,30 @@ Yes. Paste a paid key (e.g. OpenAI or Anthropic) and pick a premium model from t
 = Which providers are supported? =
 Groq (default), Google Gemini, OpenRouter (Qwen, Gemma, Llama), Mistral, Together.ai, OpenAI and Anthropic. You bring your own key for any of them.
 
+= Can it also generate captions, descriptions and titles? =
+Yes. Alt text is on by default. On the Field Settings tab you can also enable Caption, Description and Title — each with its own length and overwrite rule. All enabled fields are produced in a single AI request per image, so adding them barely changes your usage.
+
+= Will it slow down my website? =
+No. Generation runs only in the admin area when you click Generate (or on upload, if you enable that). There is zero front-end overhead — it writes plain text into WordPress's native fields and adds nothing to your pages.
+
+= Does it work with my theme, page builder or SEO plugin? =
+Yes. Because it writes to the native WordPress image fields, the text is read by every theme, page builder (Elementor, Gutenberg, etc.), SEO plugin (Yoast, Rank Math, etc.) and screen reader automatically — nothing special to configure.
+
+= What happens if I hit my provider's rate limit? =
+It paces requests to stay within free-tier limits, pauses and retries automatically when a limit is reached, and can fail over to another provider key if you've added one. If you leave and return to the Bulk tab, an unfinished run resumes on its own.
+
+= Can I undo a change I don't like? =
+Yes. The Activity Log shows each change with the image, the new value and the previous value, and a one-click **Revert** restores the old text.
+
+= Is my API key safe? =
+Your key never leaves your site except in the requests you make to your chosen provider. It's stored in your own database, or you can define it as a constant in wp-config.php instead of saving it in the settings.
+
+= What happens to my alt text if I uninstall the plugin? =
+It stays. The text lives in WordPress's native fields, so uninstalling only removes the plugin’s own settings — your images keep their alt text, captions and descriptions.
+
+= Is it translation ready? =
+Yes. All strings are internationalized and a translation template (.pot) is included, so it can be translated into any language.
+
 == Screenshots ==
 
 1. Field Settings — enable Alt, Caption, Description and Title, each with its own overwrite rule, max length and prompt.
@@ -64,6 +107,12 @@ Groq (default), Google Gemini, OpenRouter (Qwen, Gemma, Llama), Mistral, Togethe
 6. Generate directly from the Media Library, per field.
 
 == Changelog ==
+
+= 1.5.0 =
+* Renamed to "Onylogy Image Alt Text" (slug: onylogy-image-alt-text) per WordPress.org plugin review feedback.
+* Added a full "External services" section documenting each AI provider, the data sent, and links to their terms of service and privacy policies.
+* Security: REST endpoints and the Media bulk action now verify the current user can edit each specific attachment (edit_post), and the clear-log action requires manage_options.
+* Set the Contributors field to the plugin author's WordPress.org username.
 
 = 1.4.1 =
 * Renamed to "AltPilot" (slug: altpilot) to meet WordPress.org naming rules, which do not allow "WP" in a plugin name or slug.

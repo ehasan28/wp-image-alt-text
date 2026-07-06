@@ -55,16 +55,16 @@ class WPIAT_Provider_Gemini implements WPIAT_Provider_Interface {
 		$model   = ! empty( $args['model'] ) ? $args['model'] : 'gemini-2.5-flash';
 
 		if ( empty( $api_key ) ) {
-			return new WP_Error( 'wpiat_no_key', __( 'No Gemini API key configured.', 'altpilot' ) );
+			return new WP_Error( 'wpiat_no_key', __( 'No Gemini API key configured.', 'onylogy-image-alt-text' ) );
 		}
 
 		if ( empty( $image['path'] ) || ! file_exists( $image['path'] ) ) {
-			return new WP_Error( 'wpiat_no_file', __( 'Image file not found on disk.', 'altpilot' ) );
+			return new WP_Error( 'wpiat_no_file', __( 'Image file not found on disk.', 'onylogy-image-alt-text' ) );
 		}
 
 		$bytes = file_get_contents( $image['path'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		if ( false === $bytes ) {
-			return new WP_Error( 'wpiat_read_fail', __( 'Could not read image file.', 'altpilot' ) );
+			return new WP_Error( 'wpiat_read_fail', __( 'Could not read image file.', 'onylogy-image-alt-text' ) );
 		}
 		$mime = ! empty( $image['mime'] ) ? $image['mime'] : 'image/jpeg';
 
@@ -116,13 +116,13 @@ class WPIAT_Provider_Gemini implements WPIAT_Provider_Interface {
 			$retry = (int) wp_remote_retrieve_header( $response, 'retry-after' );
 			return new WP_Error(
 				'wpiat_rate_limited',
-				__( 'Gemini rate limit reached. Pausing.', 'altpilot' ),
+				__( 'Gemini rate limit reached. Pausing.', 'onylogy-image-alt-text' ),
 				array( 'status' => 429, 'retry_after' => $retry ? $retry : 30 )
 			);
 		}
 
 		if ( $code < 200 || $code >= 300 ) {
-			$msg = isset( $data['error']['message'] ) ? $data['error']['message'] : sprintf( /* translators: %d: HTTP status code. */ __( 'Gemini API error (HTTP %d).', 'altpilot' ), (int) $code );
+			$msg = isset( $data['error']['message'] ) ? $data['error']['message'] : sprintf( /* translators: %d: HTTP status code. */ __( 'Gemini API error (HTTP %d).', 'onylogy-image-alt-text' ), (int) $code );
 			return new WP_Error( 'wpiat_api_error', $msg, array( 'status' => $code ) );
 		}
 
@@ -137,7 +137,7 @@ class WPIAT_Provider_Gemini implements WPIAT_Provider_Interface {
 
 		$text = trim( $text );
 		if ( '' === $text ) {
-			return new WP_Error( 'wpiat_empty', __( 'Gemini returned an empty response.', 'altpilot' ) );
+			return new WP_Error( 'wpiat_empty', __( 'Gemini returned an empty response.', 'onylogy-image-alt-text' ) );
 		}
 
 		return $text;

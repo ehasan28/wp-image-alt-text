@@ -59,7 +59,7 @@ class WPIAT_Attachments {
 		);
 
 		if ( ! isset( $map[ $field ] ) ) {
-			return new WP_Error( 'wpiat_bad_field', __( 'Unknown field.', 'altpilot' ) );
+			return new WP_Error( 'wpiat_bad_field', __( 'Unknown field.', 'onylogy-image-alt-text' ) );
 		}
 
 		$result = wp_update_post(

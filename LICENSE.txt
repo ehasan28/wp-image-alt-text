@@ -1,4 +1,4 @@
-AltPilot – AI Alt Text Generator for Images & SEO
+Onylogy Image Alt Text
 Copyright (C) 2026 Ehasanul Haque (Onylogy Studio)
 
 This program is free software; you can redistribute it and/or modify it under

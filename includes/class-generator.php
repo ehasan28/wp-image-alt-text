@@ -75,7 +75,7 @@ class WPIAT_Generator {
 		$force         = ! empty( $opts['force'] );
 
 		if ( ! wp_attachment_is_image( $attachment_id ) ) {
-			return new WP_Error( 'wpiat_not_image', __( 'That attachment is not an image.', 'altpilot' ) );
+			return new WP_Error( 'wpiat_not_image', __( 'That attachment is not an image.', 'onylogy-image-alt-text' ) );
 		}
 
 		$current = $this->attachments->get_field( $attachment_id, $field );
@@ -87,7 +87,7 @@ class WPIAT_Generator {
 				'status' => 'skipped',
 				'text'   => $current,
 				'old'    => $current,
-				'reason' => __( 'Already has content (overwrite protection).', 'altpilot' ),
+				'reason' => __( 'Already has content (overwrite protection).', 'onylogy-image-alt-text' ),
 			);
 		}
 
@@ -136,7 +136,7 @@ class WPIAT_Generator {
 	private function run_chain( $image, $prompt ) {
 		$chain = $this->build_provider_chain();
 		if ( empty( $chain ) ) {
-			return new WP_Error( 'wpiat_no_key', __( 'No API key is configured. Add one in Settings.', 'altpilot' ) );
+			return new WP_Error( 'wpiat_no_key', __( 'No API key is configured. Add one in Settings.', 'onylogy-image-alt-text' ) );
 		}
 
 		$last_error   = null;
@@ -172,7 +172,7 @@ class WPIAT_Generator {
 		if ( $rate_limited && $last_error && 'wpiat_rate_limited' !== $last_error->get_error_code() ) {
 			return new WP_Error( 'wpiat_rate_limited', $last_error->get_error_message(), array( 'status' => 429, 'retry_after' => 30 ) );
 		}
-		return $last_error ? $last_error : new WP_Error( 'wpiat_failed', __( 'Generation failed.', 'altpilot' ) );
+		return $last_error ? $last_error : new WP_Error( 'wpiat_failed', __( 'Generation failed.', 'onylogy-image-alt-text' ) );
 	}
 
 	/**
@@ -190,7 +190,7 @@ class WPIAT_Generator {
 		$force         = ! empty( $opts['force'] );
 
 		if ( ! wp_attachment_is_image( $attachment_id ) ) {
-			return new WP_Error( 'wpiat_not_image', __( 'That attachment is not an image.', 'altpilot' ) );
+			return new WP_Error( 'wpiat_not_image', __( 'That attachment is not an image.', 'onylogy-image-alt-text' ) );
 		}
 
 		// Only generate fields that are enabled and (unless forced) pass overwrite protection.
@@ -229,7 +229,7 @@ class WPIAT_Generator {
 			$text = $this->post_process( $text, $field );
 
 			if ( '' === $text ) {
-				$out[ $field ] = array( 'status' => 'failed', 'text' => '', 'old' => $current, 'message' => __( 'Model returned no value for this field.', 'altpilot' ) );
+				$out[ $field ] = array( 'status' => 'failed', 'text' => '', 'old' => $current, 'message' => __( 'Model returned no value for this field.', 'onylogy-image-alt-text' ) );
 				continue;
 			}
 
@@ -264,13 +264,13 @@ class WPIAT_Generator {
 
 		$specs = array(
 			/* translators: %d: maximum number of characters. */
-			'alt'         => sprintf( __( '"alt": concise alt text under %d characters, no "image of" prefix, describe the actual content.', 'altpilot' ), $max_alt ),
+			'alt'         => sprintf( __( '"alt": concise alt text under %d characters, no "image of" prefix, describe the actual content.', 'onylogy-image-alt-text' ), $max_alt ),
 			/* translators: %d: maximum number of characters. */
-			'caption'     => sprintf( __( '"caption": one natural sentence a reader would see under the image, under %d characters.', 'altpilot' ), $max_caption ),
+			'caption'     => sprintf( __( '"caption": one natural sentence a reader would see under the image, under %d characters.', 'onylogy-image-alt-text' ), $max_caption ),
 			/* translators: %d: maximum number of characters. */
-			'description' => sprintf( __( '"description": 2–3 sentences describing the image in more detail, under %d characters.', 'altpilot' ), $max_desc ),
+			'description' => sprintf( __( '"description": 2–3 sentences describing the image in more detail, under %d characters.', 'onylogy-image-alt-text' ), $max_desc ),
 			/* translators: %d: maximum number of characters. */
-			'title'       => sprintf( __( '"title": a short descriptive title under %d characters.', 'altpilot' ), $max_title ),
+			'title'       => sprintf( __( '"title": a short descriptive title under %d characters.', 'onylogy-image-alt-text' ), $max_title ),
 		);
 
 		$lines = array();
@@ -280,23 +280,23 @@ class WPIAT_Generator {
 			}
 		}
 
-		$prompt  = __( 'Look at this image and return ONLY a valid JSON object (no markdown, no commentary) with these keys:', 'altpilot' );
+		$prompt  = __( 'Look at this image and return ONLY a valid JSON object (no markdown, no commentary) with these keys:', 'onylogy-image-alt-text' );
 		$prompt .= "\n" . implode( "\n", $lines );
-		$prompt .= "\n\n" . __( 'Do not use quotation marks inside values. Base everything on what you actually see.', 'altpilot' );
+		$prompt .= "\n\n" . __( 'Do not use quotation marks inside values. Base everything on what you actually see.', 'onylogy-image-alt-text' );
 
 		$title    = get_the_title( $attachment_id );
 		$filename = basename( (string) get_attached_file( $attachment_id ) );
 		$context  = array();
 		if ( $title ) {
 			/* translators: %s: the image's existing title. */
-			$context[] = sprintf( __( 'Existing title: %s', 'altpilot' ), $title );
+			$context[] = sprintf( __( 'Existing title: %s', 'onylogy-image-alt-text' ), $title );
 		}
 		if ( $filename ) {
 			/* translators: %s: the image file name. */
-			$context[] = sprintf( __( 'File name: %s', 'altpilot' ), $filename );
+			$context[] = sprintf( __( 'File name: %s', 'onylogy-image-alt-text' ), $filename );
 		}
 		if ( $context ) {
-			$prompt .= "\n\n" . __( 'Context (use only if consistent with the image):', 'altpilot' ) . ' ' . implode( '; ', $context );
+			$prompt .= "\n\n" . __( 'Context (use only if consistent with the image):', 'onylogy-image-alt-text' ) . ' ' . implode( '; ', $context );
 		}
 
 		/** This filter is documented in build_prompt(). */
@@ -426,12 +426,12 @@ class WPIAT_Generator {
 			$defaults = array(
 				'alt'         => sprintf(
 					/* translators: %d: maximum characters. */
-					__( 'Write concise, descriptive alt text for this image for accessibility and SEO. Describe the actual visual content in plain language. Do not start with "image of" or "picture of". Do not use quotation marks. Keep it under %d characters (roughly 16 words), one sentence, no keyword stuffing. Return only the alt text.', 'altpilot' ),
+					__( 'Write concise, descriptive alt text for this image for accessibility and SEO. Describe the actual visual content in plain language. Do not start with "image of" or "picture of". Do not use quotation marks. Keep it under %d characters (roughly 16 words), one sentence, no keyword stuffing. Return only the alt text.', 'onylogy-image-alt-text' ),
 					$max
 				),
-				'caption'     => __( 'Write a short, natural caption (one sentence) that a reader would see beneath this image. Describe what is shown. Return only the caption.', 'altpilot' ),
-				'description' => __( 'Write a 2–3 sentence description of this image, covering the main subject and relevant details. Return only the description.', 'altpilot' ),
-				'title'       => __( 'Write a short, descriptive title for this image (3–6 words). Return only the title.', 'altpilot' ),
+				'caption'     => __( 'Write a short, natural caption (one sentence) that a reader would see beneath this image. Describe what is shown. Return only the caption.', 'onylogy-image-alt-text' ),
+				'description' => __( 'Write a 2–3 sentence description of this image, covering the main subject and relevant details. Return only the description.', 'onylogy-image-alt-text' ),
+				'title'       => __( 'Write a short, descriptive title for this image (3–6 words). Return only the title.', 'onylogy-image-alt-text' ),
 			);
 			$base = isset( $defaults[ $field ] ) ? $defaults[ $field ] : $defaults['alt'];
 		}
@@ -442,15 +442,15 @@ class WPIAT_Generator {
 		$context  = array();
 		if ( $title ) {
 			/* translators: %s: the image's title. */
-			$context[] = sprintf( __( 'Image title: %s', 'altpilot' ), $title );
+			$context[] = sprintf( __( 'Image title: %s', 'onylogy-image-alt-text' ), $title );
 		}
 		if ( $filename ) {
 			/* translators: %s: the image file name. */
-			$context[] = sprintf( __( 'File name: %s', 'altpilot' ), $filename );
+			$context[] = sprintf( __( 'File name: %s', 'onylogy-image-alt-text' ), $filename );
 		}
 
 		if ( $context ) {
-			$base .= "\n\n" . __( 'Context (use only if consistent with what you actually see):', 'altpilot' ) . ' ' . implode( '; ', $context );
+			$base .= "\n\n" . __( 'Context (use only if consistent with what you actually see):', 'onylogy-image-alt-text' ) . ' ' . implode( '; ', $context );
 		}
 
 		/**
