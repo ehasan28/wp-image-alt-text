@@ -39,7 +39,8 @@ class WPIAT_Media_Integration {
 			return;
 		}
 		wp_enqueue_style( 'wpiat-admin', WPIAT_URL . 'assets/css/admin.css', array(), WPIAT_VERSION );
-		wp_enqueue_script( 'wpiat-media', WPIAT_URL . 'assets/js/media.js', array( 'jquery', 'wp-api-fetch' ), WPIAT_VERSION, true );
+		wp_enqueue_script( 'wpiat-toast', WPIAT_URL . 'assets/js/toast.js', array(), WPIAT_VERSION, true );
+		wp_enqueue_script( 'wpiat-media', WPIAT_URL . 'assets/js/media.js', array( 'jquery', 'wp-api-fetch', 'wpiat-toast' ), WPIAT_VERSION, true );
 		wp_localize_script(
 			'wpiat-media',
 			'WPIAT_MEDIA',

@@ -62,8 +62,17 @@ class WPIAT_Settings {
 			'max_caption_chars'    => 160, // Caption: 50–160.
 			'max_description_chars' => 300, // Description: ~2–3 sentences.
 			'max_title_chars'      => 60,  // Title: meta-title standard 50–60.
-			'batch_size'     => 5,
-			'throttle_ms'    => 1200, // Delay between images to respect free-tier RPM.
+
+			// Bulk pacing.
+			'auto_pace'       => 1,    // Derive the delay from the provider's RPM.
+			'throttle_ms'     => 1500, // Manual delay (used when auto-pace is off).
+			'batch_size'      => 3,    // Take a longer pause after this many images.
+			'batch_pause_sec' => 0,    // Length of that longer pause (0 = off).
+
+			// Provider behaviour. Strict = use only the selected provider. When
+			// fallback is on, other configured keys are used once a provider is
+			// rate-limited (stacking free quotas).
+			'provider_fallback' => 0,
 		);
 	}
 
@@ -248,11 +257,16 @@ class WPIAT_Settings {
 			if ( isset( $input['model'] ) ) {
 				$out['model'] = sanitize_text_field( $input['model'] );
 			}
+			$out['auto_pace']         = empty( $input['auto_pace'] ) ? 0 : 1;
+			$out['provider_fallback'] = empty( $input['provider_fallback'] ) ? 0 : 1;
 			if ( isset( $input['batch_size'] ) ) {
 				$out['batch_size'] = max( 1, min( 50, absint( $input['batch_size'] ) ) );
 			}
+			if ( isset( $input['batch_pause_sec'] ) ) {
+				$out['batch_pause_sec'] = max( 0, min( 300, absint( $input['batch_pause_sec'] ) ) );
+			}
 			if ( isset( $input['throttle_ms'] ) ) {
-				$out['throttle_ms'] = max( 0, min( 10000, absint( $input['throttle_ms'] ) ) );
+				$out['throttle_ms'] = max( 0, min( 30000, absint( $input['throttle_ms'] ) ) );
 			}
 
 			// API keys: merge, preserve existing when a field is left blank.

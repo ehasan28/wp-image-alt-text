@@ -289,16 +289,19 @@ class WPIAT_REST {
 	public function queue( $req ) {
 		$missing_only = (bool) $req->get_param( 'missing_only' );
 		$ids          = $this->attachments->get_image_ids( $missing_only, -1 );
+		$pacing       = wpiat()->pacing();
 
 		return new WP_REST_Response(
 			array(
-				'ok'          => true,
-				'ids'         => $ids,
-				'total'       => count( $ids ),
-				'batch_size'  => (int) $this->settings->get( 'batch_size', 5 ),
-				'throttle_ms' => (int) $this->settings->get( 'throttle_ms', 1200 ),
-				'mode'        => $this->settings->get( 'mode', 'review' ),
-				'fields'      => $this->settings->enabled_fields(),
+				'ok'             => true,
+				'ids'            => $ids,
+				'total'          => count( $ids ),
+				'batch_size'     => (int) $this->settings->get( 'batch_size', 3 ),
+				'batch_pause_ms' => (int) $this->settings->get( 'batch_pause_sec', 0 ) * 1000,
+				'throttle_ms'    => $pacing['throttle_ms'],
+				'capacity'       => $pacing['capacity'],
+				'mode'           => $this->settings->get( 'mode', 'review' ),
+				'fields'         => $this->settings->enabled_fields(),
 			),
 			200
 		);

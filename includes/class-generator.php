@@ -139,10 +139,16 @@ class WPIAT_Generator {
 			return new WP_Error( 'wpiat_no_key', __( 'No API key is configured. Add one in Settings.', 'onylogy-image-alt-text' ) );
 		}
 
-		$last_error   = null;
-		$rate_limited = false;
+		$last_error = null;
+		$tried_any  = false;
 
 		foreach ( $chain as $candidate ) {
+			// During pooling, skip a provider we already know is exhausted.
+			if ( count( $chain ) > 1 && $this->is_exhausted( $candidate['id'] ) ) {
+				continue;
+			}
+			$tried_any = true;
+
 			$result = $candidate['provider']->generate(
 				$image,
 				$prompt,
@@ -158,19 +164,28 @@ class WPIAT_Generator {
 
 			$last_error = $result;
 			$code       = $result->get_error_code();
+			$data       = $result->get_error_data();
 
-			// Errors that won't be fixed by another provider: stop now.
-			if ( in_array( $code, array( 'wpiat_no_file', 'wpiat_not_image', 'wpiat_read_fail' ), true ) ) {
-				return $result;
+			// Rate limit or out of quota: this provider is exhausted. Fail over
+			// to the next configured provider (pooling); otherwise surface it.
+			if ( 'wpiat_rate_limited' === $code || 'wpiat_quota' === $code ) {
+				$back_off = 'wpiat_quota' === $code ? 900 : ( is_array( $data ) && ! empty( $data['retry_after'] ) ? (int) $data['retry_after'] : 60 );
+				$this->mark_exhausted( $candidate['id'], $back_off );
+				continue;
 			}
-			if ( 'wpiat_rate_limited' === $code ) {
-				$rate_limited = true;
-			}
+
+			// Any OTHER error: do NOT silently switch providers — return it, so
+			// the user's selected provider is respected (fixes "it used Gemini").
+			return $result;
 		}
 
-		// Every provider was rate-limited: surface that so the UI pauses.
-		if ( $rate_limited && $last_error && 'wpiat_rate_limited' !== $last_error->get_error_code() ) {
-			return new WP_Error( 'wpiat_rate_limited', $last_error->get_error_message(), array( 'status' => 429, 'retry_after' => 30 ) );
+		// Nothing usable: every configured provider is rate-limited/exhausted.
+		if ( ! $tried_any || ( $last_error && in_array( $last_error->get_error_code(), array( 'wpiat_rate_limited', 'wpiat_quota' ), true ) ) ) {
+			return new WP_Error(
+				'wpiat_rate_limited',
+				__( 'All configured providers are rate-limited right now. Pausing.', 'onylogy-image-alt-text' ),
+				array( 'status' => 429, 'retry_after' => 60 )
+			);
 		}
 		return $last_error ? $last_error : new WP_Error( 'wpiat_failed', __( 'Generation failed.', 'onylogy-image-alt-text' ) );
 	}
@@ -216,13 +231,27 @@ class WPIAT_Generator {
 			'mime' => get_post_mime_type( $attachment_id ),
 		);
 
-		$prompt = $this->build_multi_prompt( array_keys( $targets ), $attachment_id );
-		$raw    = $this->run_chain( $image, $prompt );
-		if ( is_wp_error( $raw ) ) {
-			return $raw; // Rate limit / no key etc. — let the caller handle/pause.
-		}
+		$keys = array_keys( $targets );
 
-		$parsed = $this->parse_json_fields( $raw, array_keys( $targets ) );
+		if ( count( $keys ) === 1 ) {
+			// Only one field: ask for plain text ("return only the alt text").
+			// This avoids JSON entirely, which is where truncated-JSON leaks like
+			// `{"alt": "..."` came from.
+			$field  = $keys[0];
+			$prompt = $this->build_prompt( $field, $attachment_id );
+			$raw    = $this->run_chain( $image, $prompt );
+			if ( is_wp_error( $raw ) ) {
+				return $raw;
+			}
+			$parsed = array( $field => $raw );
+		} else {
+			$prompt = $this->build_multi_prompt( $keys, $attachment_id );
+			$raw    = $this->run_chain( $image, $prompt );
+			if ( is_wp_error( $raw ) ) {
+				return $raw; // Rate limit / no key etc. — let the caller handle/pause.
+			}
+			$parsed = $this->parse_json_fields( $raw, $keys );
+		}
 
 		foreach ( $targets as $field => $current ) {
 			$text = isset( $parsed[ $field ] ) ? $parsed[ $field ] : '';
@@ -329,27 +358,51 @@ class WPIAT_Generator {
 			return $result;
 		}
 
-		// Fallback: parsing failed. Put the whole text into the first field
-		// (usually alt) so at least one field succeeds.
+		// JSON was malformed/truncated. Extract each value with a regex so a
+		// broken response never dumps raw JSON (e.g. `{"alt": "...`) into a field.
 		$result = array();
-		$first  = reset( $fields );
 		foreach ( $fields as $f ) {
-			$result[ $f ] = ( $f === $first ) ? $raw : '';
+			$q = preg_quote( $f, '/' );
+			if ( preg_match( '/"' . $q . '"\s*:\s*"((?:\\\\.|[^"\\\\])*)"/s', $raw, $m ) ) {
+				// Complete "key":"value".
+				$result[ $f ] = $this->json_unescape( $m[1] );
+			} elseif ( preg_match( '/"' . $q . '"\s*:\s*"(.*)$/s', $raw, $m ) ) {
+				// Truncated: value has no closing quote — take the rest, trim junk.
+				$val = preg_replace( '/["}\s]+$/', '', $m[1] );
+				$result[ $f ] = $this->json_unescape( $val );
+			} else {
+				$result[ $f ] = '';
+			}
 		}
 		return $result;
 	}
 
 	/**
+	 * Undo the common JSON string escapes in an extracted value.
+	 *
+	 * @param string $s Value.
+	 * @return string
+	 */
+	private function json_unescape( $s ) {
+		$decoded = json_decode( '"' . str_replace( array( '\\"', '"' ), array( '"', '\\"' ), $s ) . '"' );
+		if ( is_string( $decoded ) ) {
+			return $decoded;
+		}
+		return str_replace( array( '\\"', '\\n', '\\/', '\\\\' ), array( '"', "\n", '/', '\\' ), $s );
+	}
+
+	/**
 	 * Build the ordered list of providers to try.
 	 *
-	 * The active provider comes first (with the configured model if it belongs
-	 * to that provider), followed by every other provider that has a key. This
-	 * gives automatic failover when a key is rate-limited or out of quota.
+	 * Strict mode (default): only the selected provider. Fallback mode: the
+	 * selected provider first, then every other provider that has a key, so the
+	 * queue can stack free quotas when one provider is rate-limited.
 	 *
-	 * @return array[] Each: array( 'provider' => obj, 'api_key' => string, 'model' => string ).
+	 * @return array[] Each: array( 'id' => string, 'provider' => obj, 'api_key' => string, 'model' => string ).
 	 */
 	private function build_provider_chain() {
 		$active_id = $this->settings->get( 'provider' );
+		$fallback  = (bool) $this->settings->get( 'provider_fallback', 0 );
 		$chain     = array();
 		$seen      = array();
 
@@ -367,21 +420,46 @@ class WPIAT_Generator {
 			}
 			$seen[ $id ] = true;
 			$chain[]     = array(
+				'id'       => $id,
 				'provider' => $provider,
 				'api_key'  => $key,
 				'model'    => $use_configured_model ? $this->valid_model_for( $id ) : '',
 			);
 		};
 
-		// Active provider first.
+		// Selected provider first.
 		$add( $active_id, true );
 
-		// Then any other provider that has a key (in registry order).
-		foreach ( $this->providers->all() as $id => $provider ) {
-			$add( $id, false );
+		// Only add other providers when fallback/pooling is enabled.
+		if ( $fallback ) {
+			foreach ( $this->providers->all() as $id => $provider ) {
+				$add( $id, false );
+			}
 		}
 
 		return $chain;
+	}
+
+	/**
+	 * Mark a provider as temporarily exhausted (rate-limited / out of quota) so
+	 * the chain skips it during pooling instead of hammering it.
+	 *
+	 * @param string $id      Provider id.
+	 * @param int    $seconds Back-off duration.
+	 */
+	private function mark_exhausted( $id, $seconds ) {
+		$seconds = max( 30, (int) $seconds );
+		set_transient( 'wpiat_exhausted_' . $id, time() + $seconds, $seconds );
+	}
+
+	/**
+	 * Whether a provider is currently marked exhausted.
+	 *
+	 * @param string $id Provider id.
+	 * @return bool
+	 */
+	private function is_exhausted( $id ) {
+		return (bool) get_transient( 'wpiat_exhausted_' . $id );
 	}
 
 	/**
@@ -471,9 +549,19 @@ class WPIAT_Generator {
 	 * @return string
 	 */
 	private function post_process( $text, $field ) {
+		$text = trim( (string) $text );
+
+		// Safety net: if a JSON fragment slipped through (e.g. `{"alt": "text`),
+		// pull out the value so brackets/keys never reach the saved field.
+		if ( '' !== $text && ( '{' === $text[0] || preg_match( '/^\s*\{?\s*"(?:alt|caption|description|title)"\s*:/i', $text ) ) ) {
+			if ( preg_match( '/"(?:alt|caption|description|title)"\s*:\s*"((?:\\\\.|[^"\\\\])*)"?/is', $text, $m ) ) {
+				$text = $this->json_unescape( $m[1] );
+			}
+		}
+
 		$text = trim( wp_strip_all_tags( $text ) );
-		// Strip wrapping quotes some models add.
-		$text = trim( $text, "\"' \t\n\r" );
+		// Strip wrapping quotes/braces some models add.
+		$text = trim( $text, "{}\"' \t\n\r" );
 		// Remove a leading "Alt text:" style label if present.
 		$text = preg_replace( '/^(alt text|alt|description|caption|title)\s*[:\-]\s*/i', '', $text );
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Onylogy Image Alt Text\n"
 "Report-Msgid-Bugs-To: https://github.com/ehasan28/onylogy-image-alt-text\n"
-"POT-Creation-Date: 2026-07-06 18:12+0600\n"
+"POT-Creation-Date: 2026-07-08 12:28+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: admin/class-admin-page.php:51 admin/class-admin-page.php:114
+#: admin/class-admin-page.php:51 admin/class-admin-page.php:115
 msgid "Onylogy Image Alt Text"
 msgstr ""
 
@@ -26,127 +26,127 @@ msgstr ""
 msgid "Image Alt Text"
 msgstr ""
 
-#: admin/class-admin-page.php:80
+#: admin/class-admin-page.php:81
 msgid "Alt"
 msgstr ""
 
-#: admin/class-admin-page.php:81 admin/class-media-integration.php:77
+#: admin/class-admin-page.php:82 admin/class-media-integration.php:78
 #: admin/views/bulk.php:23 admin/views/fields.php:121 admin/views/guide.php:89
 msgid "Caption"
 msgstr ""
 
-#: admin/class-admin-page.php:82 admin/class-media-integration.php:78
+#: admin/class-admin-page.php:83 admin/class-media-integration.php:79
 #: admin/views/bulk.php:24 admin/views/fields.php:130 admin/views/guide.php:90
 msgid "Description"
 msgstr ""
 
-#: admin/class-admin-page.php:83 admin/class-media-integration.php:79
+#: admin/class-admin-page.php:84 admin/class-media-integration.php:80
 #: admin/views/bulk.php:25 admin/views/fields.php:139 admin/views/guide.php:91
 msgid "Title"
 msgstr ""
 
-#: admin/class-admin-page.php:86 admin/class-media-integration.php:54
+#: admin/class-admin-page.php:87 admin/class-media-integration.php:55
 msgid "Generating…"
 msgstr ""
 
-#: admin/class-admin-page.php:87
+#: admin/class-admin-page.php:88
 msgid "Saved"
 msgstr ""
 
-#: admin/class-admin-page.php:88
+#: admin/class-admin-page.php:89
 msgid "Save"
 msgstr ""
 
-#: admin/class-admin-page.php:89 admin/views/bulk.php:103
+#: admin/class-admin-page.php:90 admin/views/bulk.php:135
 msgid "Save all"
 msgstr ""
 
-#: admin/class-admin-page.php:90
+#: admin/class-admin-page.php:91
 msgid "Skipped"
 msgstr ""
 
-#: admin/class-admin-page.php:91
+#: admin/class-admin-page.php:92
 msgid "Failed"
 msgstr ""
 
-#: admin/class-admin-page.php:92
+#: admin/class-admin-page.php:93
 msgid "All done."
 msgstr ""
 
-#: admin/class-admin-page.php:93
+#: admin/class-admin-page.php:94
 msgid "Rate limit — pausing"
 msgstr ""
 
-#: admin/class-admin-page.php:114
+#: admin/class-admin-page.php:115
 msgid "Onylogy Studio"
 msgstr ""
 
-#: admin/class-admin-page.php:118
+#: admin/class-admin-page.php:119
 msgid "Field Settings"
 msgstr ""
 
-#: admin/class-admin-page.php:119
+#: admin/class-admin-page.php:120
 msgid "AI & Performance"
 msgstr ""
 
-#: admin/class-admin-page.php:120 admin/views/bulk.php:34
+#: admin/class-admin-page.php:121 admin/views/bulk.php:34
 msgid "Bulk Generate"
 msgstr ""
 
-#: admin/class-admin-page.php:121 admin/views/log.php:20
+#: admin/class-admin-page.php:122 admin/views/log.php:20
 msgid "Activity Log"
 msgstr ""
 
-#: admin/class-admin-page.php:122
+#: admin/class-admin-page.php:123
 msgid "Guide & Limits"
 msgstr ""
 
-#: admin/class-media-integration.php:51 admin/class-media-integration.php:129
+#: admin/class-media-integration.php:52 admin/class-media-integration.php:130
 msgid "Generate alt text (AI)"
 msgstr ""
 
-#: admin/class-media-integration.php:52 admin/class-media-integration.php:108
+#: admin/class-media-integration.php:53 admin/class-media-integration.php:109
 msgid "Regenerate"
 msgstr ""
 
-#: admin/class-media-integration.php:53
+#: admin/class-media-integration.php:54
 msgid "Use in Alt Text ↑"
 msgstr ""
 
-#: admin/class-media-integration.php:55
+#: admin/class-media-integration.php:56
 msgid "Added to Alternative Text."
 msgstr ""
 
-#: admin/class-media-integration.php:56
+#: admin/class-media-integration.php:57
 msgid "Generation failed:"
 msgstr ""
 
-#: admin/class-media-integration.php:76
+#: admin/class-media-integration.php:77
 msgid "Alt Text"
 msgstr ""
 
-#: admin/class-media-integration.php:105
+#: admin/class-media-integration.php:106
 #, php-format
 msgid "Generate %s (AI)"
 msgstr ""
 
-#: admin/class-media-integration.php:107
+#: admin/class-media-integration.php:108
 #, php-format
 msgid "Use in %s ↑"
 msgstr ""
 
-#: admin/class-media-integration.php:113
+#: admin/class-media-integration.php:114
 msgid "AI Fields"
 msgstr ""
 
-#: admin/class-media-integration.php:116
+#: admin/class-media-integration.php:117
 msgid ""
 "Generate a suggestion for each enabled field, then click “Use in …” to push "
 "it into that field. Manage which fields appear under Media → Alt Text (AI) → "
 "Settings."
 msgstr ""
 
-#: admin/class-media-integration.php:181
+#: admin/class-media-integration.php:182
 #, php-format
 msgid "Alt text generated for %d image."
 msgid_plural "Alt text generated for %d images."
@@ -194,19 +194,48 @@ msgstr ""
 msgid "Auto (save automatically)"
 msgstr ""
 
-#: admin/views/bulk.php:88
+#: admin/views/bulk.php:95
+msgid "Process up to this many images now"
+msgstr ""
+
+#: admin/views/bulk.php:96
+msgid ""
+"One run processes at most this many images, so you can do a library in daily "
+"chunks that fit your provider’s free limit. 0 = no cap."
+msgstr ""
+
+#: admin/views/bulk.php:103
+msgid ""
+"Your current key(s) have no strict free daily limit — process as many as you "
+"like."
+msgstr ""
+
+#: admin/views/bulk.php:108
+#, php-format
+msgid ""
+"Estimated safe daily total on your current setup: about %s images. (Add keys "
+"or enable pooling in Settings to stack more.)"
+msgstr ""
+
+#: admin/views/bulk.php:113
+msgid ""
+"Add an API key on the AI & Performance tab to see your estimated daily "
+"capacity."
+msgstr ""
+
+#: admin/views/bulk.php:120
 msgid "Start"
 msgstr ""
 
-#: admin/views/bulk.php:89
+#: admin/views/bulk.php:121
 msgid "Stop"
 msgstr ""
 
-#: admin/views/bulk.php:104
+#: admin/views/bulk.php:136
 msgid "Clear results"
 msgstr ""
 
-#: admin/views/bulk.php:112
+#: admin/views/bulk.php:144
 msgid ""
 "Note: keep this tab open while generating. If you leave and return, an "
 "unfinished run resumes automatically. Results are remembered on this browser "
@@ -300,36 +329,70 @@ msgid "Get a free key ↗"
 msgstr ""
 
 #: admin/views/engine.php:112
+msgid "Multiple keys"
+msgstr ""
+
+#: admin/views/engine.php:115
+msgid "Also use my other keys when the selected provider is rate-limited"
+msgstr ""
+
+#: admin/views/engine.php:116
+msgid ""
+"Off (default): only your selected provider is used. On: when the selected "
+"provider hits its limit, the plugin continues with your other keys — "
+"stacking each provider’s free daily quota so a big library finishes sooner."
+msgstr ""
+
+#: admin/views/engine.php:121
 msgid "Bulk performance (rate-limit pacing)"
 msgstr ""
 
-#: admin/views/engine.php:113
+#: admin/views/engine.php:122
 msgid ""
 "Images are processed one at a time — never all at once. These settings "
 "control the spacing so free-tier rate limits are not tripped."
 msgstr ""
 
-#: admin/views/engine.php:117 admin/views/guide.php:81
-msgid "Delay between images (ms)"
+#: admin/views/engine.php:126
+msgid "Auto-pace to my provider’s rate limit (recommended)"
 msgstr ""
 
-#: admin/views/engine.php:118
+#: admin/views/engine.php:127
 msgid ""
-"Pause after each image. 1200 ms ≈ 50 images per minute. Increase if you hit "
-"rate limits."
+"Automatically waits the right amount between images based on your provider’s "
+"requests-per-minute limit, so you rarely hit a rate limit. Turn off to set "
+"the delay yourself below."
 msgstr ""
 
-#: admin/views/engine.php:124
+#: admin/views/engine.php:133
+msgid "Manual delay between images (ms)"
+msgstr ""
+
+#: admin/views/engine.php:134
+msgid ""
+"Used only when auto-pace is off. 1500 ms ≈ 40 images per minute. Increase if "
+"you hit rate limits."
+msgstr ""
+
+#: admin/views/engine.php:140
 msgid "Longer pause every N images"
 msgstr ""
 
-#: admin/views/engine.php:125
-msgid ""
-"After this many images the plugin takes a double-length breather to reset "
-"the provider’s per-minute window."
+#: admin/views/engine.php:141
+msgid "After this many images, take the extra pause set below."
 msgstr ""
 
-#: admin/views/engine.php:132
+#: admin/views/engine.php:147
+msgid "Extra pause (seconds)"
+msgstr ""
+
+#: admin/views/engine.php:148
+msgid ""
+"How long that longer pause lasts. 0 turns it off (auto-pace already spaces "
+"requests)."
+msgstr ""
+
+#: admin/views/engine.php:155
 msgid "Save AI & performance settings"
 msgstr ""
 
@@ -613,6 +676,10 @@ msgstr ""
 msgid "Input tokens per image"
 msgstr ""
 
+#: admin/views/guide.php:81
+msgid "Delay between images (ms)"
+msgstr ""
+
 #: admin/views/guide.php:87
 msgid "Fields to generate"
 msgstr ""
@@ -700,7 +767,7 @@ msgstr ""
 msgid "Unknown field."
 msgstr ""
 
-#: includes/class-generator.php:78 includes/class-generator.php:193
+#: includes/class-generator.php:78 includes/class-generator.php:208
 msgid "That attachment is not an image."
 msgstr ""
 
@@ -712,67 +779,71 @@ msgstr ""
 msgid "No API key is configured. Add one in Settings."
 msgstr ""
 
-#: includes/class-generator.php:175
+#: includes/class-generator.php:186
+msgid "All configured providers are rate-limited right now. Pausing."
+msgstr ""
+
+#: includes/class-generator.php:190
 msgid "Generation failed."
 msgstr ""
 
-#: includes/class-generator.php:232
+#: includes/class-generator.php:261
 msgid "Model returned no value for this field."
 msgstr ""
 
-#: includes/class-generator.php:267
+#: includes/class-generator.php:296
 #, php-format
 msgid ""
 "\"alt\": concise alt text under %d characters, no \"image of\" prefix, "
 "describe the actual content."
 msgstr ""
 
-#: includes/class-generator.php:269
+#: includes/class-generator.php:298
 #, php-format
 msgid ""
 "\"caption\": one natural sentence a reader would see under the image, under "
 "%d characters."
 msgstr ""
 
-#: includes/class-generator.php:271
+#: includes/class-generator.php:300
 #, php-format
 msgid ""
 "\"description\": 2–3 sentences describing the image in more detail, under %d "
 "characters."
 msgstr ""
 
-#: includes/class-generator.php:273
+#: includes/class-generator.php:302
 #, php-format
 msgid "\"title\": a short descriptive title under %d characters."
 msgstr ""
 
-#: includes/class-generator.php:283
+#: includes/class-generator.php:312
 msgid ""
 "Look at this image and return ONLY a valid JSON object (no markdown, no "
 "commentary) with these keys:"
 msgstr ""
 
-#: includes/class-generator.php:285
+#: includes/class-generator.php:314
 msgid ""
 "Do not use quotation marks inside values. Base everything on what you "
 "actually see."
 msgstr ""
 
-#: includes/class-generator.php:292
+#: includes/class-generator.php:321
 #, php-format
 msgid "Existing title: %s"
 msgstr ""
 
-#: includes/class-generator.php:296 includes/class-generator.php:449
+#: includes/class-generator.php:325 includes/class-generator.php:527
 #, php-format
 msgid "File name: %s"
 msgstr ""
 
-#: includes/class-generator.php:299
+#: includes/class-generator.php:328
 msgid "Context (use only if consistent with the image):"
 msgstr ""
 
-#: includes/class-generator.php:429
+#: includes/class-generator.php:507
 #, php-format
 msgid ""
 "Write concise, descriptive alt text for this image for accessibility and "
@@ -782,34 +853,34 @@ msgid ""
 "only the alt text."
 msgstr ""
 
-#: includes/class-generator.php:432
+#: includes/class-generator.php:510
 msgid ""
 "Write a short, natural caption (one sentence) that a reader would see "
 "beneath this image. Describe what is shown. Return only the caption."
 msgstr ""
 
-#: includes/class-generator.php:433
+#: includes/class-generator.php:511
 msgid ""
 "Write a 2–3 sentence description of this image, covering the main subject "
 "and relevant details. Return only the description."
 msgstr ""
 
-#: includes/class-generator.php:434
+#: includes/class-generator.php:512
 msgid ""
 "Write a short, descriptive title for this image (3–6 words). Return only the "
 "title."
 msgstr ""
 
-#: includes/class-generator.php:445
+#: includes/class-generator.php:523
 #, php-format
 msgid "Image title: %s"
 msgstr ""
 
-#: includes/class-generator.php:453
+#: includes/class-generator.php:531
 msgid "Context (use only if consistent with what you actually see):"
 msgstr ""
 
-#: includes/class-plugin.php:164
+#: includes/class-plugin.php:228
 msgid "Settings"
 msgstr ""
 

@@ -24,6 +24,12 @@
 	var uidCounter = 0;
 	var groupCounter = 0;
 
+	function toast( message, type ) {
+		if ( window.wpiatToast ) {
+			window.wpiatToast( message, type );
+		}
+	}
+
 	function $( id ) {
 		return document.getElementById( id );
 	}
@@ -74,8 +80,9 @@
 			mode: cfg.mode,
 			missingOnly: true,
 			stopped: true,
-			throttleMs: 1200,
-			batchSize: 5,
+			throttleMs: 1500,
+			batchSize: 3,
+			batchPauseMs: 0,
 			done: 0,
 			failed: 0,
 			skipped: 0,
@@ -160,6 +167,7 @@
 			els.saveAll.disabled = false;
 			saveState();
 			renderAllResults();
+			toast( pending.length + ' ' + ( pending.length === 1 ? 'field saved' : 'fields saved' ) );
 		} );
 	}
 
@@ -252,8 +260,10 @@
 					row.classList.add( 'is-applied' );
 					save.textContent = '✓';
 					saveState();
+					toast( cfg.i18n.applied );
 				} ).catch( function () {
 					save.disabled = false;
+					toast( cfg.i18n.failed, 'error' );
 				} );
 			} );
 			row.appendChild( save );
@@ -362,13 +372,12 @@
 			saveState();
 
 			if ( state.index < state.ids.length ) {
-				// Delay between each image; a longer breather after every batch so
-				// bursts don't trip free-tier rate limits.
-				var isBatchEnd = state.batchSize > 0 && state.index % state.batchSize === 0;
-				var delay = isBatchEnd ? state.throttleMs * 2 : state.throttleMs;
+				// Delay between each image; a real, longer pause after every batch.
+				var isBatchEnd = state.batchSize > 0 && state.batchPauseMs > 0 && state.index % state.batchSize === 0;
+				var delay = isBatchEnd ? state.batchPauseMs : state.throttleMs;
 				els.status.textContent = isBatchEnd
-					? 'Batch of ' + state.batchSize + ' done — pausing ' + ( delay / 1000 ) + 's…'
-					: 'Waiting ' + ( delay / 1000 ) + 's before next image…';
+					? 'Batch of ' + state.batchSize + ' done — pausing ' + Math.round( delay / 1000 ) + 's…'
+					: 'Waiting ' + ( delay / 1000 ).toFixed( 1 ) + 's before next image…';
 				await sleep( delay );
 			}
 		}
@@ -393,11 +402,21 @@
 
 		api( '/queue?missing_only=' + ( missingOnly ? '1' : '0' ), 'GET' ).then( function ( res ) {
 			state = defaultState();
-			state.ids = ( res.data && res.data.ids ) || [];
+			var ids = ( res.data && res.data.ids ) || [];
+
+			// Apply the "process up to N now" cap.
+			var limitEl = $( 'wpiat-run-limit' );
+			var cap = limitEl ? parseInt( limitEl.value, 10 ) : 0;
+			if ( cap && cap > 0 && ids.length > cap ) {
+				ids = ids.slice( 0, cap );
+			}
+
+			state.ids = ids;
 			state.mode = res.data.mode;
 			state.missingOnly = missingOnly;
 			state.throttleMs = res.data.throttle_ms;
 			state.batchSize = res.data.batch_size;
+			state.batchPauseMs = res.data.batch_pause_ms || 0;
 			setProgress();
 			saveState();
 			run();
@@ -526,11 +545,14 @@
 							newCell.innerHTML = '<em class="wpiat-muted">reverted to previous</em>';
 						}
 						btn.textContent = '✓';
+						toast( 'Reverted to the previous value' );
 					} else {
 						btn.disabled = false;
+						toast( ( res.data && res.data.message ) || 'Revert failed', 'error' );
 					}
 				} ).catch( function () {
 					btn.disabled = false;
+					toast( 'Revert failed', 'error' );
 				} );
 			} );
 		} );
@@ -543,7 +565,10 @@
 				}
 				clearBtn.disabled = true;
 				api( '/clear-log', 'POST' ).then( function () {
-					window.location.reload();
+					toast( 'Activity log cleared' );
+					setTimeout( function () {
+						window.location.reload();
+					}, 700 );
 				} );
 			} );
 		}
@@ -598,9 +623,10 @@
 			api( '/reset', 'POST' ).then( function ( res ) {
 				if ( res.data && res.data.ok ) {
 					clearState(); // also wipe browser-side bulk results for a clean slate.
-					window.location.href = window.location.pathname + '?page=wpiat-settings&tab=fields';
+					window.location.href = window.location.pathname + '?page=wpiat-settings&tab=fields&wpiat-notice=reset';
 				} else {
 					btn.disabled = false;
+					toast( 'Reset failed', 'error' );
 				}
 			} ).catch( function () {
 				btn.disabled = false;
@@ -741,6 +767,16 @@
 		recalc();
 	}
 
+	function initNotices() {
+		var s = window.location.search;
+		if ( s.indexOf( 'settings-updated=true' ) !== -1 ) {
+			toast( 'Settings saved' );
+		}
+		if ( s.indexOf( 'wpiat-notice=reset' ) !== -1 ) {
+			toast( 'All settings reset to defaults' );
+		}
+	}
+
 	ready( function () {
 		initBulk();
 		initModelFilter();
@@ -748,5 +784,6 @@
 		initReset();
 		initKeys();
 		initCalc();
+		initNotices();
 	} );
 } )();

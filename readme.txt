@@ -4,7 +4,7 @@ Tags: alt text, accessibility, seo, images, ai
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,12 @@ Yes. All strings are internationalized and a translation template (.pot) is incl
 6. Generate directly from the Media Library, per field.
 
 == Changelog ==
+
+= 1.6.0 =
+* Fix: generated text could contain raw JSON like `{"alt": "…` when the model's reply was cut off. Single-field generation no longer uses JSON, multi-field parsing is now robust to truncated JSON, and a final safety scrub guarantees brackets never reach a saved field.
+* Fix: with multiple API keys the selected provider is now respected. By default only your chosen provider is used; a new "also use my other keys when rate-limited" option enables quota pooling across providers.
+* New: toast notifications (bottom-right) for Save, key add/remove, reset, revert and clear log.
+* New: auto-pace bulk runs to your provider's requests-per-minute limit (default on), a real "longer pause every N images" control, and a "process up to N images now" cap with a live daily-capacity estimate on the Bulk Generate page.
 
 = 1.5.0 =
 * Renamed to "Onylogy Image Alt Text" (slug: onylogy-image-alt-text) per WordPress.org plugin review feedback.

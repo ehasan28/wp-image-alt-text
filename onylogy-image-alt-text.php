@@ -3,7 +3,7 @@
  * Plugin Name:       Onylogy Image Alt Text
  * Plugin URI:        https://github.com/ehasan28/onylogy-image-alt-text
  * Description:        Generate accurate image alt text (plus optional caption, description and title) for your whole Media Library using free or paid AI vision models. Bring your own API key. 100% free & open source.
- * Version:           1.5.0
+ * Version:           1.6.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Ehasanul Haque
@@ -19,7 +19,7 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
-define( 'WPIAT_VERSION', '1.5.0' );
+define( 'WPIAT_VERSION', '1.6.0' );
 define( 'WPIAT_FILE', __FILE__ );
 define( 'WPIAT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WPIAT_URL', plugin_dir_url( __FILE__ ) );

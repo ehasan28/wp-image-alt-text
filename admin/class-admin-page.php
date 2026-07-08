@@ -68,7 +68,8 @@ class WPIAT_Admin_Page {
 
 		wp_enqueue_style( 'wpiat-admin', WPIAT_URL . 'assets/css/admin.css', array(), WPIAT_VERSION );
 
-		wp_enqueue_script( 'wpiat-bulk', WPIAT_URL . 'assets/js/bulk.js', array( 'wp-api-fetch' ), WPIAT_VERSION, true );
+		wp_enqueue_script( 'wpiat-toast', WPIAT_URL . 'assets/js/toast.js', array(), WPIAT_VERSION, true );
+		wp_enqueue_script( 'wpiat-bulk', WPIAT_URL . 'assets/js/bulk.js', array( 'wp-api-fetch', 'wpiat-toast' ), WPIAT_VERSION, true );
 		wp_localize_script(
 			'wpiat-bulk',
 			'WPIAT',

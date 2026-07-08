@@ -109,22 +109,45 @@ $api_keys        = $settings->get( 'api_keys', array() );
 	</div>
 
 	<div class="wpiat-card">
+		<h2><?php esc_html_e( 'Multiple keys', 'onylogy-image-alt-text' ); ?></h2>
+		<label class="wpiat-toggle">
+			<input type="checkbox" name="<?php echo esc_attr( $opt ); ?>[provider_fallback]" value="1" <?php checked( $settings->get( 'provider_fallback' ), 1 ); ?> />
+			<span><?php esc_html_e( 'Also use my other keys when the selected provider is rate-limited', 'onylogy-image-alt-text' ); ?></span>
+			<?php echo wpiat_tip( __( 'Off (default): only your selected provider is used. On: when the selected provider hits its limit, the plugin continues with your other keys — stacking each provider’s free daily quota so a big library finishes sooner.', 'onylogy-image-alt-text' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		</label>
+	</div>
+
+	<div class="wpiat-card">
 		<h2><?php esc_html_e( 'Bulk performance (rate-limit pacing)', 'onylogy-image-alt-text' ); ?></h2>
 		<p class="wpiat-muted"><?php esc_html_e( 'Images are processed one at a time — never all at once. These settings control the spacing so free-tier rate limits are not tripped.', 'onylogy-image-alt-text' ); ?></p>
+
+		<label class="wpiat-toggle">
+			<input type="checkbox" name="<?php echo esc_attr( $opt ); ?>[auto_pace]" value="1" <?php checked( $settings->get( 'auto_pace' ), 1 ); ?> />
+			<span><?php esc_html_e( 'Auto-pace to my provider’s rate limit (recommended)', 'onylogy-image-alt-text' ); ?></span>
+			<?php echo wpiat_tip( __( 'Automatically waits the right amount between images based on your provider’s requests-per-minute limit, so you rarely hit a rate limit. Turn off to set the delay yourself below.', 'onylogy-image-alt-text' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		</label>
+
 		<div class="wpiat-inline-fields">
 			<label class="wpiat-field">
 				<span class="wpiat-label">
-					<?php esc_html_e( 'Delay between images (ms)', 'onylogy-image-alt-text' ); ?>
-					<?php echo wpiat_tip( __( 'Pause after each image. 1200 ms ≈ 50 images per minute. Increase if you hit rate limits.', 'onylogy-image-alt-text' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php esc_html_e( 'Manual delay between images (ms)', 'onylogy-image-alt-text' ); ?>
+					<?php echo wpiat_tip( __( 'Used only when auto-pace is off. 1500 ms ≈ 40 images per minute. Increase if you hit rate limits.', 'onylogy-image-alt-text' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</span>
-				<input type="number" min="0" max="10000" step="100" name="<?php echo esc_attr( $opt ); ?>[throttle_ms]" value="<?php echo esc_attr( $settings->get( 'throttle_ms', 1200 ) ); ?>" />
+				<input type="number" min="0" max="30000" step="100" name="<?php echo esc_attr( $opt ); ?>[throttle_ms]" value="<?php echo esc_attr( $settings->get( 'throttle_ms', 1500 ) ); ?>" />
 			</label>
 			<label class="wpiat-field">
 				<span class="wpiat-label">
 					<?php esc_html_e( 'Longer pause every N images', 'onylogy-image-alt-text' ); ?>
-					<?php echo wpiat_tip( __( 'After this many images the plugin takes a double-length breather to reset the provider’s per-minute window.', 'onylogy-image-alt-text' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo wpiat_tip( __( 'After this many images, take the extra pause set below.', 'onylogy-image-alt-text' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</span>
-				<input type="number" min="1" max="50" name="<?php echo esc_attr( $opt ); ?>[batch_size]" value="<?php echo esc_attr( $settings->get( 'batch_size', 5 ) ); ?>" />
+				<input type="number" min="1" max="50" name="<?php echo esc_attr( $opt ); ?>[batch_size]" value="<?php echo esc_attr( $settings->get( 'batch_size', 3 ) ); ?>" />
+			</label>
+			<label class="wpiat-field">
+				<span class="wpiat-label">
+					<?php esc_html_e( 'Extra pause (seconds)', 'onylogy-image-alt-text' ); ?>
+					<?php echo wpiat_tip( __( 'How long that longer pause lasts. 0 turns it off (auto-pace already spaces requests).', 'onylogy-image-alt-text' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</span>
+				<input type="number" min="0" max="300" step="1" name="<?php echo esc_attr( $opt ); ?>[batch_pause_sec]" value="<?php echo esc_attr( $settings->get( 'batch_pause_sec', 0 ) ); ?>" />
 			</label>
 		</div>
 	</div>

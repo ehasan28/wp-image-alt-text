@@ -68,4 +68,34 @@ class WPIAT_Provider_Registry {
 	public function get( $id ) {
 		return isset( $this->providers[ $id ] ) ? $this->providers[ $id ] : null;
 	}
+
+	/**
+	 * Approximate free-tier limits per provider, used to auto-pace bulk runs and
+	 * estimate daily capacity. These are typical published figures and can vary
+	 * by account — treat them as guidance. 0 means "no/unknown limit".
+	 *
+	 * @param string $id Provider id.
+	 * @return array{rpm:int,rpd:int,tpm:int,tpd:int}
+	 */
+	public function free_tier( $id ) {
+		$map = array(
+			'groq'       => array( 'rpm' => 30, 'rpd' => 1000, 'tpm' => 30000, 'tpd' => 500000 ),
+			'gemini'     => array( 'rpm' => 15, 'rpd' => 1500, 'tpm' => 1000000, 'tpd' => 0 ),
+			'openrouter' => array( 'rpm' => 20, 'rpd' => 200, 'tpm' => 0, 'tpd' => 0 ),
+			'mistral'    => array( 'rpm' => 60, 'rpd' => 500, 'tpm' => 500000, 'tpd' => 0 ),
+			'together'   => array( 'rpm' => 60, 'rpd' => 0, 'tpm' => 0, 'tpd' => 0 ),
+			'openai'     => array( 'rpm' => 0, 'rpd' => 0, 'tpm' => 0, 'tpd' => 0 ),
+			'anthropic'  => array( 'rpm' => 0, 'rpd' => 0, 'tpm' => 0, 'tpd' => 0 ),
+		);
+
+		$limits = isset( $map[ $id ] ) ? $map[ $id ] : array( 'rpm' => 0, 'rpd' => 0, 'tpm' => 0, 'tpd' => 0 );
+
+		/**
+		 * Filter a provider's free-tier limits (rpm/rpd/tpm/tpd).
+		 *
+		 * @param array  $limits Limits array.
+		 * @param string $id     Provider id.
+		 */
+		return apply_filters( 'wpiat_provider_free_tier', $limits, $id );
+	}
 }

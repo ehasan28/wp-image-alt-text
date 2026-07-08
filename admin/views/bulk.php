@@ -84,6 +84,38 @@ foreach ( $settings->enabled_fields() as $f ) {
 		?>
 	</p>
 
+	<?php
+	$pacing      = wpiat()->pacing();
+	$capacity    = (int) $pacing['capacity'];
+	$default_run = $capacity > 0 ? min( max( $missing, 1 ), $capacity ) : min( max( $missing, 1 ), 100 );
+	?>
+	<div class="wpiat-run-controls">
+		<label class="wpiat-field wpiat-run-limit-field">
+			<span class="wpiat-label">
+				<?php esc_html_e( 'Process up to this many images now', 'onylogy-image-alt-text' ); ?>
+				<?php echo wpiat_tip( __( 'One run processes at most this many images, so you can do a library in daily chunks that fit your provider’s free limit. 0 = no cap.', 'onylogy-image-alt-text' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			</span>
+			<input type="number" id="wpiat-run-limit" min="0" step="1" value="<?php echo esc_attr( $default_run ); ?>" />
+		</label>
+		<p class="wpiat-muted wpiat-capacity-note">
+			<?php
+			if ( $pacing['unlimited'] ) {
+				esc_html_e( 'Your current key(s) have no strict free daily limit — process as many as you like.', 'onylogy-image-alt-text' );
+			} elseif ( $capacity > 0 ) {
+				echo esc_html(
+					sprintf(
+						/* translators: %s: estimated number of images. */
+						__( 'Estimated safe daily total on your current setup: about %s images. (Add keys or enable pooling in Settings to stack more.)', 'onylogy-image-alt-text' ),
+						number_format_i18n( $capacity )
+					)
+				);
+			} else {
+				esc_html_e( 'Add an API key on the AI & Performance tab to see your estimated daily capacity.', 'onylogy-image-alt-text' );
+			}
+			?>
+		</p>
+	</div>
+
 	<div class="wpiat-actions">
 		<button type="button" class="button button-primary wpiat-start" id="wpiat-start" <?php disabled( ! $provider_ok ); ?>><?php esc_html_e( 'Start', 'onylogy-image-alt-text' ); ?></button>
 		<button type="button" class="button wpiat-stop" id="wpiat-stop" disabled><?php esc_html_e( 'Stop', 'onylogy-image-alt-text' ); ?></button>

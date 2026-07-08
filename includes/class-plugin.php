@@ -127,6 +127,70 @@ final class WPIAT_Plugin {
 	}
 
 	/**
+	 * Compute bulk pacing and estimated daily capacity from the configured
+	 * provider(s) and their free-tier limits.
+	 *
+	 * @return array{throttle_ms:int,capacity:int,unlimited:bool,providers:string[]}
+	 */
+	public function pacing() {
+		$active   = $this->settings->get( 'provider' );
+		$fallback = (bool) $this->settings->get( 'provider_fallback', 0 );
+
+		// The set of providers a run can actually use.
+		$set = array();
+		if ( '' !== $this->settings->get_api_key( $active ) ) {
+			$set[] = $active;
+		}
+		if ( $fallback ) {
+			foreach ( array_keys( $this->providers->all() ) as $id ) {
+				if ( $id !== $active && '' !== $this->settings->get_api_key( $id ) ) {
+					$set[] = $id;
+				}
+			}
+		}
+
+		// Tokens per image = image input (~900) + output for each enabled field.
+		$out_tokens = array( 'alt' => 30, 'caption' => 45, 'description' => 80, 'title' => 20 );
+		$per_image  = 900;
+		foreach ( $this->settings->enabled_fields() as $f ) {
+			$per_image += isset( $out_tokens[ $f ] ) ? $out_tokens[ $f ] : 40;
+		}
+
+		$combined_rpm = 0;
+		$capacity     = 0;
+		$unlimited    = false;
+
+		foreach ( $set as $id ) {
+			$t             = $this->providers->free_tier( $id );
+			$combined_rpm += (int) $t['rpm'];
+
+			$by_rpd = $t['rpd'] > 0 ? (int) $t['rpd'] : 0;
+			$by_tpd = $t['tpd'] > 0 ? (int) floor( $t['tpd'] / $per_image ) : 0;
+			if ( 0 === $by_rpd && 0 === $by_tpd ) {
+				$unlimited = true; // No known daily cap (e.g. a paid key).
+				continue;
+			}
+			$daily     = min( array_filter( array( $by_rpd, $by_tpd ) ) );
+			$capacity += $daily;
+		}
+
+		// Pacing: auto = derive from combined requests-per-minute; else manual.
+		if ( $this->settings->get( 'auto_pace', 1 ) && $combined_rpm > 0 ) {
+			$throttle = (int) ceil( 60000 / $combined_rpm );
+		} else {
+			$throttle = (int) $this->settings->get( 'throttle_ms', 1500 );
+		}
+		$throttle = max( 200, min( 30000, $throttle ) );
+
+		return array(
+			'throttle_ms' => $throttle,
+			'capacity'    => $capacity,
+			'unlimited'   => $unlimited,
+			'providers'   => $set,
+		);
+	}
+
+	/**
 	 * Register global hooks.
 	 */
 	private function hooks() {

@@ -76,6 +76,9 @@
 			if ( statusEl ) {
 				statusEl.textContent = cfg.i18n.pushed;
 			}
+			if ( window.wpiatToast ) {
+				window.wpiatToast( cfg.i18n.pushed );
+			}
 		} );
 	}
 
