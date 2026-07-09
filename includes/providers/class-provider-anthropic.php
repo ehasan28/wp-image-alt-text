@@ -5,7 +5,7 @@
  * Uses the native Messages API (different shape from OpenAI), so it has its
  * own adapter rather than extending the OpenAI-compatible base.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Anthropic adapter.
  */
-class WPIAT_Provider_Anthropic implements WPIAT_Provider_Interface {
+class OIAT_Provider_Anthropic implements OIAT_Provider_Interface {
 
 	/** {@inheritDoc} */
 	public function id() {
@@ -44,15 +44,15 @@ class WPIAT_Provider_Anthropic implements WPIAT_Provider_Interface {
 		$model   = ! empty( $args['model'] ) ? $args['model'] : 'claude-haiku-4-5-20251001';
 
 		if ( empty( $api_key ) ) {
-			return new WP_Error( 'wpiat_no_key', __( 'No Anthropic API key configured.', 'onylogy-image-alt-text' ) );
+			return new WP_Error( 'oiat_no_key', __( 'No Anthropic API key configured.', 'onylogy-image-alt-text' ) );
 		}
 		if ( empty( $image['path'] ) || ! file_exists( $image['path'] ) ) {
-			return new WP_Error( 'wpiat_no_file', __( 'Image file not found on disk.', 'onylogy-image-alt-text' ) );
+			return new WP_Error( 'oiat_no_file', __( 'Image file not found on disk.', 'onylogy-image-alt-text' ) );
 		}
 
 		$bytes = file_get_contents( $image['path'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		if ( false === $bytes ) {
-			return new WP_Error( 'wpiat_read_fail', __( 'Could not read image file.', 'onylogy-image-alt-text' ) );
+			return new WP_Error( 'oiat_read_fail', __( 'Could not read image file.', 'onylogy-image-alt-text' ) );
 		}
 		$mime = ! empty( $image['mime'] ) ? $image['mime'] : 'image/jpeg';
 
@@ -103,7 +103,7 @@ class WPIAT_Provider_Anthropic implements WPIAT_Provider_Interface {
 		if ( 429 === (int) $code ) {
 			$retry = (int) wp_remote_retrieve_header( $response, 'retry-after' );
 			return new WP_Error(
-				'wpiat_rate_limited',
+				'oiat_rate_limited',
 				__( 'Anthropic rate limit reached. Pausing.', 'onylogy-image-alt-text' ),
 				array( 'status' => 429, 'retry_after' => $retry ? $retry : 30 )
 			);
@@ -111,12 +111,12 @@ class WPIAT_Provider_Anthropic implements WPIAT_Provider_Interface {
 
 		if ( $code < 200 || $code >= 300 ) {
 			$msg = isset( $data['error']['message'] ) ? $data['error']['message'] : sprintf( /* translators: %d: HTTP status code. */ __( 'Anthropic API error (HTTP %d).', 'onylogy-image-alt-text' ), (int) $code );
-			return new WP_Error( 'wpiat_api_error', $msg, array( 'status' => $code ) );
+			return new WP_Error( 'oiat_api_error', $msg, array( 'status' => $code ) );
 		}
 
 		$text = isset( $data['content'][0]['text'] ) ? trim( $data['content'][0]['text'] ) : '';
 		if ( '' === $text ) {
-			return new WP_Error( 'wpiat_empty', __( 'Claude returned an empty response.', 'onylogy-image-alt-text' ) );
+			return new WP_Error( 'oiat_empty', __( 'Claude returned an empty response.', 'onylogy-image-alt-text' ) );
 		}
 
 		return $text;

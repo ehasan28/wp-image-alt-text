@@ -2,7 +2,7 @@
 /**
  * Main plugin bootstrap: loads dependencies and wires up hooks.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,54 +10,54 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Core singleton.
  */
-final class WPIAT_Plugin {
+final class OIAT_Plugin {
 
 	/**
 	 * Singleton instance.
 	 *
-	 * @var WPIAT_Plugin|null
+	 * @var OIAT_Plugin|null
 	 */
 	private static $instance = null;
 
 	/**
 	 * Settings handler.
 	 *
-	 * @var WPIAT_Settings
+	 * @var OIAT_Settings
 	 */
 	public $settings;
 
 	/**
 	 * Provider registry.
 	 *
-	 * @var WPIAT_Provider_Registry
+	 * @var OIAT_Provider_Registry
 	 */
 	public $providers;
 
 	/**
 	 * Generator (image -> text orchestration).
 	 *
-	 * @var WPIAT_Generator
+	 * @var OIAT_Generator
 	 */
 	public $generator;
 
 	/**
 	 * Attachment helper.
 	 *
-	 * @var WPIAT_Attachments
+	 * @var OIAT_Attachments
 	 */
 	public $attachments;
 
 	/**
 	 * Activity logger.
 	 *
-	 * @var WPIAT_Logger
+	 * @var OIAT_Logger
 	 */
 	public $logger;
 
 	/**
 	 * Get the singleton.
 	 *
-	 * @return WPIAT_Plugin
+	 * @return OIAT_Plugin
 	 */
 	public static function instance() {
 		if ( null === self::$instance ) {
@@ -79,7 +79,7 @@ final class WPIAT_Plugin {
 	 * Load class files.
 	 */
 	private function includes() {
-		$inc = WPIAT_DIR . 'includes/';
+		$inc = OIAT_DIR . 'includes/';
 
 		require_once $inc . 'helpers.php';
 		require_once $inc . 'class-logger.php';
@@ -102,8 +102,8 @@ final class WPIAT_Plugin {
 		require_once $inc . 'class-rest.php';
 
 		if ( is_admin() ) {
-			require_once WPIAT_DIR . 'admin/class-admin-page.php';
-			require_once WPIAT_DIR . 'admin/class-media-integration.php';
+			require_once OIAT_DIR . 'admin/class-admin-page.php';
+			require_once OIAT_DIR . 'admin/class-media-integration.php';
 		}
 	}
 
@@ -111,18 +111,18 @@ final class WPIAT_Plugin {
 	 * Instantiate services and store references.
 	 */
 	private function init_services() {
-		$this->logger      = new WPIAT_Logger();
-		$this->settings    = new WPIAT_Settings();
-		$this->providers   = new WPIAT_Provider_Registry();
-		$this->attachments = new WPIAT_Attachments();
-		$this->generator   = new WPIAT_Generator( $this->settings, $this->providers, $this->attachments, $this->logger );
+		$this->logger      = new OIAT_Logger();
+		$this->settings    = new OIAT_Settings();
+		$this->providers   = new OIAT_Provider_Registry();
+		$this->attachments = new OIAT_Attachments();
+		$this->generator   = new OIAT_Generator( $this->settings, $this->providers, $this->attachments, $this->logger );
 
 		// REST/AJAX endpoints.
-		new WPIAT_REST( $this->generator, $this->settings, $this->attachments );
+		new OIAT_REST( $this->generator, $this->settings, $this->attachments );
 
 		if ( is_admin() ) {
-			new WPIAT_Admin_Page( $this->settings, $this->providers );
-			new WPIAT_Media_Integration();
+			new OIAT_Admin_Page( $this->settings, $this->providers );
+			new OIAT_Media_Integration();
 		}
 	}
 
@@ -198,7 +198,7 @@ final class WPIAT_Plugin {
 		add_action( 'add_attachment', array( $this, 'maybe_generate_on_upload' ) );
 
 		// "Settings" link on the Plugins list row.
-		add_filter( 'plugin_action_links_' . WPIAT_BASENAME, array( $this, 'action_links' ) );
+		add_filter( 'plugin_action_links_' . OIAT_BASENAME, array( $this, 'action_links' ) );
 	}
 
 	/**
@@ -224,7 +224,7 @@ final class WPIAT_Plugin {
 	 * @return array
 	 */
 	public function action_links( $links ) {
-		$url  = admin_url( 'upload.php?page=wpiat-settings' );
+		$url  = admin_url( 'upload.php?page=oiat-settings' );
 		$link = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'onylogy-image-alt-text' ) . '</a>';
 		array_unshift( $links, $link );
 		return $links;
@@ -237,10 +237,18 @@ final class WPIAT_Plugin {
 	 * settings class is not yet autoloaded — require it explicitly first.
 	 */
 	public static function activate() {
-		require_once WPIAT_DIR . 'includes/class-settings.php';
+		require_once OIAT_DIR . 'includes/class-settings.php';
 
-		if ( false === get_option( WPIAT_Settings::OPTION_KEY ) ) {
-			add_option( WPIAT_Settings::OPTION_KEY, WPIAT_Settings::defaults() );
+		// Carry settings/log over from the pre-rename prefix (wpiat_ -> oiat_).
+		foreach ( array( 'settings', 'activity_log' ) as $key ) {
+			$old = get_option( 'wpiat_' . $key );
+			if ( false !== $old && false === get_option( 'oiat_' . $key ) ) {
+				add_option( 'oiat_' . $key, $old );
+			}
+		}
+
+		if ( false === get_option( OIAT_Settings::OPTION_KEY ) ) {
+			add_option( OIAT_Settings::OPTION_KEY, OIAT_Settings::defaults() );
 		}
 	}
 }

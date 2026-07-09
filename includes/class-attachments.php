@@ -5,7 +5,7 @@
  * The whole point of the plugin: we write to the SAME fields the Media editor
  * uses, so results look exactly like a human typed them in.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Attachment field reader/writer.
  */
-class WPIAT_Attachments {
+class OIAT_Attachments {
 
 	const ALT_META_KEY = '_wp_attachment_image_alt';
 
@@ -59,7 +59,7 @@ class WPIAT_Attachments {
 		);
 
 		if ( ! isset( $map[ $field ] ) ) {
-			return new WP_Error( 'wpiat_bad_field', __( 'Unknown field.', 'onylogy-image-alt-text' ) );
+			return new WP_Error( 'oiat_bad_field', __( 'Unknown field.', 'onylogy-image-alt-text' ) );
 		}
 
 		$result = wp_update_post(

@@ -6,7 +6,7 @@
  * same POST /chat/completions shape with an image_url content part. Subclasses
  * only need to set base URL, models, and labels.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Abstract OpenAI-compatible provider.
  */
-abstract class WPIAT_Provider_OpenAI_Compatible implements WPIAT_Provider_Interface {
+abstract class OIAT_Provider_OpenAI_Compatible implements OIAT_Provider_Interface {
 
 	/**
 	 * Chat completions endpoint.
@@ -68,7 +68,7 @@ abstract class WPIAT_Provider_OpenAI_Compatible implements WPIAT_Provider_Interf
 		}
 
 		if ( empty( $image['url'] ) ) {
-			return new WP_Error( 'wpiat_no_url', __( 'Image URL unavailable.', 'onylogy-image-alt-text' ) );
+			return new WP_Error( 'oiat_no_url', __( 'Image URL unavailable.', 'onylogy-image-alt-text' ) );
 		}
 
 		return array(
@@ -85,11 +85,11 @@ abstract class WPIAT_Provider_OpenAI_Compatible implements WPIAT_Provider_Interf
 	 */
 	protected function encode_base64( $image ) {
 		if ( empty( $image['path'] ) || ! file_exists( $image['path'] ) ) {
-			return new WP_Error( 'wpiat_no_file', __( 'Image file not found on disk.', 'onylogy-image-alt-text' ) );
+			return new WP_Error( 'oiat_no_file', __( 'Image file not found on disk.', 'onylogy-image-alt-text' ) );
 		}
 		$bytes = file_get_contents( $image['path'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		if ( false === $bytes ) {
-			return new WP_Error( 'wpiat_read_fail', __( 'Could not read image file.', 'onylogy-image-alt-text' ) );
+			return new WP_Error( 'oiat_read_fail', __( 'Could not read image file.', 'onylogy-image-alt-text' ) );
 		}
 		$mime = ! empty( $image['mime'] ) ? $image['mime'] : 'image/jpeg';
 		return 'data:' . $mime . ';base64,' . base64_encode( $bytes ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
@@ -103,7 +103,7 @@ abstract class WPIAT_Provider_OpenAI_Compatible implements WPIAT_Provider_Interf
 		$model   = ! empty( $args['model'] ) ? $args['model'] : $this->default_model();
 
 		if ( empty( $api_key ) ) {
-			return new WP_Error( 'wpiat_no_key', __( 'No API key configured for this provider.', 'onylogy-image-alt-text' ) );
+			return new WP_Error( 'oiat_no_key', __( 'No API key configured for this provider.', 'onylogy-image-alt-text' ) );
 		}
 
 		$image_part = $this->image_part( $image );
@@ -169,14 +169,14 @@ abstract class WPIAT_Provider_OpenAI_Compatible implements WPIAT_Provider_Interf
 			$emsg = isset( $data['error']['message'] ) ? $data['error']['message'] : '';
 			if ( 'insufficient_quota' === $type || false !== stripos( $emsg, 'quota' ) || false !== stripos( $emsg, 'billing' ) ) {
 				return new WP_Error(
-					'wpiat_quota',
+					'oiat_quota',
 					$emsg ? $emsg : __( 'This provider reports no available quota/credit for your key.', 'onylogy-image-alt-text' ),
 					array( 'status' => 402 )
 				);
 			}
 			$retry = (int) wp_remote_retrieve_header( $response, 'retry-after' );
 			return new WP_Error(
-				'wpiat_rate_limited',
+				'oiat_rate_limited',
 				__( 'Rate limit reached. Pausing.', 'onylogy-image-alt-text' ),
 				array( 'status' => 429, 'retry_after' => $retry ? $retry : 30 )
 			);
@@ -184,7 +184,7 @@ abstract class WPIAT_Provider_OpenAI_Compatible implements WPIAT_Provider_Interf
 
 		if ( $code < 200 || $code >= 300 ) {
 			$msg = isset( $data['error']['message'] ) ? $data['error']['message'] : sprintf( /* translators: %d: HTTP status code. */ __( 'API error (HTTP %d).', 'onylogy-image-alt-text' ), (int) $code );
-			return new WP_Error( 'wpiat_api_error', $msg, array( 'status' => $code ) );
+			return new WP_Error( 'oiat_api_error', $msg, array( 'status' => $code ) );
 		}
 
 		$text = isset( $data['choices'][0]['message']['content'] ) ? $data['choices'][0]['message']['content'] : '';
@@ -195,7 +195,7 @@ abstract class WPIAT_Provider_OpenAI_Compatible implements WPIAT_Provider_Interf
 
 		$text = trim( (string) $text );
 		if ( '' === $text ) {
-			return new WP_Error( 'wpiat_empty', __( 'The model returned an empty response.', 'onylogy-image-alt-text' ) );
+			return new WP_Error( 'oiat_empty', __( 'The model returned an empty response.', 'onylogy-image-alt-text' ) );
 		}
 
 		return $text;

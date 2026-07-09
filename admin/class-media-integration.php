@@ -3,7 +3,7 @@
  * Media Library integration: a per-image "Generate alt text" button in the
  * attachment details, plus a bulk action in the Media list view.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Media integration.
  */
-class WPIAT_Media_Integration {
+class OIAT_Media_Integration {
 
 	/**
 	 * Hook up integrations.
@@ -38,16 +38,16 @@ class WPIAT_Media_Integration {
 		if ( ! in_array( $hook, array( 'upload.php', 'post.php', 'post-new.php' ), true ) ) {
 			return;
 		}
-		wp_enqueue_style( 'wpiat-admin', WPIAT_URL . 'assets/css/admin.css', array(), WPIAT_VERSION );
-		wp_enqueue_script( 'wpiat-toast', WPIAT_URL . 'assets/js/toast.js', array(), WPIAT_VERSION, true );
-		wp_enqueue_script( 'wpiat-media', WPIAT_URL . 'assets/js/media.js', array( 'jquery', 'wp-api-fetch', 'wpiat-toast' ), WPIAT_VERSION, true );
+		wp_enqueue_style( 'oiat-admin', OIAT_URL . 'assets/css/admin.css', array(), OIAT_VERSION );
+		wp_enqueue_script( 'oiat-toast', OIAT_URL . 'assets/js/toast.js', array(), OIAT_VERSION, true );
+		wp_enqueue_script( 'oiat-media', OIAT_URL . 'assets/js/media.js', array( 'jquery', 'wp-api-fetch', 'oiat-toast' ), OIAT_VERSION, true );
 		wp_localize_script(
-			'wpiat-media',
-			'WPIAT_MEDIA',
+			'oiat-media',
+			'OIAT_MEDIA',
 			array(
-				'restUrl' => esc_url_raw( rest_url( WPIAT_REST::NS ) ),
+				'restUrl' => esc_url_raw( rest_url( OIAT_REST::NS ) ),
 				'nonce'   => wp_create_nonce( 'wp_rest' ),
-				'mode'    => wpiat()->settings->get( 'mode', 'review' ),
+				'mode'    => oiat()->settings->get( 'mode', 'review' ),
 				'i18n'    => array(
 					'generate'   => __( 'Generate alt text (AI)', 'onylogy-image-alt-text' ),
 					'regenerate' => __( 'Regenerate', 'onylogy-image-alt-text' ),
@@ -81,22 +81,22 @@ class WPIAT_Media_Integration {
 		);
 
 		// One control per field the user has enabled in Settings.
-		$enabled = wpiat()->settings->enabled_fields();
+		$enabled = oiat()->settings->enabled_fields();
 
 		$boxes = '';
 		foreach ( $enabled as $field ) {
 			$label = isset( $labels[ $field ] ) ? $labels[ $field ] : $field;
 			$boxes .= sprintf(
-				'<div class="wpiat-media-box" data-id="%1$d" data-field="%2$s">
-					<div class="wpiat-media-head">
-						<button type="button" class="button wpiat-generate-btn">%3$s</button>
-						<span class="wpiat-inline-status" aria-live="polite"></span>
+				'<div class="oiat-media-box" data-id="%1$d" data-field="%2$s">
+					<div class="oiat-media-head">
+						<button type="button" class="button oiat-generate-btn">%3$s</button>
+						<span class="oiat-inline-status" aria-live="polite"></span>
 					</div>
-					<div class="wpiat-media-out" hidden>
-						<textarea class="wpiat-media-text" rows="2"></textarea>
-						<div class="wpiat-media-actions">
-							<button type="button" class="button button-primary wpiat-media-push">%4$s</button>
-							<button type="button" class="button wpiat-media-regen">%5$s</button>
+					<div class="oiat-media-out" hidden>
+						<textarea class="oiat-media-text" rows="2"></textarea>
+						<div class="oiat-media-actions">
+							<button type="button" class="button button-primary oiat-media-push">%4$s</button>
+							<button type="button" class="button oiat-media-regen">%5$s</button>
 						</div>
 					</div>
 				</div>',
@@ -110,10 +110,10 @@ class WPIAT_Media_Integration {
 			);
 		}
 
-		$fields['wpiat_generate'] = array(
+		$fields['oiat_generate'] = array(
 			'label' => __( 'AI Fields', 'onylogy-image-alt-text' ),
 			'input' => 'html',
-			'html'  => '<div class="wpiat-media-panel">' . $boxes . '</div>',
+			'html'  => '<div class="oiat-media-panel">' . $boxes . '</div>',
 			'helps' => __( 'Generate a suggestion for each enabled field, then click “Use in …” to push it into that field. Manage which fields appear under Media → Alt Text (AI) → Settings.', 'onylogy-image-alt-text' ),
 		);
 
@@ -127,7 +127,7 @@ class WPIAT_Media_Integration {
 	 * @return array
 	 */
 	public function register_bulk_action( $actions ) {
-		$actions['wpiat_generate'] = __( 'Generate alt text (AI)', 'onylogy-image-alt-text' );
+		$actions['oiat_generate'] = __( 'Generate alt text (AI)', 'onylogy-image-alt-text' );
 		return $actions;
 	}
 
@@ -143,7 +143,7 @@ class WPIAT_Media_Integration {
 	 * @return string
 	 */
 	public function handle_bulk_action( $redirect, $action, $ids ) {
-		if ( 'wpiat_generate' !== $action ) {
+		if ( 'oiat_generate' !== $action ) {
 			return $redirect;
 		}
 		if ( ! current_user_can( 'upload_files' ) ) {
@@ -157,23 +157,23 @@ class WPIAT_Media_Integration {
 			if ( ! current_user_can( 'edit_post', $id ) ) {
 				continue;
 			}
-			$result = wpiat()->generator->generate_for_attachment( $id, 'alt', array( 'apply' => true ) );
+			$result = oiat()->generator->generate_for_attachment( $id, 'alt', array( 'apply' => true ) );
 			if ( ! is_wp_error( $result ) && isset( $result['status'] ) && 'applied' === $result['status'] ) {
 				$done++;
 			}
 		}
 
-		return add_query_arg( 'wpiat_done', $done, $redirect );
+		return add_query_arg( 'oiat_done', $done, $redirect );
 	}
 
 	/**
 	 * Show a notice after the bulk action runs.
 	 */
 	public function bulk_notice() {
-		if ( ! isset( $_GET['wpiat_done'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( ! isset( $_GET['oiat_done'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			return;
 		}
-		$done = (int) $_GET['wpiat_done']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$done = (int) $_GET['oiat_done']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		printf(
 			'<div class="notice notice-success is-dismissible"><p>%s</p></div>',
 			esc_html(

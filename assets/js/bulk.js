@@ -9,24 +9,24 @@
  *  - Settings: filters the model dropdown to the chosen provider.
  *  - Activity Log: Revert a change, Clear the log.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 ( function () {
 	'use strict';
 
-	if ( typeof window.WPIAT === 'undefined' ) {
+	if ( typeof window.OIAT === 'undefined' ) {
 		return;
 	}
 
-	var cfg = window.WPIAT;
-	var STORE_KEY = 'wpiat_bulk_state_v1';
+	var cfg = window.OIAT;
+	var STORE_KEY = 'oiat_bulk_state_v1';
 	var MAX_RETRIES = 4;
 	var uidCounter = 0;
 	var groupCounter = 0;
 
 	function toast( message, type ) {
-		if ( window.wpiatToast ) {
-			window.wpiatToast( message, type );
+		if ( window.oiatToast ) {
+			window.oiatToast( message, type );
 		}
 	}
 
@@ -177,10 +177,10 @@
 		} );
 		var row = els.results.querySelector( '[data-uid="' + uid + '"]' );
 		if ( row ) {
-			var group = row.closest( '.wpiat-image-group' );
+			var group = row.closest( '.oiat-image-group' );
 			row.remove();
 			// Drop the whole image card once its last row is gone.
-			if ( group && ! group.querySelector( '.wpiat-result-row' ) ) {
+			if ( group && ! group.querySelector( '.oiat-result-row' ) ) {
 				group.remove();
 			}
 		}
@@ -193,15 +193,15 @@
 		var g = els.results.querySelector( '[data-group="' + group + '"]' );
 		if ( ! g ) {
 			g = document.createElement( 'div' );
-			g.className = 'wpiat-image-group';
+			g.className = 'oiat-image-group';
 			g.dataset.group = group;
 
 			var head = document.createElement( 'div' );
-			head.className = 'wpiat-image-group-head';
+			head.className = 'oiat-image-group-head';
 
 			if ( thumb ) {
 				var img = document.createElement( 'img' );
-				img.className = 'wpiat-thumb';
+				img.className = 'oiat-thumb';
 				img.src = thumb;
 				img.alt = '';
 				img.loading = 'lazy';
@@ -209,29 +209,29 @@
 			}
 
 			var label = document.createElement( 'span' );
-			label.className = 'wpiat-image-group-id';
+			label.className = 'oiat-image-group-id';
 			label.textContent = '#' + id;
 			head.appendChild( label );
 
 			g.appendChild( head );
 
 			var body = document.createElement( 'div' );
-			body.className = 'wpiat-image-group-body';
+			body.className = 'oiat-image-group-body';
 			g.appendChild( body );
 
 			els.results.insertBefore( g, els.results.firstChild );
 		}
-		return g.querySelector( '.wpiat-image-group-body' );
+		return g.querySelector( '.oiat-image-group-body' );
 	}
 
 	function renderRow( r ) {
 		var row = document.createElement( 'div' );
-		row.className = 'wpiat-result-row ' + ( r.cls || '' );
+		row.className = 'oiat-result-row ' + ( r.cls || '' );
 		row.dataset.uid = r.uid;
 
 		if ( r.field ) {
 			var fieldEl = document.createElement( 'span' );
-			fieldEl.className = 'wpiat-result-field';
+			fieldEl.className = 'oiat-result-field';
 			fieldEl.textContent = ( cfg.fieldLabels && cfg.fieldLabels[ r.field ] ) ? cfg.fieldLabels[ r.field ] : r.field;
 			row.appendChild( fieldEl );
 		}
@@ -239,7 +239,7 @@
 		if ( r.cls === 'is-generated' ) {
 			var input = document.createElement( 'input' );
 			input.type = 'text';
-			input.className = 'wpiat-result-input';
+			input.className = 'oiat-result-input';
 			input.value = r.text || '';
 			input.addEventListener( 'input', function () {
 				r.text = input.value;
@@ -249,7 +249,7 @@
 
 			var save = document.createElement( 'button' );
 			save.type = 'button';
-			save.className = 'button wpiat-result-save';
+			save.className = 'button oiat-result-save';
 			save.textContent = cfg.i18n.save;
 			save.addEventListener( 'click', function () {
 				save.disabled = true;
@@ -269,14 +269,14 @@
 			row.appendChild( save );
 		} else {
 			var span = document.createElement( 'span' );
-			span.className = 'wpiat-result-text';
-			span.innerHTML = esc( r.text ) + ( r.note ? ' <em class="wpiat-muted">(' + esc( r.note ) + ')</em>' : '' );
+			span.className = 'oiat-result-text';
+			span.innerHTML = esc( r.text ) + ( r.note ? ' <em class="oiat-muted">(' + esc( r.note ) + ')</em>' : '' );
 			row.appendChild( span );
 		}
 
 		var rm = document.createElement( 'button' );
 		rm.type = 'button';
-		rm.className = 'wpiat-result-remove';
+		rm.className = 'oiat-result-remove';
 		rm.setAttribute( 'aria-label', 'Remove' );
 		rm.textContent = '×';
 		rm.addEventListener( 'click', function () {
@@ -315,7 +315,7 @@
 		while ( true ) {
 			var res = await api( '/generate-fields', 'POST', { id: id, apply: apply } );
 
-			var isRate = res.status === 429 || ( res.data && res.data.code === 'wpiat_rate_limited' );
+			var isRate = res.status === 429 || ( res.data && res.data.code === 'oiat_rate_limited' );
 			if ( isRate && attempt < MAX_RETRIES ) {
 				attempt++;
 				var wait = ( res.data && res.data.retry_after ? res.data.retry_after : 30 ) * 1000;
@@ -397,7 +397,7 @@
 		if ( running ) {
 			return; // Ignore double-clicks / a second run while one is active.
 		}
-		var missingOnly = $( 'wpiat-missing-only' ).checked;
+		var missingOnly = $( 'oiat-missing-only' ).checked;
 		els.results.innerHTML = '';
 
 		api( '/queue?missing_only=' + ( missingOnly ? '1' : '0' ), 'GET' ).then( function ( res ) {
@@ -405,7 +405,7 @@
 			var ids = ( res.data && res.data.ids ) || [];
 
 			// Apply the "process up to N now" cap.
-			var limitEl = $( 'wpiat-run-limit' );
+			var limitEl = $( 'oiat-run-limit' );
 			var cap = limitEl ? parseInt( limitEl.value, 10 ) : 0;
 			if ( cap && cap > 0 && ids.length > cap ) {
 				ids = ids.slice( 0, cap );
@@ -445,17 +445,17 @@
 
 	function initBulk() {
 		els = {
-			start: $( 'wpiat-start' ),
-			stop: $( 'wpiat-stop' ),
-			wrap: $( 'wpiat-progress-wrap' ),
-			bar: $( 'wpiat-progress-bar' ),
-			text: $( 'wpiat-progress-text' ),
-			status: $( 'wpiat-progress-status' ),
-			results: $( 'wpiat-results' ),
-			bar2: $( 'wpiat-results-bar' ),
-			count: $( 'wpiat-results-count' ),
-			clear: $( 'wpiat-clear-results' ),
-			saveAll: $( 'wpiat-save-all' ),
+			start: $( 'oiat-start' ),
+			stop: $( 'oiat-stop' ),
+			wrap: $( 'oiat-progress-wrap' ),
+			bar: $( 'oiat-progress-bar' ),
+			text: $( 'oiat-progress-text' ),
+			status: $( 'oiat-progress-status' ),
+			results: $( 'oiat-results' ),
+			bar2: $( 'oiat-results-bar' ),
+			count: $( 'oiat-results-count' ),
+			clear: $( 'oiat-clear-results' ),
+			saveAll: $( 'oiat-save-all' ),
 		};
 
 		if ( ! els.start ) {
@@ -506,8 +506,8 @@
 	/* ---------------- Settings: filter models to provider ---------------- */
 
 	function initModelFilter() {
-		var providerSel = $( 'wpiat-provider' );
-		var modelSel = $( 'wpiat-model' );
+		var providerSel = $( 'oiat-provider' );
+		var modelSel = $( 'oiat-model' );
 		if ( ! providerSel || ! modelSel ) {
 			return;
 		}
@@ -530,7 +530,7 @@
 	/* ---------------- Activity Log: revert + clear ---------------- */
 
 	function initLog() {
-		document.querySelectorAll( '.wpiat-revert' ).forEach( function ( btn ) {
+		document.querySelectorAll( '.oiat-revert' ).forEach( function ( btn ) {
 			btn.addEventListener( 'click', function () {
 				btn.disabled = true;
 				var id = parseInt( btn.getAttribute( 'data-id' ), 10 );
@@ -539,10 +539,10 @@
 				api( '/apply', 'POST', { id: id, field: field, text: old } ).then( function ( res ) {
 					if ( res.data && res.data.ok ) {
 						var row = btn.closest( 'tr' );
-						row.classList.add( 'wpiat-reverted' );
-						var newCell = row.querySelector( '.wpiat-log-new' );
+						row.classList.add( 'oiat-reverted' );
+						var newCell = row.querySelector( '.oiat-log-new' );
 						if ( newCell ) {
-							newCell.innerHTML = '<em class="wpiat-muted">reverted to previous</em>';
+							newCell.innerHTML = '<em class="oiat-muted">reverted to previous</em>';
 						}
 						btn.textContent = '✓';
 						toast( 'Reverted to the previous value' );
@@ -557,7 +557,7 @@
 			} );
 		} );
 
-		var clearBtn = $( 'wpiat-clear-log' );
+		var clearBtn = $( 'oiat-clear-log' );
 		if ( clearBtn ) {
 			clearBtn.addEventListener( 'click', function () {
 				if ( ! window.confirm( 'Clear the activity log? This does not change any alt text.' ) ) {
@@ -577,11 +577,11 @@
 	/* ---------------- API key clear (×) ---------------- */
 
 	function initKeys() {
-		document.querySelectorAll( '.wpiat-key-row' ).forEach( function ( row ) {
-			var clearBtn = row.querySelector( '.wpiat-key-clear' );
-			var flag = row.querySelector( '.wpiat-key-remove-flag' );
+		document.querySelectorAll( '.oiat-key-row' ).forEach( function ( row ) {
+			var clearBtn = row.querySelector( '.oiat-key-clear' );
+			var flag = row.querySelector( '.oiat-key-remove-flag' );
 			var input = row.querySelector( 'input[type="password"], input[type="text"]' );
-			var note = row.querySelector( '.wpiat-key-removed-note' );
+			var note = row.querySelector( '.oiat-key-removed-note' );
 			if ( ! clearBtn || ! flag || ! input ) {
 				return;
 			}
@@ -611,7 +611,7 @@
 	/* ---------------- Reset all settings ---------------- */
 
 	function initReset() {
-		var btn = $( 'wpiat-reset' );
+		var btn = $( 'oiat-reset' );
 		if ( ! btn ) {
 			return;
 		}
@@ -623,7 +623,7 @@
 			api( '/reset', 'POST' ).then( function ( res ) {
 				if ( res.data && res.data.ok ) {
 					clearState(); // also wipe browser-side bulk results for a clean slate.
-					window.location.href = window.location.pathname + '?page=wpiat-settings&tab=fields&wpiat-notice=reset';
+					window.location.href = window.location.pathname + '?page=oiat-settings&tab=fields&oiat-notice=reset';
 				} else {
 					btn.disabled = false;
 					toast( 'Reset failed', 'error' );
@@ -637,7 +637,7 @@
 	/* ---------------- Capacity calculator ---------------- */
 
 	function initCalc() {
-		var root = $( 'wpiat-calc' );
+		var root = $( 'oiat-calc' );
 		if ( ! root ) {
 			return;
 		}
@@ -648,15 +648,15 @@
 		};
 
 		var el = {
-			preset: $( 'wpiat-calc-preset' ),
-			rpm: $( 'wpiat-calc-rpm' ),
-			rpd: $( 'wpiat-calc-rpd' ),
-			tpm: $( 'wpiat-calc-tpm' ),
-			tpd: $( 'wpiat-calc-tpd' ),
-			input: $( 'wpiat-calc-input' ),
-			delay: $( 'wpiat-calc-delay' ),
-			target: $( 'wpiat-calc-target' ),
-			results: $( 'wpiat-calc-results' ),
+			preset: $( 'oiat-calc-preset' ),
+			rpm: $( 'oiat-calc-rpm' ),
+			rpd: $( 'oiat-calc-rpd' ),
+			tpm: $( 'oiat-calc-tpm' ),
+			tpd: $( 'oiat-calc-tpd' ),
+			input: $( 'oiat-calc-input' ),
+			delay: $( 'oiat-calc-delay' ),
+			target: $( 'oiat-calc-target' ),
+			results: $( 'oiat-calc-results' ),
 		};
 
 		function num( input ) {
@@ -673,7 +673,7 @@
 
 		function outputTokens() {
 			var sum = 0;
-			root.querySelectorAll( '.wpiat-calc-field' ).forEach( function ( c ) {
+			root.querySelectorAll( '.oiat-calc-field' ).forEach( function ( c ) {
 				if ( c.checked ) {
 					sum += parseInt( c.getAttribute( 'data-out' ), 10 ) || 0;
 				}
@@ -717,8 +717,8 @@
 			var lines = '';
 
 			lines += row( 'Tokens per image', fmt( perImage ) + ' (' + fmt( num( el.input ) ) + ' in + ' + outputTokens() + ' out)' );
-			lines += row( 'Max images per minute', fmt( perMin.value ) + ( perMin.label ? ' <span class="wpiat-muted">(capped by ' + perMin.label + ')</span>' : '' ) );
-			lines += row( 'Max images per day', fmt( perDay.value ) + ( perDay.label ? ' <span class="wpiat-muted">(capped by ' + perDay.label + ')</span>' : '' ) );
+			lines += row( 'Max images per minute', fmt( perMin.value ) + ( perMin.label ? ' <span class="oiat-muted">(capped by ' + perMin.label + ')</span>' : '' ) );
+			lines += row( 'Max images per day', fmt( perDay.value ) + ( perDay.label ? ' <span class="oiat-muted">(capped by ' + perDay.label + ')</span>' : '' ) );
 
 			// Time / sessions for the target.
 			if ( target > 0 && perMin.value !== Infinity ) {
@@ -734,13 +734,13 @@
 				}
 			}
 
-			lines += '<p class="wpiat-muted wpiat-calc-note">Per-minute limits reset every 60 seconds; the daily cap resets once every 24 hours. If you hit the daily cap, the run continues after the reset — just come back to the Bulk tab.</p>';
+			lines += '<p class="oiat-muted oiat-calc-note">Per-minute limits reset every 60 seconds; the daily cap resets once every 24 hours. If you hit the daily cap, the run continues after the reset — just come back to the Bulk tab.</p>';
 
 			el.results.innerHTML = lines;
 		}
 
 		function row( k, v ) {
-			return '<div class="wpiat-calc-row"><span class="wpiat-calc-k">' + k + '</span><span class="wpiat-calc-v">' + v + '</span></div>';
+			return '<div class="oiat-calc-row"><span class="oiat-calc-k">' + k + '</span><span class="oiat-calc-v">' + v + '</span></div>';
 		}
 
 		el.preset.addEventListener( 'change', function () {
@@ -772,7 +772,7 @@
 		if ( s.indexOf( 'settings-updated=true' ) !== -1 ) {
 			toast( 'Settings saved' );
 		}
-		if ( s.indexOf( 'wpiat-notice=reset' ) !== -1 ) {
+		if ( s.indexOf( 'oiat-notice=reset' ) !== -1 ) {
 			toast( 'All settings reset to defaults' );
 		}
 	}

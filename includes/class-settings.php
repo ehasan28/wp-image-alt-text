@@ -4,7 +4,7 @@
  *
  * All plugin options live under a single option array so we only touch one row.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -12,9 +12,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Settings handler.
  */
-class WPIAT_Settings {
+class OIAT_Settings {
 
-	const OPTION_KEY = 'wpiat_settings';
+	const OPTION_KEY = 'oiat_settings';
 
 	/**
 	 * Cached settings array.
@@ -90,7 +90,7 @@ class WPIAT_Settings {
 		$this->maybe_migrate();
 
 		register_setting(
-			'wpiat_settings_group',
+			'oiat_settings_group',
 			self::OPTION_KEY,
 			array(
 				'type'              => 'array',
@@ -169,14 +169,14 @@ class WPIAT_Settings {
 	/**
 	 * Get the API key for the active (or given) provider.
 	 *
-	 * Allows a wp-config constant override: WPIAT_<PROVIDER>_KEY.
+	 * Allows a wp-config constant override: OIAT_<PROVIDER>_KEY.
 	 *
 	 * @param string $provider Provider id, or empty for the active one.
 	 * @return string
 	 */
 	public function get_api_key( $provider = '' ) {
 		$provider = $provider ? $provider : $this->get( 'provider' );
-		$const    = 'WPIAT_' . strtoupper( $provider ) . '_KEY';
+		$const    = 'OIAT_' . strtoupper( $provider ) . '_KEY';
 		if ( defined( $const ) && constant( $const ) ) {
 			return (string) constant( $const );
 		}

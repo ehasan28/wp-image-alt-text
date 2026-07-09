@@ -2,7 +2,7 @@
 /**
  * Admin submenu (under Media): Settings + Bulk Generate screens.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,29 +10,29 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Admin page controller.
  */
-class WPIAT_Admin_Page {
+class OIAT_Admin_Page {
 
-	const HOOK_SUFFIX = 'media_page_wpiat-settings';
+	const HOOK_SUFFIX = 'media_page_oiat-settings';
 
 	/**
 	 * Settings.
 	 *
-	 * @var WPIAT_Settings
+	 * @var OIAT_Settings
 	 */
 	private $settings;
 
 	/**
 	 * Providers.
 	 *
-	 * @var WPIAT_Provider_Registry
+	 * @var OIAT_Provider_Registry
 	 */
 	private $providers;
 
 	/**
 	 * Constructor.
 	 *
-	 * @param WPIAT_Settings          $settings  Settings.
-	 * @param WPIAT_Provider_Registry $providers Providers.
+	 * @param OIAT_Settings          $settings  Settings.
+	 * @param OIAT_Provider_Registry $providers Providers.
 	 */
 	public function __construct( $settings, $providers ) {
 		$this->settings  = $settings;
@@ -51,7 +51,7 @@ class WPIAT_Admin_Page {
 			__( 'Onylogy Image Alt Text', 'onylogy-image-alt-text' ),
 			__( 'Image Alt Text', 'onylogy-image-alt-text' ),
 			'upload_files',
-			'wpiat-settings',
+			'oiat-settings',
 			array( $this, 'render' )
 		);
 	}
@@ -62,19 +62,19 @@ class WPIAT_Admin_Page {
 	 * @param string $hook Current admin page hook.
 	 */
 	public function assets( $hook ) {
-		if ( 'media_page_wpiat-settings' !== $hook ) {
+		if ( 'media_page_oiat-settings' !== $hook ) {
 			return;
 		}
 
-		wp_enqueue_style( 'wpiat-admin', WPIAT_URL . 'assets/css/admin.css', array(), WPIAT_VERSION );
+		wp_enqueue_style( 'oiat-admin', OIAT_URL . 'assets/css/admin.css', array(), OIAT_VERSION );
 
-		wp_enqueue_script( 'wpiat-toast', WPIAT_URL . 'assets/js/toast.js', array(), WPIAT_VERSION, true );
-		wp_enqueue_script( 'wpiat-bulk', WPIAT_URL . 'assets/js/bulk.js', array( 'wp-api-fetch', 'wpiat-toast' ), WPIAT_VERSION, true );
+		wp_enqueue_script( 'oiat-toast', OIAT_URL . 'assets/js/toast.js', array(), OIAT_VERSION, true );
+		wp_enqueue_script( 'oiat-bulk', OIAT_URL . 'assets/js/bulk.js', array( 'wp-api-fetch', 'oiat-toast' ), OIAT_VERSION, true );
 		wp_localize_script(
-			'wpiat-bulk',
-			'WPIAT',
+			'oiat-bulk',
+			'OIAT',
 			array(
-				'restUrl'     => esc_url_raw( rest_url( WPIAT_REST::NS ) ),
+				'restUrl'     => esc_url_raw( rest_url( OIAT_REST::NS ) ),
 				'nonce'       => wp_create_nonce( 'wp_rest' ),
 				'mode'        => $this->settings->get( 'mode', 'review' ),
 				'fieldLabels' => array(
@@ -111,10 +111,10 @@ class WPIAT_Admin_Page {
 		$settings  = $this->settings;
 		$providers = $this->providers;
 
-		echo '<div class="wrap wpiat-wrap">';
-		echo '<h1 class="wpiat-title">' . esc_html__( 'Onylogy Image Alt Text', 'onylogy-image-alt-text' ) . ' <a class="wpiat-badge" href="https://onylogy.com" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Onylogy Studio', 'onylogy-image-alt-text' ) . '</a></h1>';
+		echo '<div class="wrap oiat-wrap">';
+		echo '<h1 class="oiat-title">' . esc_html__( 'Onylogy Image Alt Text', 'onylogy-image-alt-text' ) . ' <a class="oiat-badge" href="https://onylogy.com" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Onylogy Studio', 'onylogy-image-alt-text' ) . '</a></h1>';
 
-		$base = admin_url( 'upload.php?page=wpiat-settings' );
+		$base = admin_url( 'upload.php?page=oiat-settings' );
 		$tabs = array(
 			'fields' => __( 'Field Settings', 'onylogy-image-alt-text' ),
 			'engine' => __( 'AI & Performance', 'onylogy-image-alt-text' ),
@@ -122,10 +122,10 @@ class WPIAT_Admin_Page {
 			'log'    => __( 'Activity Log', 'onylogy-image-alt-text' ),
 			'guide'  => __( 'Guide & Limits', 'onylogy-image-alt-text' ),
 		);
-		echo '<nav class="wpiat-tabs">';
+		echo '<nav class="oiat-tabs">';
 		foreach ( $tabs as $slug => $label ) {
 			printf(
-				'<a href="%s" class="wpiat-tab %s">%s</a>',
+				'<a href="%s" class="oiat-tab %s">%s</a>',
 				esc_url( add_query_arg( 'tab', $slug, $base ) ),
 				$slug === $tab ? 'is-active' : '',
 				esc_html( $label )
@@ -140,7 +140,7 @@ class WPIAT_Admin_Page {
 			'log'    => 'admin/views/log.php',
 			'guide'  => 'admin/views/guide.php',
 		);
-		require WPIAT_DIR . $views[ $tab ];
+		require OIAT_DIR . $views[ $tab ];
 
 		echo '</div>';
 	}

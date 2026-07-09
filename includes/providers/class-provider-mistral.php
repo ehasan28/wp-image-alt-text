@@ -2,7 +2,7 @@
 /**
  * Mistral provider — Pixtral vision models, free tier available.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Mistral adapter.
  */
-class WPIAT_Provider_Mistral extends WPIAT_Provider_OpenAI_Compatible {
+class OIAT_Provider_Mistral extends OIAT_Provider_OpenAI_Compatible {
 
 	/** {@inheritDoc} */
 	public function id() {

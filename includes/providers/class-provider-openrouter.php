@@ -3,7 +3,7 @@
  * OpenRouter provider — one key unlocks many free vision models
  * (Qwen2.5-VL, Gemma-3, Llama Vision, etc.), including the "Chinese" models.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * OpenRouter adapter.
  */
-class WPIAT_Provider_OpenRouter extends WPIAT_Provider_OpenAI_Compatible {
+class OIAT_Provider_OpenRouter extends OIAT_Provider_OpenAI_Compatible {
 
 	/** {@inheritDoc} */
 	public function id() {

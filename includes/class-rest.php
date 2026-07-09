@@ -4,7 +4,7 @@
  *
  * Everything is guarded by capability + nonce (WP REST cookie auth).
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -12,37 +12,37 @@ defined( 'ABSPATH' ) || exit;
 /**
  * REST controller.
  */
-class WPIAT_REST {
+class OIAT_REST {
 
-	const NS = 'wpiat/v1';
+	const NS = 'oiat/v1';
 
 	/**
 	 * Generator.
 	 *
-	 * @var WPIAT_Generator
+	 * @var OIAT_Generator
 	 */
 	private $generator;
 
 	/**
 	 * Settings.
 	 *
-	 * @var WPIAT_Settings
+	 * @var OIAT_Settings
 	 */
 	private $settings;
 
 	/**
 	 * Attachments.
 	 *
-	 * @var WPIAT_Attachments
+	 * @var OIAT_Attachments
 	 */
 	private $attachments;
 
 	/**
 	 * Constructor.
 	 *
-	 * @param WPIAT_Generator   $generator   Generator.
-	 * @param WPIAT_Settings    $settings    Settings.
-	 * @param WPIAT_Attachments $attachments Attachments.
+	 * @param OIAT_Generator   $generator   Generator.
+	 * @param OIAT_Settings    $settings    Settings.
+	 * @param OIAT_Attachments $attachments Attachments.
 	 */
 	public function __construct( $generator, $settings, $attachments ) {
 		$this->generator   = $generator;
@@ -202,7 +202,7 @@ class WPIAT_REST {
 		$force  = (bool) $req->get_param( 'force' );
 		$fields = $this->settings->enabled_fields();
 
-		$result = wpiat()->generator->generate_fields( $id, $fields, array( 'apply' => $apply, 'force' => $force ) );
+		$result = oiat()->generator->generate_fields( $id, $fields, array( 'apply' => $apply, 'force' => $force ) );
 
 		if ( is_wp_error( $result ) ) {
 			$data = $result->get_error_data();
@@ -236,7 +236,7 @@ class WPIAT_REST {
 		$text  = (string) $req->get_param( 'text' );
 
 		if ( ! wp_attachment_is_image( $id ) ) {
-			return new WP_Error( 'wpiat_not_image', __( 'Not an image.', 'onylogy-image-alt-text' ), array( 'status' => 400 ) );
+			return new WP_Error( 'oiat_not_image', __( 'Not an image.', 'onylogy-image-alt-text' ), array( 'status' => 400 ) );
 		}
 
 		$old   = $this->attachments->get_field( $id, $field );
@@ -245,7 +245,7 @@ class WPIAT_REST {
 			return $saved;
 		}
 
-		wpiat()->logger->record( $id, $field, $old, $text );
+		oiat()->logger->record( $id, $field, $old, $text );
 
 		return new WP_REST_Response( array( 'ok' => true, 'id' => $id, 'text' => $text ), 200 );
 	}
@@ -265,8 +265,8 @@ class WPIAT_REST {
 	 * @return WP_REST_Response
 	 */
 	public function reset() {
-		update_option( WPIAT_Settings::OPTION_KEY, WPIAT_Settings::defaults() );
-		wpiat()->logger->clear();
+		update_option( OIAT_Settings::OPTION_KEY, OIAT_Settings::defaults() );
+		oiat()->logger->clear();
 		return new WP_REST_Response( array( 'ok' => true ), 200 );
 	}
 
@@ -276,7 +276,7 @@ class WPIAT_REST {
 	 * @return WP_REST_Response
 	 */
 	public function clear_log() {
-		wpiat()->logger->clear();
+		oiat()->logger->clear();
 		return new WP_REST_Response( array( 'ok' => true ), 200 );
 	}
 
@@ -289,7 +289,7 @@ class WPIAT_REST {
 	public function queue( $req ) {
 		$missing_only = (bool) $req->get_param( 'missing_only' );
 		$ids          = $this->attachments->get_image_ids( $missing_only, -1 );
-		$pacing       = wpiat()->pacing();
+		$pacing       = oiat()->pacing();
 
 		return new WP_REST_Response(
 			array(

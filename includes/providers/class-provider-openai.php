@@ -4,7 +4,7 @@
  *
  * Included so users with a paid subscription key get top-tier results.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * OpenAI adapter.
  */
-class WPIAT_Provider_OpenAI extends WPIAT_Provider_OpenAI_Compatible {
+class OIAT_Provider_OpenAI extends OIAT_Provider_OpenAI_Compatible {
 
 	/** {@inheritDoc} */
 	public function id() {

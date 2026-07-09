@@ -2,18 +2,18 @@
 /**
  * Bulk Generate tab view.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  *
- * @var WPIAT_Settings $settings Injected from admin page.
+ * @var OIAT_Settings $settings Injected from admin page.
  */
 
 defined( 'ABSPATH' ) || exit;
 
-// This template is included from within WPIAT_Admin_Page::render(); its
+// This template is included from within OIAT_Admin_Page::render(); its
 // variables are method-scoped, not global.
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
-$attachments  = wpiat()->attachments;
+$attachments  = oiat()->attachments;
 $total_images = $attachments->count_images( false );
 $missing      = $attachments->count_images( true );
 $provider_ok  = '' !== $settings->get_api_key();
@@ -30,9 +30,9 @@ foreach ( $settings->enabled_fields() as $f ) {
 }
 ?>
 
-<div class="wpiat-card">
+<div class="oiat-card">
 	<h2><?php esc_html_e( 'Bulk Generate', 'onylogy-image-alt-text' ); ?></h2>
-	<p class="wpiat-muted">
+	<p class="oiat-muted">
 		<?php
 		echo esc_html(
 			sprintf(
@@ -45,34 +45,34 @@ foreach ( $settings->enabled_fields() as $f ) {
 	</p>
 
 	<?php if ( ! $provider_ok ) : ?>
-		<div class="wpiat-warning">
+		<div class="oiat-warning">
 			<?php
 			printf(
 				/* translators: %s: settings tab URL. */
 				wp_kses_post( __( 'No API key set for the selected provider. <a href="%s">Add a key in Settings</a> first.', 'onylogy-image-alt-text' ) ),
-				esc_url( admin_url( 'upload.php?page=wpiat-settings&tab=settings' ) )
+				esc_url( admin_url( 'upload.php?page=oiat-settings&tab=settings' ) )
 			);
 			?>
 		</div>
 	<?php endif; ?>
 
-	<div class="wpiat-stats">
-		<div class="wpiat-stat">
-			<span class="wpiat-stat-num" id="wpiat-total-images"><?php echo esc_html( number_format_i18n( $total_images ) ); ?></span>
-			<span class="wpiat-stat-label"><?php esc_html_e( 'Images total', 'onylogy-image-alt-text' ); ?></span>
+	<div class="oiat-stats">
+		<div class="oiat-stat">
+			<span class="oiat-stat-num" id="oiat-total-images"><?php echo esc_html( number_format_i18n( $total_images ) ); ?></span>
+			<span class="oiat-stat-label"><?php esc_html_e( 'Images total', 'onylogy-image-alt-text' ); ?></span>
 		</div>
-		<div class="wpiat-stat">
-			<span class="wpiat-stat-num" id="wpiat-missing-images"><?php echo esc_html( number_format_i18n( $missing ) ); ?></span>
-			<span class="wpiat-stat-label"><?php esc_html_e( 'Missing alt text', 'onylogy-image-alt-text' ); ?></span>
+		<div class="oiat-stat">
+			<span class="oiat-stat-num" id="oiat-missing-images"><?php echo esc_html( number_format_i18n( $missing ) ); ?></span>
+			<span class="oiat-stat-label"><?php esc_html_e( 'Missing alt text', 'onylogy-image-alt-text' ); ?></span>
 		</div>
 	</div>
 
-	<label class="wpiat-toggle">
-		<input type="checkbox" id="wpiat-missing-only" checked />
+	<label class="oiat-toggle">
+		<input type="checkbox" id="oiat-missing-only" checked />
 		<span><?php esc_html_e( 'Only images that are missing alt text', 'onylogy-image-alt-text' ); ?></span>
 	</label>
 
-	<p class="wpiat-muted">
+	<p class="oiat-muted">
 		<?php
 		echo esc_html(
 			sprintf(
@@ -85,19 +85,19 @@ foreach ( $settings->enabled_fields() as $f ) {
 	</p>
 
 	<?php
-	$pacing      = wpiat()->pacing();
+	$pacing      = oiat()->pacing();
 	$capacity    = (int) $pacing['capacity'];
 	$default_run = $capacity > 0 ? min( max( $missing, 1 ), $capacity ) : min( max( $missing, 1 ), 100 );
 	?>
-	<div class="wpiat-run-controls">
-		<label class="wpiat-field wpiat-run-limit-field">
-			<span class="wpiat-label">
+	<div class="oiat-run-controls">
+		<label class="oiat-field oiat-run-limit-field">
+			<span class="oiat-label">
 				<?php esc_html_e( 'Process up to this many images now', 'onylogy-image-alt-text' ); ?>
-				<?php echo wpiat_tip( __( 'One run processes at most this many images, so you can do a library in daily chunks that fit your provider’s free limit. 0 = no cap.', 'onylogy-image-alt-text' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo oiat_tip( __( 'One run processes at most this many images, so you can do a library in daily chunks that fit your provider’s free limit. 0 = no cap.', 'onylogy-image-alt-text' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</span>
-			<input type="number" id="wpiat-run-limit" min="0" step="1" value="<?php echo esc_attr( $default_run ); ?>" />
+			<input type="number" id="oiat-run-limit" min="0" step="1" value="<?php echo esc_attr( $default_run ); ?>" />
 		</label>
-		<p class="wpiat-muted wpiat-capacity-note">
+		<p class="oiat-muted oiat-capacity-note">
 			<?php
 			if ( $pacing['unlimited'] ) {
 				esc_html_e( 'Your current key(s) have no strict free daily limit — process as many as you like.', 'onylogy-image-alt-text' );
@@ -116,30 +116,30 @@ foreach ( $settings->enabled_fields() as $f ) {
 		</p>
 	</div>
 
-	<div class="wpiat-actions">
-		<button type="button" class="button button-primary wpiat-start" id="wpiat-start" <?php disabled( ! $provider_ok ); ?>><?php esc_html_e( 'Start', 'onylogy-image-alt-text' ); ?></button>
-		<button type="button" class="button wpiat-stop" id="wpiat-stop" disabled><?php esc_html_e( 'Stop', 'onylogy-image-alt-text' ); ?></button>
+	<div class="oiat-actions">
+		<button type="button" class="button button-primary oiat-start" id="oiat-start" <?php disabled( ! $provider_ok ); ?>><?php esc_html_e( 'Start', 'onylogy-image-alt-text' ); ?></button>
+		<button type="button" class="button oiat-stop" id="oiat-stop" disabled><?php esc_html_e( 'Stop', 'onylogy-image-alt-text' ); ?></button>
 	</div>
 
-	<div class="wpiat-progress-wrap" id="wpiat-progress-wrap" hidden>
-		<div class="wpiat-progress"><div class="wpiat-progress-bar" id="wpiat-progress-bar"></div></div>
-		<div class="wpiat-progress-meta">
-			<span id="wpiat-progress-text">0 / 0</span>
-			<span id="wpiat-progress-status"></span>
+	<div class="oiat-progress-wrap" id="oiat-progress-wrap" hidden>
+		<div class="oiat-progress"><div class="oiat-progress-bar" id="oiat-progress-bar"></div></div>
+		<div class="oiat-progress-meta">
+			<span id="oiat-progress-text">0 / 0</span>
+			<span id="oiat-progress-status"></span>
 		</div>
 	</div>
 
-	<div class="wpiat-results-bar" id="wpiat-results-bar" hidden>
-		<span class="wpiat-muted" id="wpiat-results-count"></span>
-		<span class="wpiat-results-actions">
-			<button type="button" class="button button-primary wpiat-save-all" id="wpiat-save-all" hidden><?php esc_html_e( 'Save all', 'onylogy-image-alt-text' ); ?></button>
-			<button type="button" class="button wpiat-clear-results" id="wpiat-clear-results"><?php esc_html_e( 'Clear results', 'onylogy-image-alt-text' ); ?></button>
+	<div class="oiat-results-bar" id="oiat-results-bar" hidden>
+		<span class="oiat-muted" id="oiat-results-count"></span>
+		<span class="oiat-results-actions">
+			<button type="button" class="button button-primary oiat-save-all" id="oiat-save-all" hidden><?php esc_html_e( 'Save all', 'onylogy-image-alt-text' ); ?></button>
+			<button type="button" class="button oiat-clear-results" id="oiat-clear-results"><?php esc_html_e( 'Clear results', 'onylogy-image-alt-text' ); ?></button>
 		</span>
 	</div>
 
-	<div class="wpiat-results" id="wpiat-results" aria-live="polite"></div>
+	<div class="oiat-results" id="oiat-results" aria-live="polite"></div>
 </div>
 
-<p class="wpiat-muted wpiat-note">
+<p class="oiat-muted oiat-note">
 	<?php esc_html_e( 'Note: keep this tab open while generating. If you leave and return, an unfinished run resumes automatically. Results are remembered on this browser until you clear them.', 'onylogy-image-alt-text' ); ?>
 </p>

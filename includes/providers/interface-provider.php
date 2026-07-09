@@ -2,7 +2,7 @@
 /**
  * Contract every AI vision provider adapter must satisfy.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Provider interface.
  */
-interface WPIAT_Provider_Interface {
+interface OIAT_Provider_Interface {
 
 	/**
 	 * Unique provider id (lowercase, used as array key / option key).

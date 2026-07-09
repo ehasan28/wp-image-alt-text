@@ -3,9 +3,9 @@
  * Registry of available providers.
  *
  * Adding a new provider = instantiate it here (and require it in class-plugin.php).
- * Third parties can hook 'wpiat_providers' to register their own adapter.
+ * Third parties can hook 'oiat_providers' to register their own adapter.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,12 +13,12 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Provider registry.
  */
-class WPIAT_Provider_Registry {
+class OIAT_Provider_Registry {
 
 	/**
 	 * Map of provider id => provider instance.
 	 *
-	 * @var WPIAT_Provider_Interface[]
+	 * @var OIAT_Provider_Interface[]
 	 */
 	private $providers = array();
 
@@ -27,24 +27,24 @@ class WPIAT_Provider_Registry {
 	 */
 	public function __construct() {
 		$defaults = array(
-			new WPIAT_Provider_Groq(),      // Default: fast, generous free tier.
-			new WPIAT_Provider_Gemini(),
-			new WPIAT_Provider_OpenRouter(),
-			new WPIAT_Provider_Mistral(),
-			new WPIAT_Provider_Together(),
-			new WPIAT_Provider_OpenAI(),
-			new WPIAT_Provider_Anthropic(),
+			new OIAT_Provider_Groq(),      // Default: fast, generous free tier.
+			new OIAT_Provider_Gemini(),
+			new OIAT_Provider_OpenRouter(),
+			new OIAT_Provider_Mistral(),
+			new OIAT_Provider_Together(),
+			new OIAT_Provider_OpenAI(),
+			new OIAT_Provider_Anthropic(),
 		);
 
 		/**
 		 * Filter the provider list so add-ons can register more adapters.
 		 *
-		 * @param WPIAT_Provider_Interface[] $defaults Provider instances.
+		 * @param OIAT_Provider_Interface[] $defaults Provider instances.
 		 */
-		$providers = apply_filters( 'wpiat_providers', $defaults );
+		$providers = apply_filters( 'oiat_providers', $defaults );
 
 		foreach ( $providers as $provider ) {
-			if ( $provider instanceof WPIAT_Provider_Interface ) {
+			if ( $provider instanceof OIAT_Provider_Interface ) {
 				$this->providers[ $provider->id() ] = $provider;
 			}
 		}
@@ -53,7 +53,7 @@ class WPIAT_Provider_Registry {
 	/**
 	 * Get all providers.
 	 *
-	 * @return WPIAT_Provider_Interface[]
+	 * @return OIAT_Provider_Interface[]
 	 */
 	public function all() {
 		return $this->providers;
@@ -63,7 +63,7 @@ class WPIAT_Provider_Registry {
 	 * Get one provider by id.
 	 *
 	 * @param string $id Provider id.
-	 * @return WPIAT_Provider_Interface|null
+	 * @return OIAT_Provider_Interface|null
 	 */
 	public function get( $id ) {
 		return isset( $this->providers[ $id ] ) ? $this->providers[ $id ] : null;
@@ -96,6 +96,6 @@ class WPIAT_Provider_Registry {
 		 * @param array  $limits Limits array.
 		 * @param string $id     Provider id.
 		 */
-		return apply_filters( 'wpiat_provider_free_tier', $limits, $id );
+		return apply_filters( 'oiat_provider_free_tier', $limits, $id );
 	}
 }

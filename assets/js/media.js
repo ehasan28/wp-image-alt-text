@@ -6,15 +6,15 @@
  * it into the matching native field and saves it → Regenerate. In Auto mode the
  * suggestion is pushed automatically.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 ( function ( $ ) {
 	'use strict';
 
-	if ( typeof window.WPIAT_MEDIA === 'undefined' ) {
+	if ( typeof window.OIAT_MEDIA === 'undefined' ) {
 		return;
 	}
-	var cfg = window.WPIAT_MEDIA;
+	var cfg = window.OIAT_MEDIA;
 
 	// Native field selectors across the grid modal, two-column modal, and the
 	// classic attachment edit screen.
@@ -76,8 +76,8 @@
 			if ( statusEl ) {
 				statusEl.textContent = cfg.i18n.pushed;
 			}
-			if ( window.wpiatToast ) {
-				window.wpiatToast( cfg.i18n.pushed );
+			if ( window.oiatToast ) {
+				window.oiatToast( cfg.i18n.pushed );
 			}
 		} );
 	}
@@ -85,10 +85,10 @@
 	function generate( box ) {
 		var id = parseInt( box.getAttribute( 'data-id' ), 10 );
 		var field = box.getAttribute( 'data-field' ) || 'alt';
-		var btn = box.querySelector( '.wpiat-generate-btn' );
-		var out = box.querySelector( '.wpiat-media-out' );
-		var textarea = box.querySelector( '.wpiat-media-text' );
-		var status = box.querySelector( '.wpiat-inline-status' );
+		var btn = box.querySelector( '.oiat-generate-btn' );
+		var out = box.querySelector( '.oiat-media-out' );
+		var textarea = box.querySelector( '.oiat-media-text' );
+		var status = box.querySelector( '.oiat-inline-status' );
 
 		btn.disabled = true;
 		status.textContent = cfg.i18n.generating;
@@ -115,24 +115,24 @@
 		} );
 	}
 
-	$( document ).on( 'click', '.wpiat-generate-btn, .wpiat-media-regen', function ( e ) {
+	$( document ).on( 'click', '.oiat-generate-btn, .oiat-media-regen', function ( e ) {
 		e.preventDefault();
-		var box = this.closest( '.wpiat-media-box' );
+		var box = this.closest( '.oiat-media-box' );
 		if ( box ) {
 			generate( box );
 		}
 	} );
 
-	$( document ).on( 'click', '.wpiat-media-push', function ( e ) {
+	$( document ).on( 'click', '.oiat-media-push', function ( e ) {
 		e.preventDefault();
-		var box = this.closest( '.wpiat-media-box' );
+		var box = this.closest( '.oiat-media-box' );
 		if ( ! box ) {
 			return;
 		}
 		var id = parseInt( box.getAttribute( 'data-id' ), 10 );
 		var field = box.getAttribute( 'data-field' ) || 'alt';
-		var textarea = box.querySelector( '.wpiat-media-text' );
-		var status = box.querySelector( '.wpiat-inline-status' );
+		var textarea = box.querySelector( '.oiat-media-text' );
+		var status = box.querySelector( '.oiat-inline-status' );
 		pushToField( id, field, textarea.value, status );
 	} );
 } )( jQuery );

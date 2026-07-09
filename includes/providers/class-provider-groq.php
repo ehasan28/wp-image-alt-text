@@ -2,7 +2,7 @@
 /**
  * Groq provider — very fast, free tier, Llama vision models.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Groq adapter.
  */
-class WPIAT_Provider_Groq extends WPIAT_Provider_OpenAI_Compatible {
+class OIAT_Provider_Groq extends OIAT_Provider_OpenAI_Compatible {
 
 	/** {@inheritDoc} */
 	public function id() {

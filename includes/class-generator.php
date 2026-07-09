@@ -2,7 +2,7 @@
 /**
  * Orchestrates: attachment -> provider -> sanitized text -> (optionally) save.
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,43 +10,43 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Generator service.
  */
-class WPIAT_Generator {
+class OIAT_Generator {
 
 	/**
 	 * Settings.
 	 *
-	 * @var WPIAT_Settings
+	 * @var OIAT_Settings
 	 */
 	private $settings;
 
 	/**
 	 * Provider registry.
 	 *
-	 * @var WPIAT_Provider_Registry
+	 * @var OIAT_Provider_Registry
 	 */
 	private $providers;
 
 	/**
 	 * Attachment helper.
 	 *
-	 * @var WPIAT_Attachments
+	 * @var OIAT_Attachments
 	 */
 	private $attachments;
 
 	/**
 	 * Logger.
 	 *
-	 * @var WPIAT_Logger
+	 * @var OIAT_Logger
 	 */
 	private $logger;
 
 	/**
 	 * Constructor.
 	 *
-	 * @param WPIAT_Settings          $settings    Settings.
-	 * @param WPIAT_Provider_Registry $providers   Registry.
-	 * @param WPIAT_Attachments       $attachments Attachments.
-	 * @param WPIAT_Logger            $logger      Logger.
+	 * @param OIAT_Settings          $settings    Settings.
+	 * @param OIAT_Provider_Registry $providers   Registry.
+	 * @param OIAT_Attachments       $attachments Attachments.
+	 * @param OIAT_Logger            $logger      Logger.
 	 */
 	public function __construct( $settings, $providers, $attachments, $logger ) {
 		$this->settings    = $settings;
@@ -75,7 +75,7 @@ class WPIAT_Generator {
 		$force         = ! empty( $opts['force'] );
 
 		if ( ! wp_attachment_is_image( $attachment_id ) ) {
-			return new WP_Error( 'wpiat_not_image', __( 'That attachment is not an image.', 'onylogy-image-alt-text' ) );
+			return new WP_Error( 'oiat_not_image', __( 'That attachment is not an image.', 'onylogy-image-alt-text' ) );
 		}
 
 		$current = $this->attachments->get_field( $attachment_id, $field );
@@ -136,7 +136,7 @@ class WPIAT_Generator {
 	private function run_chain( $image, $prompt ) {
 		$chain = $this->build_provider_chain();
 		if ( empty( $chain ) ) {
-			return new WP_Error( 'wpiat_no_key', __( 'No API key is configured. Add one in Settings.', 'onylogy-image-alt-text' ) );
+			return new WP_Error( 'oiat_no_key', __( 'No API key is configured. Add one in Settings.', 'onylogy-image-alt-text' ) );
 		}
 
 		$last_error = null;
@@ -168,8 +168,8 @@ class WPIAT_Generator {
 
 			// Rate limit or out of quota: this provider is exhausted. Fail over
 			// to the next configured provider (pooling); otherwise surface it.
-			if ( 'wpiat_rate_limited' === $code || 'wpiat_quota' === $code ) {
-				$back_off = 'wpiat_quota' === $code ? 900 : ( is_array( $data ) && ! empty( $data['retry_after'] ) ? (int) $data['retry_after'] : 60 );
+			if ( 'oiat_rate_limited' === $code || 'oiat_quota' === $code ) {
+				$back_off = 'oiat_quota' === $code ? 900 : ( is_array( $data ) && ! empty( $data['retry_after'] ) ? (int) $data['retry_after'] : 60 );
 				$this->mark_exhausted( $candidate['id'], $back_off );
 				continue;
 			}
@@ -180,14 +180,14 @@ class WPIAT_Generator {
 		}
 
 		// Nothing usable: every configured provider is rate-limited/exhausted.
-		if ( ! $tried_any || ( $last_error && in_array( $last_error->get_error_code(), array( 'wpiat_rate_limited', 'wpiat_quota' ), true ) ) ) {
+		if ( ! $tried_any || ( $last_error && in_array( $last_error->get_error_code(), array( 'oiat_rate_limited', 'oiat_quota' ), true ) ) ) {
 			return new WP_Error(
-				'wpiat_rate_limited',
+				'oiat_rate_limited',
 				__( 'All configured providers are rate-limited right now. Pausing.', 'onylogy-image-alt-text' ),
 				array( 'status' => 429, 'retry_after' => 60 )
 			);
 		}
-		return $last_error ? $last_error : new WP_Error( 'wpiat_failed', __( 'Generation failed.', 'onylogy-image-alt-text' ) );
+		return $last_error ? $last_error : new WP_Error( 'oiat_failed', __( 'Generation failed.', 'onylogy-image-alt-text' ) );
 	}
 
 	/**
@@ -205,7 +205,7 @@ class WPIAT_Generator {
 		$force         = ! empty( $opts['force'] );
 
 		if ( ! wp_attachment_is_image( $attachment_id ) ) {
-			return new WP_Error( 'wpiat_not_image', __( 'That attachment is not an image.', 'onylogy-image-alt-text' ) );
+			return new WP_Error( 'oiat_not_image', __( 'That attachment is not an image.', 'onylogy-image-alt-text' ) );
 		}
 
 		// Only generate fields that are enabled and (unless forced) pass overwrite protection.
@@ -329,7 +329,7 @@ class WPIAT_Generator {
 		}
 
 		/** This filter is documented in build_prompt(). */
-		return apply_filters( 'wpiat_prompt', $prompt, 'multi', $attachment_id );
+		return apply_filters( 'oiat_prompt', $prompt, 'multi', $attachment_id );
 	}
 
 	/**
@@ -449,7 +449,7 @@ class WPIAT_Generator {
 	 */
 	private function mark_exhausted( $id, $seconds ) {
 		$seconds = max( 30, (int) $seconds );
-		set_transient( 'wpiat_exhausted_' . $id, time() + $seconds, $seconds );
+		set_transient( 'oiat_exhausted_' . $id, time() + $seconds, $seconds );
 	}
 
 	/**
@@ -459,7 +459,7 @@ class WPIAT_Generator {
 	 * @return bool
 	 */
 	private function is_exhausted( $id ) {
-		return (bool) get_transient( 'wpiat_exhausted_' . $id );
+		return (bool) get_transient( 'oiat_exhausted_' . $id );
 	}
 
 	/**
@@ -538,7 +538,7 @@ class WPIAT_Generator {
 		 * @param string $field         Field key.
 		 * @param int    $attachment_id Attachment ID.
 		 */
-		return apply_filters( 'wpiat_prompt', $base, $field, $attachment_id );
+		return apply_filters( 'oiat_prompt', $base, $field, $attachment_id );
 	}
 
 	/**

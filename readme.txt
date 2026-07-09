@@ -4,7 +4,7 @@ Tags: alt text, accessibility, seo, images, ai
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,9 @@ Yes. All strings are internationalized and a translation template (.pot) is incl
 6. Generate directly from the Media Library, per field.
 
 == Changelog ==
+
+= 1.6.1 =
+* Renamed the internal code prefix to match the plugin slug (per WordPress.org review). Your saved settings and API keys are migrated automatically on update.
 
 = 1.6.0 =
 * Fix: generated text could contain raw JSON like `{"alt": "…` when the model's reply was cut off. Single-field generation no longer uses JSON, multi-field parsing is now robust to truncated JSON, and a final safety scrub guarantees brackets never reach a saved field.

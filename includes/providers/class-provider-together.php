@@ -2,7 +2,7 @@
 /**
  * Together.ai provider — hosts many open vision models (Llama Vision, Qwen-VL).
  *
- * @package WP_Image_Alt_Text
+ * @package Onylogy_Image_Alt_Text
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Together adapter.
  */
-class WPIAT_Provider_Together extends WPIAT_Provider_OpenAI_Compatible {
+class OIAT_Provider_Together extends OIAT_Provider_OpenAI_Compatible {
 
 	/** {@inheritDoc} */
 	public function id() {
