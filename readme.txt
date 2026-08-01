@@ -4,7 +4,7 @@ Tags: alt text, accessibility, seo, images, ai
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,9 @@ Yes. All strings are internationalized and a translation template (.pot) is incl
 6. Generate directly from the Media Library, per field.
 
 == Changelog ==
+
+= 1.6.2 =
+* Fix: Groq requests failing for everyone with "The model ... does not exist or you do not have access to it." Groq retired the Llama 4 Scout and Llama 4 Maverick models this plugin was using; switched to their current vision model (Qwen3.6 27B). If your settings had a specific Groq model saved, it now falls back automatically instead of erroring.
 
 = 1.6.1 =
 * Renamed the internal code prefix to match the plugin slug (per WordPress.org review). Your saved settings and API keys are migrated automatically on update.

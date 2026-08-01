@@ -102,6 +102,11 @@ abstract class OIAT_Provider_OpenAI_Compatible implements OIAT_Provider_Interfac
 		$api_key = isset( $args['api_key'] ) ? $args['api_key'] : '';
 		$model   = ! empty( $args['model'] ) ? $args['model'] : $this->default_model();
 
+		// A previously-saved model id may have since been retired by the provider; fall back rather than hard-fail.
+		if ( ! empty( $args['model'] ) && ! in_array( $model, wp_list_pluck( $this->models(), 'id' ), true ) ) {
+			$model = $this->default_model();
+		}
+
 		if ( empty( $api_key ) ) {
 			return new WP_Error( 'oiat_no_key', __( 'No API key configured for this provider.', 'onylogy-image-alt-text' ) );
 		}

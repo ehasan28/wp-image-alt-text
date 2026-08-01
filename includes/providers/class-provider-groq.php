@@ -35,8 +35,7 @@ class OIAT_Provider_Groq extends OIAT_Provider_OpenAI_Compatible {
 	/** {@inheritDoc} */
 	public function models() {
 		return array(
-			array( 'id' => 'meta-llama/llama-4-scout-17b-16e-instruct', 'label' => 'Llama 4 Scout 17B', 'tier' => 'free' ),
-			array( 'id' => 'meta-llama/llama-4-maverick-17b-128e-instruct', 'label' => 'Llama 4 Maverick 17B', 'tier' => 'free' ),
+			array( 'id' => 'qwen/qwen3.6-27b', 'label' => 'Qwen3.6 27B (vision)', 'tier' => 'free' ),
 		);
 	}
 }
